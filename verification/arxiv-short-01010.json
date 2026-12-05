@@ -1,0 +1,734 @@
+{
+  "date": "2026-12-03",
+  "version": "0.10.10",
+  "pi_release": "af6b637ed2f685df",
+  "owner_activity_seconds": {
+    "arxiv_search": 0.1,
+    "short_title_deadline": 85.1,
+    "pdf_summary_deadline": 85.1,
+    "initial_alias_superseded": 1.6,
+    "paper_fragment_superseded": 27.8
+  },
+  "prior_routing_probe": [
+    {
+      "status": "answered",
+      "papers": {
+        "topic": "diffusion models",
+        "checked_at": "2026-12-03T03:46:46.097348+00:00",
+        "papers": [
+          {
+            "title": "iPAD: Intrinsic Harmonization with Physically Anchored Diffusion for Realistic Image Compositing",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03423v1"
+          },
+          {
+            "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03254v1"
+          },
+          {
+            "title": "FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03220v1"
+          },
+          {
+            "title": "Domain-Adapted Stable Diffusion for Mask-Guided Residential Landscape Inpainting: A Small-Data Case Study",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03083v1"
+          },
+          {
+            "title": "MCSP: Incorporating multi-view coherence and shape priors in diffusion models for tooth generation",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.02959v1"
+          }
+        ]
+      },
+      "citations": 5
+    },
+    {
+      "question": "Summarize AW-Mamba.",
+      "parsed_title": "AW-Mamba",
+      "matched_titles": [],
+      "title_terms": [
+        "mamba"
+      ],
+      "generic_web_match": false,
+      "completed_receipts": 0
+    },
+    {
+      "question": "paper",
+      "parsed_title": "paper",
+      "matched_titles": [],
+      "title_terms": [],
+      "generic_web_match": false,
+      "completed_receipts": 0
+    },
+    {
+      "question": "Summarize the AW Mamba paper.",
+      "parsed_title": "AW Mamba",
+      "matched_titles": [],
+      "title_terms": [
+        "mamba"
+      ],
+      "generic_web_match": false,
+      "completed_receipts": 0
+    },
+    {
+      "question": "Download A.W. Mamba diffusion model paper and summarize it. Read the summary for me.",
+      "parsed_title": "A.W. Mamba diffusion model",
+      "matched_titles": [],
+      "title_terms": [
+        "diffusion",
+        "mamba"
+      ],
+      "generic_web_match": false,
+      "completed_receipts": 0
+    }
+  ],
+  "catalog_title_preflight": [
+    {
+      "question": "Summarize AW-Mamba.",
+      "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+      "source_url": "https://arxiv.org/abs/2612.03254v1"
+    },
+    {
+      "question": "Summarize the AW Mamba paper.",
+      "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+      "source_url": "https://arxiv.org/abs/2612.03254v1"
+    },
+    {
+      "question": "Download A.W. Mamba diffusion model paper and summarize it. Read the summary for me.",
+      "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+      "source_url": "https://arxiv.org/abs/2612.03254v1"
+    }
+  ],
+  "browser_replay": {
+    "browser": "Chromium on Pi",
+    "checks": {
+      "spoken_arxiv": {
+        "passed": true,
+        "seconds": 0.93,
+        "topic": "diffusion models",
+        "checked_at": "2026-12-03T03:54:18.699936+00:00",
+        "papers": [
+          {
+            "title": "iPAD: Intrinsic Harmonization with Physically Anchored Diffusion for Realistic Image Compositing",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03423v1"
+          },
+          {
+            "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03254v1"
+          },
+          {
+            "title": "FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03220v1"
+          },
+          {
+            "title": "Domain-Adapted Stable Diffusion for Mask-Guided Residential Landscape Inpainting: A Small-Data Case Study",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03083v1"
+          },
+          {
+            "title": "MCSP: Incorporating multi-view coherence and shape priors in diffusion models for tooth generation",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.02959v1"
+          }
+        ]
+      },
+      "explicit_arxiv": {
+        "passed": true,
+        "seconds": 0.52,
+        "topic": "diffusion models",
+        "checked_at": "2026-12-03T03:54:19.462400+00:00",
+        "papers": [
+          {
+            "title": "iPAD: Intrinsic Harmonization with Physically Anchored Diffusion for Realistic Image Compositing",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03423v1"
+          },
+          {
+            "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03254v1"
+          },
+          {
+            "title": "FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03220v1"
+          },
+          {
+            "title": "Domain-Adapted Stable Diffusion for Mask-Guided Residential Landscape Inpainting: A Small-Data Case Study",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03083v1"
+          },
+          {
+            "title": "MCSP: Incorporating multi-view coherence and shape priors in diffusion models for tooth generation",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.02959v1"
+          }
+        ]
+      },
+      "paper_summary": {
+        "passed": true,
+        "seconds": 3.04,
+        "record_url": "https://arxiv.org/abs/2612.03254v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+        "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+        "bytes": 2406060,
+        "pages_with_text": 7,
+        "evidence_pages": [
+          "page 1",
+          "page 5"
+        ],
+        "quotes_checked": 5
+      },
+      "split_paper": {
+        "passed": true,
+        "seconds": 1.53,
+        "continued_question": "Summarize AW-Mamba."
+      },
+      "short_title": {
+        "passed": true,
+        "seconds": 1.12,
+        "same_verified_pdf": true
+      },
+      "pdf_and_summary": {
+        "passed": true,
+        "seconds": 2.54,
+        "record_url": "https://arxiv.org/abs/2612.03254v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+        "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+        "bytes": 2406060,
+        "pages_with_text": 7,
+        "download_verified": true,
+        "artifact_name": "WD-Mamba A W-Mamba Diffusion Model for Enhancing Image Synthesis.pdf",
+        "summary_citations": 5
+      },
+      "reply_audio": {
+        "passed": true,
+        "seconds": 1.93,
+        "wav_seconds": 58.45,
+        "wav_bytes": 2805918
+      },
+      "farewell": {
+        "passed": true,
+        "seconds": 0.11
+      }
+    },
+    "stage": "complete"
+  },
+  "owner_regressions": {
+    "stage": "complete",
+    "checks": {
+      "pdf_summary": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+        ],
+        "answer_chars": 620,
+        "elapsed_seconds": 0.61,
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "evidence_pages": [
+          "page 3",
+          "page 4",
+          "page 19",
+          "page 21",
+          "page 32",
+          "page 33"
+        ]
+      },
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 354,
+        "elapsed_seconds": 0.0
+      },
+      "open_pdf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 92,
+        "elapsed_seconds": 0.62
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 93,
+        "elapsed_seconds": 1.25
+      },
+      "paragraph_38": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+        ],
+        "answer_chars": 184,
+        "elapsed_seconds": 3.7
+      },
+      "spoken_presentation": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx"
+        ],
+        "answer_chars": 120,
+        "elapsed_seconds": 0.61,
+        "download_verified": true
+      },
+      "search_official": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [
+          "Vatican doctrinal documents index"
+        ],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.63
+      },
+      "open_suggested_declaration": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ],
+        "answer_chars": 71,
+        "elapsed_seconds": 2.41,
+        "citation_urls": [
+          "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ]
+      },
+      "unrelated_conversation": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 72,
+        "elapsed_seconds": 0.0
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0.0
+      },
+      "checklist_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.61
+      },
+      "checklist_followup": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 69,
+        "elapsed_seconds": 0.65
+      }
+    }
+  },
+  "core_regressions": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.01,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 7,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.85,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.89,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.87,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.06,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.95,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "whole_pdf": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 1.67,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 3",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 4",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 19",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 21",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 32",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 33",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          }
+        ],
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "contextual_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 3.27,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 1.61,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  },
+  "pi_unit_tests": 43,
+  "scope": "The owner reported the microphone transcript. Chromium re-entered that text, including an overlapping 'paper' turn. The replay fetched the original arXiv PDF, verified its saved bytes, and verified that the normal reply speech endpoint generated a playable WAV.",
+  "pi_receipts": {
+    "original_owner_search": "0829",
+    "candidate": "0837",
+    "activation": "0838",
+    "manifest": "0839",
+    "current_release": "0840",
+    "browser_replay": "0843",
+    "replay_results": "0844"
+  },
+  "owner_live_retest": {
+    "date": "2026-12-03",
+    "version": "0.10.10",
+    "checks": {
+      "search": {
+        "question": "Find the most current papers in archive on diffusion models.",
+        "status": "answered",
+        "citations": 5,
+        "lookup": {
+          "topic": "diffusion models",
+          "checked_at": "2026-12-03T03:58:43.477497+00:00",
+          "papers": [
+            {
+              "title": "iPAD: Intrinsic Harmonization with Physically Anchored Diffusion for Realistic Image Compositing",
+              "date": "2026-12-02",
+              "url": "https://arxiv.org/abs/2612.03423v1"
+            },
+            {
+              "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+              "date": "2026-12-02",
+              "url": "https://arxiv.org/abs/2612.03254v1"
+            },
+            {
+              "title": "FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors",
+              "date": "2026-12-02",
+              "url": "https://arxiv.org/abs/2612.03220v1"
+            },
+            {
+              "title": "Domain-Adapted Stable Diffusion for Mask-Guided Residential Landscape Inpainting: A Small-Data Case Study",
+              "date": "2026-12-02",
+              "url": "https://arxiv.org/abs/2612.03083v1"
+            },
+            {
+              "title": "MCSP: Incorporating multi-view coherence and shape priors in diffusion models for tooth generation",
+              "date": "2026-12-02",
+              "url": "https://arxiv.org/abs/2612.02959v1"
+            }
+          ]
+        }
+      },
+      "dotted_alias": {
+        "question": "Summarize A.W. Mamba.",
+        "status": "answered",
+        "citations": 5,
+        "arxiv_paper": {
+          "record_url": "https://arxiv.org/abs/2612.03254v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+          "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+          "bytes": 2406060,
+          "pages_with_text": 7
+        },
+        "citation_pages": [
+          "page 1",
+          "page 5"
+        ]
+      },
+      "spaced_alias": {
+        "question": "Summarize A W Mamba.",
+        "status": "answered",
+        "citations": 5,
+        "arxiv_paper": {
+          "record_url": "https://arxiv.org/abs/2612.03254v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+          "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+          "bytes": 2406060,
+          "pages_with_text": 7
+        },
+        "citation_pages": [
+          "page 1",
+          "page 5"
+        ]
+      },
+      "split_paper": {
+        "question": "paper",
+        "status": "answered",
+        "citations": 5,
+        "arxiv_paper": {
+          "record_url": "https://arxiv.org/abs/2612.03254v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+          "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+          "bytes": 2406060,
+          "pages_with_text": 7
+        },
+        "citation_pages": [
+          "page 1",
+          "page 5"
+        ],
+        "continued_question": "Summarize A W Mamba."
+      },
+      "named_alias": {
+        "question": "Summarize the AW Mamba paper.",
+        "status": "answered",
+        "citations": 5,
+        "arxiv_paper": {
+          "record_url": "https://arxiv.org/abs/2612.03254v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+          "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+          "bytes": 2406060,
+          "pages_with_text": 7
+        },
+        "citation_pages": [
+          "page 1",
+          "page 5"
+        ]
+      },
+      "pdf_and_summary": {
+        "question": "Download A W Mamba diffusion model paper and summarize it. Read the summary for me.",
+        "status": "answered",
+        "citations": 6,
+        "arxiv_paper": {
+          "record_url": "https://arxiv.org/abs/2612.03254v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+          "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+          "bytes": 2406060,
+          "pages_with_text": 7
+        },
+        "citation_pages": [
+          "page 1",
+          "page 5"
+        ],
+        "saved_pdf_verified": true,
+        "file_name": "WD-Mamba A W-Mamba Diffusion Model for Enhancing Image Synthesis.pdf"
+      },
+      "farewell": {
+        "question": "Goodbye.",
+        "status": "farewell",
+        "citations": 0
+      }
+    },
+    "pi_receipt": "0845",
+    "reported_activity_seconds": {
+      "search": 0.1,
+      "dotted_alias": 0.9,
+      "spaced_alias": 0.7,
+      "split_paper": 0.9,
+      "named_alias": 2.3,
+      "pdf_and_summary": 2.0,
+      "farewell": 0.0
+    },
+    "speaker_playback_observed": false,
+    "speaker_playback_note": "The pasted transcript confirms the written summary. Audible playback was not reported.",
+    "observed_summary_format": "Extractive overview. The presented excerpts had some line-wrap hyphenation and joined PDF words."
+  }
+}

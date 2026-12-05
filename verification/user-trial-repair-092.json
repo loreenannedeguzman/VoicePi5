@@ -1,0 +1,355 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.2",
+  "pi_release": "02450dd15c3bc872",
+  "provider_free_tests": {
+    "windows": 33,
+    "raspberry_pi": 33
+  },
+  "archive": {
+    "folder": "/home/loreenanne/voicepi-me4/data/archives/8b2b2debaf505d1fe9e858882cfb9e3f581ba5d42b56287271d232aca5eb30ce/files/PiVoxTEST-AI221",
+    "verified_members": 11,
+    "dataset_bytes": 2450472504
+  },
+  "replay": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.01,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 9,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.06,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.85,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.82,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.83,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.02,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "fresh_conversation_archive": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 15.02,
+        "stages": [
+          "accepted",
+          "started",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 4",
+            "source": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf"
+          },
+          {
+            "locator": "rows 93–97",
+            "source": "PiVoxTEST-AI221/results/loeo_all_results.csv",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/results/loeo_all_results.csv"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "whole_pdf": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 31.81,
+        "stages": [
+          "accepted",
+          "reading_document",
+          "started",
+          "verifying",
+          "started",
+          "verifying",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 1",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 2",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 4",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 12",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 19",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 36",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          }
+        ],
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47
+        },
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "contextual_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 7.22,
+        "stages": [
+          "reading_web",
+          "started",
+          "verifying",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 8.02,
+        "stages": [
+          "reading_web",
+          "started",
+          "verifying",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  },
+  "spanish_voice": {
+    "transcript": "¿Hablas castellano?",
+    "language": "es",
+    "answer": "Sí, puedo hablar castellano. ¿En qué puedo ayudarte?",
+    "synthesized_input": true,
+    "reply_wav_seconds": 4.05
+  },
+  "physical_audio_verified": false,
+  "short_prompt_checks": {
+    "stage": "complete",
+    "checks": {
+      "short_archive_comparison": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 6.42,
+        "stages": [
+          "accepted",
+          "started",
+          "verifying",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 1",
+            "source": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf"
+          },
+          {
+            "locator": "rows 41–53",
+            "source": "PiVoxTEST-AI221/results/loeo_all_results.csv",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/results/loeo_all_results.csv"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "standalone_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 8.02,
+        "stages": [
+          "reading_web",
+          "started",
+          "verifying",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://en.wikipedia.org/?curid=83211385",
+            "url": "https://en.wikipedia.org/?curid=83211385"
+          },
+          {
+            "locator": "observed content",
+            "source": "https://en.wikipedia.org/?curid=83211385",
+            "url": "https://en.wikipedia.org/?curid=83211385"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  }
+}

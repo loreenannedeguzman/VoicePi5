@@ -1,0 +1,523 @@
+{
+  "version": "0.10.29",
+  "date": "2026-12-04",
+  "pi_release": "63165cfd9b1163e5",
+  "pi_tests": 59,
+  "archive": "PiVoxTEST-AI221-v2.zip",
+  "receipts": {
+    "owner_voice_log": 1447,
+    "pi_tests": 1482,
+    "transcript_replay": 1483,
+    "activation": 1484,
+    "deployed_smoke": 1485
+  },
+  "observed_before": [
+    {
+      "question": "Use that one.",
+      "origin": "typed",
+      "status": "local",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip",
+          "ZIP member directory"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "What are the files in Pbox text? AI221B2 zip.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip",
+          "ZIP member directory"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Give five references from the Lisa final paper.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Look for the paper of Bao, Zhao, and Lin on deep convolutional neural network based regression approach for estimation of remaining useful life.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Download it from online. And then compare it with the NASA final paper. What are the main differences or similarities?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Download the paper Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life. Published in Database Systems for Advanced Applications. In 2016. And then compare it with the NASA final paper. What are the main differences or similarities?",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "with the NASA final paper",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "What are the similar papers to the NISA final paper that can be found in the web?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "What are the main findings of the NASA final paper?",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 2"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 4"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Submit an infographic based on the findings of the NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 2"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 3"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 4"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Read the infographic.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 11"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 5"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Create the infographic.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "evidence": [],
+      "artifacts": [
+        "nasa_infographic.md"
+      ]
+    },
+    {
+      "question": "Who are the authors of the NASA final paper?",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "What are similar papers on the web to the NASA final paper?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "What are the values? From the significant tests.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Goodbye.",
+      "origin": "microphone_transcript",
+      "status": "farewell",
+      "evidence": [],
+      "artifacts": []
+    }
+  ],
+  "staged_replies": [
+    {
+      "prompt": "What are the files in Pbox text? AI221B2 zip.",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 9
+    },
+    {
+      "prompt": "Give five references from the Lisa final paper.",
+      "status": "local",
+      "answer": "[1] A. Saxena, K. Goebel, D. Simon, and N. Eklund, “Damage propagation modeling for aircraft engine run-to-failure simulation,” inProceedings of the 1st International Conference on Prognostics and Health Manage- ment, 2008.\n\n[2] M. Arias Chao, C. Kulkarni, K. Goebel, and O. Fink, “Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics,” NASA Prognostics Data Repository, 2021.\n\n[3] PHM Society, “2021 PHM Conference Data Challenge,” 2021. [Online]. Available: https://data.phmsociety.org/ 2021-phm-conference-data-challenge/\n\n[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.\n\n[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 176
+    },
+    {
+      "prompt": "Look for the paper of Bao, Zhao, and Lin on deep convolutional neural network based regression approach for estimation of remaining useful life.",
+      "status": "local",
+      "answer": "[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016. I found a public link for this citation.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open public source · Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "url": "https://doi.org/10.1007/978-3-319-32025-0_14"
+        }
+      ],
+      "ms": 2490
+    },
+    {
+      "prompt": "Download it from online. And then compare it with the NASA final paper. What are the main differences or similarities?",
+      "status": "answered",
+      "answer": "I downloaded the public PDF. Both papers share the research question of estimating the Remaining Useful Life (RUL) of systems (such as aircraft engines) using sensor data to support predictive maintenance. NASA_FINAL_PAPER.pdf uses classical machine learning models (Ridge Regression, Random Forest, XGBoost) trained on engineered cycle-level aggregate features from the NASA N-CMAPSS DS02-006 dataset. Deep Convolutional Neural Network Based Regression Approach proposes a deep CNN architecture with 2D convolutional and pooling filters applied along the temporal dimension over multi-channel sensor time series for automated feature learning. NASA_FINAL_PAPER.pdf evaluates performance on held-out Unit 5 using MAE, RMSE, R-squared, an asymmetric score, and a decision-aware cost layer (reporting XGBoost MAE = 11.299, RMSE = 15.561, R^2 = 0.633).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "locator": "page 1",
+          "kind": "external"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 2",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaini.pdf"
+      ],
+      "links": [
+        {
+          "title": "Open public PDF · Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "url": "https://personal.ntu.edu.sg/xlli/publication/RUL.pdf"
+        }
+      ],
+      "ms": 16588
+    },
+    {
+      "prompt": "Download the paper Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life. Published in Database Systems for Advanced Applications. In 2016. And then compare it with the NASA final paper. What are the main differences or similarities?",
+      "status": "answered",
+      "answer": "I downloaded the public PDF. Both papers discuss remaining useful life. Here is how each paper describes its study. From NASA_FINAL_PAPER.pdf. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure.\n\nFrom Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life. However, many of the existing algorithms are based on linear models, which cannot capture the complex relationship between the sen- sor data and RUL. A novel deep Convolutional Neural Network (CNN) based re- gression approach for estimating the RUL is proposed in this paper.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "locator": "page 1",
+          "kind": "external"
+        },
+        {
+          "source": "Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "locator": "page 1",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [
+        "Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaini.pdf"
+      ],
+      "links": [
+        {
+          "title": "Open public PDF · Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "url": "https://oar.a-star.edu.sg/storage/r/r3zk8v8r78/dasfaa2016-014-final-v1.pdf"
+        }
+      ],
+      "ms": 21475
+    },
+    {
+      "prompt": "What are the similar papers to the NISA final paper that can be found in the web?",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026); Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks; Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 4050
+    },
+    {
+      "prompt": "Submit an infographic based on the findings of the NASA final paper.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [],
+      "ms": 175
+    },
+    {
+      "prompt": "Read the infographic.",
+      "status": "local",
+      "answer": "Here are the findings on the infographic. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. Results show that XGBoost achieves the strongest overall performance among the tested models, with MAE = 11.299, RMSE = 15.561,R 2 = 0.633, and the lowest maintenance decision cost. Instead of attempting to reproduce leaderboard-level results, it develops a transparent classical machine learning pipeline for RUL prediction using NASA N-CMAPSS DS02-006.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "Create the infographic.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [],
+      "ms": 176
+    },
+    {
+      "prompt": "What are the values? From the significant tests.",
+      "status": "local",
+      "answer": "The significance CSV lists 4 comparisons. It has 0 numeric p-values and 4 blank p-values. The file cannot establish statistical significance.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+          "locator": "CSV row 2",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+          "locator": "CSV row 3",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+          "locator": "CSV row 4",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+          "locator": "CSV row 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "loeo_significance_tests.csv"
+      ],
+      "links": [],
+      "ms": 2
+    }
+  ],
+  "replay_checks": {
+    "inventory_members": 11,
+    "verified_public_comparisons": 2,
+    "related_links": 3,
+    "infographic_readback_verified": true,
+    "significance_rows": 4,
+    "blank_p_values": 4
+  },
+  "deployed_smoke": {
+    "version": "0.10.29",
+    "settings_sources": 1,
+    "archive_members": 11,
+    "infographic_preview": true,
+    "infographic_readback": true,
+    "blank_p_values": 4
+  }
+}

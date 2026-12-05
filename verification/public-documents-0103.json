@@ -1,0 +1,521 @@
+{
+  "date": "2026-12-03",
+  "version": "0.10.3",
+  "pi_release": "a33b95ab96816576",
+  "unit_tests": {
+    "windows": 37,
+    "pi": 37
+  },
+  "input": "Original owner wording and targeted follow-ups were replayed as typed turns through the running Pi service.",
+  "public_documents": {
+    "stage": "complete",
+    "checks": {
+      "search_reference": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "?curid=1846608"
+        ],
+        "answer_chars": 51,
+        "elapsed_seconds": 1.22
+      },
+      "open_reference": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "?curid=1846608"
+        ],
+        "answer_chars": 30,
+        "elapsed_seconds": 0.6
+      },
+      "reference_overview": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Consider the Lobster"
+        ],
+        "answer_chars": 486,
+        "elapsed_seconds": 19.96,
+        "method": "extractive"
+      },
+      "discover_and_download": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Consider the Lobster"
+        ],
+        "answer_chars": 81,
+        "elapsed_seconds": 35.51,
+        "links": [
+          "https://faculty.etsu.edu/odonnell/readings/lobster_dfwallace.pdf",
+          "https://www.columbia.edu/~col8/lobsterarticle.pdf"
+        ],
+        "source_url": "https://faculty.etsu.edu/odonnell/readings/lobster_dfwallace.pdf",
+        "bytes": 192223,
+        "sha256": "6e77f221c0691d9f1bedd0a60f05a46fcee89a65477dbec0c159362ffa750e64",
+        "receipt_matches": true,
+        "origin_matches": true,
+        "readable_pdf_pages": 9
+      },
+      "download_exact_columbia": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "lobsterarticle"
+        ],
+        "answer_chars": 75,
+        "elapsed_seconds": 14.44,
+        "source_url": "https://www.columbia.edu/~col8/lobsterarticle.pdf",
+        "bytes": 4099612,
+        "sha256": "56ada3a30c621d31a390087e32558a7f5a39575f3aac1da3180bdb7832d653d4",
+        "receipt_matches": true,
+        "origin_matches": true,
+        "readable_pdf_pages": 7
+      },
+      "summarize_columbia_scan": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "lobsterarticle"
+        ],
+        "answer_chars": 503,
+        "elapsed_seconds": 81.25,
+        "method": "extractive",
+        "cited_pages": [
+          "page 2",
+          "page 3",
+          "page 5",
+          "page 6"
+        ],
+        "source_urls": [
+          "https://www.columbia.edu/~col8/lobsterarticle.pdf"
+        ]
+      },
+      "open_second_publisher": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "rfc9110.html"
+        ],
+        "answer_chars": 33,
+        "elapsed_seconds": 1.82
+      },
+      "download_second_publisher": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "RFC 9110: HTTP Semantics"
+        ],
+        "answer_chars": 95,
+        "elapsed_seconds": 2.41,
+        "source_url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "bytes": 345269,
+        "sha256": "a5b85b6c9cb43f03c685f83f1837ef01f8ac90006c0ae2b15568db175e19b32f",
+        "receipt_matches": true,
+        "text_copy": true
+      },
+      "no_cross_conversation_download": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 72,
+        "elapsed_seconds": 0
+      }
+    }
+  },
+  "owner_trial": {
+    "stage": "complete",
+    "checks": {
+      "archive_list": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "PiVoxTEST-AI221-v2.zip"
+        ],
+        "answer_chars": 65,
+        "elapsed_seconds": 0.61,
+        "members": 11
+      },
+      "pdf_summary": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+        ],
+        "answer_chars": 620,
+        "elapsed_seconds": 0.62,
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "evidence_pages": [
+          "page 3",
+          "page 4",
+          "page 19",
+          "page 21",
+          "page 32",
+          "page 33"
+        ]
+      },
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 354,
+        "elapsed_seconds": 0.65
+      },
+      "open_pdf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 92,
+        "elapsed_seconds": 0.62
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 93,
+        "elapsed_seconds": 0.62
+      },
+      "paragraph_38": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+        ],
+        "answer_chars": 184,
+        "elapsed_seconds": 3.64
+      },
+      "spoken_presentation": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx"
+        ],
+        "answer_chars": 120,
+        "elapsed_seconds": 0.62,
+        "download_verified": true
+      },
+      "search_official": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [
+          "Vatican doctrinal documents index"
+        ],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.6
+      },
+      "open_suggested_declaration": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ],
+        "answer_chars": 71,
+        "elapsed_seconds": 2.42,
+        "citation_urls": [
+          "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ]
+      },
+      "unrelated_conversation": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 72,
+        "elapsed_seconds": 0
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0
+      },
+      "checklist_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.6
+      },
+      "checklist_followup": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 69,
+        "elapsed_seconds": 0
+      }
+    }
+  },
+  "core_regressions": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.01,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 7,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.84,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.83,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.09,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.86,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "whole_pdf": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.85,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 3",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 4",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 19",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 21",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 32",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 33",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          }
+        ],
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "contextual_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 3.33,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "fresh_conversation_archive": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 27.35,
+        "stages": [
+          "accepted",
+          "started",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 4",
+            "source": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf"
+          },
+          {
+            "locator": "rows 93–97",
+            "source": "PiVoxTEST-AI221/results/loeo_all_results.csv",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/results/loeo_all_results.csv"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  }
+}

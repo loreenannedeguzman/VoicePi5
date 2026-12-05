@@ -1,0 +1,545 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.7",
+  "pi_release": "4ec262ea30280e92",
+  "provider_free_tests": {
+    "windows": 34,
+    "raspberry_pi": 34
+  },
+  "latest_trial": {
+    "stage": "complete",
+    "checks": {
+      "spoken_numbered_title": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "doctest1"
+        ],
+        "answer_chars": 6245,
+        "elapsed_seconds": 0.61
+      },
+      "filename_typo": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "doctest1"
+        ],
+        "answer_chars": 6245,
+        "elapsed_seconds": 0.61
+      },
+      "comma_comparison": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "doctest1",
+          "doctest2"
+        ],
+        "answer_chars": 253,
+        "elapsed_seconds": 6.16,
+        "excerpt_fallback": false
+      },
+      "checklist_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.63
+      },
+      "grounded_followup": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 61,
+        "elapsed_seconds": 5.64
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0.07
+      }
+    }
+  },
+  "prior_owner_trial": {
+    "stage": "complete",
+    "checks": {
+      "bookshelf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.0
+      },
+      "archive_abstract": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "NASA_FINAL_PAPER.pdf"
+        ],
+        "answer_chars": 1647,
+        "elapsed_seconds": 0.61
+      },
+      "archive_unclear_name": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 78,
+        "elapsed_seconds": 0.0
+      },
+      "voice_repetition": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 24,
+        "elapsed_seconds": 0.0
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 216,
+        "elapsed_seconds": 0.61
+      },
+      "archive_size": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "N-CMAPSS_DS02-006.h5"
+        ],
+        "answer_chars": 89,
+        "elapsed_seconds": 0.6,
+        "observed_bytes": 2450472504
+      },
+      "local_numbered_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "doctest1"
+        ],
+        "answer_chars": 6245,
+        "elapsed_seconds": 0.6
+      },
+      "archive_findings": {
+        "passed": false,
+        "status": "answered",
+        "citations": [
+          "NASA_FINAL_PAPER.pdf"
+        ],
+        "answer_chars": 370,
+        "elapsed_seconds": 6.63,
+        "error": "XGBoost achieved the strongest overall performance among the tested models, with an MAE of 11.299, RMSE of 15.561, R^2 of 0.633, and the lowest maintenance decision cost. Diagnostic analyses showed that measured and virtual sensor summaries carry most of the predictive information, while operating-c"
+      },
+      "full_read_audio": {
+        "passed": true,
+        "wav_seconds": 623.08,
+        "audio_bytes": 29907678
+      },
+      "archive_context": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "NASA_FINAL_PAPER.pdf"
+        ],
+        "answer_chars": 481,
+        "elapsed_seconds": 9.03
+      },
+      "local_comparison": {
+        "passed": false,
+        "status": "unknown",
+        "citations": [],
+        "answer_chars": 81,
+        "elapsed_seconds": 19.86,
+        "error": "Unexpected response"
+      },
+      "beach_list": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.6
+      }
+    }
+  },
+  "prior_owner_trial_version": "0.9.6",
+  "prior_regressions": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 9,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.83,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.02,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "fresh_conversation_archive": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 6.49,
+        "stages": [
+          "accepted",
+          "started",
+          "verifying",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 4",
+            "source": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf"
+          },
+          {
+            "locator": "page 1",
+            "source": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf"
+          },
+          {
+            "locator": "rows 93–97",
+            "source": "PiVoxTEST-AI221/results/loeo_all_results.csv",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/results/loeo_all_results.csv"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "whole_pdf": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 22.68,
+        "stages": [
+          "accepted",
+          "reading_document",
+          "started",
+          "verifying",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 1",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 4",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 19",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 25",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 32",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 40",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          }
+        ],
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47
+        },
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "contextual_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 41.71,
+        "stages": [
+          "reading_web",
+          "waiting_provider",
+          "started",
+          "verifying",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 6.42,
+        "stages": [
+          "reading_web",
+          "started",
+          "verifying",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  },
+  "archive_findings_retest": {
+    "passed": true,
+    "status": "answered",
+    "citations": [
+      "NASA_FINAL_PAPER.pdf"
+    ],
+    "answer_chars": 678,
+    "elapsed_seconds": 9.63,
+    "locators": [
+      "page 1",
+      "page 3",
+      "page 4",
+      "page 5"
+    ],
+    "matches_strict_previous_page_gate": true
+  },
+  "local_comparison_retest": {
+    "label": "live_comparison",
+    "passed": true,
+    "status": "answered",
+    "citations": [
+      "doctest1",
+      "doctest2"
+    ],
+    "answer_chars": 230,
+    "elapsed_seconds": 11.48,
+    "excerpt_fallback": false
+  },
+  "forced_comparison_fallback": {
+    "label": "forced_fallback",
+    "passed": true,
+    "citations": [
+      "doctest1",
+      "doctest2"
+    ]
+  },
+  "speech": {
+    "short_reply": {
+      "audio_seconds": 9.13,
+      "passed": true,
+      "sent_full_text": true,
+      "engine": "gemini_alternate",
+      "attempts": [
+        {
+          "path": "gemini_primary",
+          "model": "gemini-3.8-flash-lite-tts",
+          "characters": 125,
+          "voice": "Aoede",
+          "success": false,
+          "error": "Gemini speech HTTP 429"
+        },
+        {
+          "path": "gemini_alternate",
+          "model": "gemini-2.5-flash-preview-tts",
+          "characters": 125,
+          "voice": "Aoede",
+          "success": true
+        }
+      ]
+    },
+    "medium_full_read": {
+      "audio_seconds": 90.51,
+      "passed": true,
+      "sent_full_text": true,
+      "engine": "local",
+      "attempts": [
+        {
+          "path": "gemini_primary",
+          "model": "gemini-3.8-flash-lite-tts",
+          "characters": 1600,
+          "voice": "Aoede",
+          "success": false,
+          "error": "Gemini speech HTTP 429"
+        },
+        {
+          "path": "gemini_alternate",
+          "model": "gemini-2.5-flash-preview-tts",
+          "characters": 1600,
+          "voice": "Aoede",
+          "success": false,
+          "error": "Gemini alternate speech HTTP 429"
+        }
+      ]
+    }
+  },
+  "speech_and_browser_source_version": "0.9.6",
+  "browser_music_and_pdf": {
+    "browser": "Chromium on Pi with muted audio",
+    "music_playing_while_reading": true,
+    "volume_after_command": 0.45,
+    "volume_during_speech": 0.16,
+    "restored_volume": 0.45,
+    "browser_pdf_inline_http": 200,
+    "pdf_page_fragment": 2,
+    "requested_sentence_cited": true
+  },
+  "physical_audio_verified": false
+}

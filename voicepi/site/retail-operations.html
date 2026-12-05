@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Retail replenishment · VoicePi</title>
+  <link rel="stylesheet" href="/assets/retail.css">
+  <script defer src="/assets/retail-operations.js"></script>
+</head>
+<body>
+  <header class="top"><a href="/">VoicePi</a></header>
+  <main class="operations">
+    <div class="head">
+      <div><h1>Retail replenishment</h1><p class="secondary" id="scope"></p></div>
+      <nav aria-label="Dashboard sections"><a href="#branches">Branches</a> <a href="#inventory">Inventory</a> <a href="#scenario">Scenario</a> <a href="#exceptions">Exceptions</a></nav>
+    </div>
+    <p id="status" role="status">Loading the source snapshots…</p>
+    <section class="metrics" id="metrics" aria-label="Replenishment overview"></section>
+    <section class="card" id="branches" aria-labelledby="branch-heading">
+      <h2 id="branch-heading">Branch directory</h2>
+      <div class="filters">
+        <label>Search branches <input id="branch-search" type="search" placeholder="Code, city, name or distribution centre"></label>
+        <label>Island group <select id="branch-island"><option value="">All island groups</option></select></label>
+        <label>Region <select id="branch-region"><option value="">All regions</option></select></label>
+        <label>Store format <select id="branch-format"><option value="">All formats</option></select></label>
+        <label>Operating hours <select id="branch-hours"><option value="">All schedules</option><option value="24">Open 24 hours</option><option value="limited">Limited hours</option></select></label>
+      </div>
+      <p id="branch-count" class="secondary" aria-live="polite"></p>
+      <div class="table-wrap branch-operations" role="region" aria-label="Branch directory rows" tabindex="0">
+        <table><thead><tr><th scope="col">Branch</th><th scope="col">City</th><th scope="col">Region and island group</th><th scope="col">Format</th><th scope="col">Operating hours</th><th scope="col">Staff</th><th scope="col">POS lanes</th><th scope="col">Assigned distribution centre</th></tr></thead><tbody id="branch-rows"></tbody></table>
+      </div>
+      <div class="operations-summaries">
+        <div><h3>Island groups</h3><div class="table-wrap" role="region" aria-label="Island totals" tabindex="0"><table><thead><tr><th scope="col">Island group</th><th scope="col">Branches</th><th scope="col">Open 24 hours</th><th scope="col">Staff</th><th scope="col">POS lanes</th></tr></thead><tbody id="island-rows"></tbody></table></div></div>
+        <div><h3>Regions</h3><div class="table-wrap" role="region" aria-label="Regional totals" tabindex="0"><table><thead><tr><th scope="col">Region</th><th scope="col">Branches</th><th scope="col">Open 24 hours</th><th scope="col">Staff</th><th scope="col">POS lanes</th></tr></thead><tbody id="region-rows"></tbody></table></div></div>
+      </div>
+    </section>
+    <section class="card" id="inventory" aria-labelledby="inventory-heading">
+      <h2 id="inventory-heading">Inventory and replenishment</h2>
+      <p class="secondary">A record is below point when on-hand units are strictly below the workbook’s recorded reorder point.</p>
+      <div class="filters">
+        <label>Search inventory <input id="product-search" type="search" placeholder="Product or SKU"></label>
+        <label>Retailer <select id="product-retailer"><option value="">Both retailers</option></select></label>
+        <label>Category <select id="product-category"><option value="">All categories</option></select></label>
+        <label>Stock status <select id="product-status"><option value="">All records</option><option value="below">Below recorded reorder point</option><option value="zero">Zero stock</option><option value="High">Unusually high stock</option><option value="Low">Unusually low stock</option><option value="unknown">Missing stock or point</option></select></label>
+        <label>Geographic evidence <select id="product-geography"><option value="">All records</option><option value="branch">Verified branch assignment</option><option value="centre">Verified distribution-centre association</option><option value="location">Stated geographic scope</option></select></label>
+        <label>Sort by <select id="product-sort"><option value="shortfall">Largest gap to reorder point</option><option value="lowest">Lowest on-hand quantity</option><option value="highest">Highest on-hand quantity</option><option value="name">Product name</option></select></label>
+      </div>
+      <p id="product-count" class="secondary" aria-live="polite"></p>
+      <div class="table-wrap" role="region" aria-label="Inventory rows" tabindex="0"><table><thead><tr><th scope="col">Product</th><th scope="col">Retailer and category</th><th scope="col">On hand</th><th scope="col">Reorder point</th><th scope="col">Recorded reorder qty</th><th scope="col">30-day units sold</th><th scope="col">Supplier lead time</th><th scope="col">Store or geographic evidence</th><th scope="col">Stock signal</th></tr></thead><tbody id="product-rows"></tbody></table></div>
+      <div class="pagination"><span id="product-page"></span><div><button id="previous" type="button">Previous</button> <button id="next" type="button">Next</button></div></div>
+      <p class="secondary">Unusual stock means a quantity outside 1.5 interquartile ranges from its retailer-category quartiles. It flags unusual counts for review.</p>
+    </section>
+    <section class="card" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Retailers and priority categories</h2>
+      <div class="table-wrap" role="region" aria-label="Retailer stock comparison" tabindex="0"><table><thead><tr><th scope="col">Retailer</th><th scope="col">Snapshot location</th><th scope="col">Assessed rows</th><th scope="col">Below recorded point</th><th scope="col">At recorded point</th><th scope="col">Below-point rate</th><th scope="col">Zero stock</th><th scope="col">Supplier lead time present</th></tr></thead><tbody id="retailer-rows"></tbody></table></div>
+      <div class="table-wrap" role="region" aria-label="Categories that warrant review" tabindex="0"><table><thead><tr><th scope="col">Retailer</th><th scope="col">Category</th><th scope="col">Below recorded point</th><th scope="col">Assessed rows</th><th scope="col">Below-point rate</th></tr></thead><tbody id="category-rows"></tbody></table></div>
+    </section>
+    <section class="card" id="scenario" aria-labelledby="scenario-heading">
+      <h2 id="scenario-heading">Replenishment scenario</h2>
+      <p class="secondary">Changes apply to the selected retailer, product search, category and geographic scope. Stock-status filters control the table view. The recorded thresholds remain visible in the inventory table.</p>
+      <div class="filters scenario-inputs">
+        <label>Hypothetical reorder point (units) <input id="scenario-point" type="number" min="0" step="1" max="1000000" placeholder="Use each recorded point"></label>
+        <label>Hypothetical on-hand adjustment (units per row) <input id="scenario-adjust" type="number" min="-1000000" max="1000000" step="1" value="0"></label>
+      </div>
+      <p class="secondary">The scenario floors adjusted stock at zero. Missing on-hand quantities stay unknown.</p>
+      <div id="scenario-results" class="metrics" aria-live="polite"></div>
+    </section>
+    <section class="card" id="exceptions" aria-labelledby="exceptions-heading">
+      <h2 id="exceptions-heading">Evidence and exceptions</h2>
+      <ul id="operations-exceptions"></ul>
+      <details><summary>Source fields and reconciled cells</summary><div id="operations-sources"></div></details>
+    </section>
+  </main>
+</body>
+</html>

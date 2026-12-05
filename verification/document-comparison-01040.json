@@ -1,0 +1,438 @@
+{
+  "version": "0.10.40",
+  "date": "2026-12-04",
+  "pi_release": "ed12089333e48a79",
+  "pi_tests": 60,
+  "replay_mode": "Saved transcripts, actual attached archive, public literature and arXiv feeds, a live DOI comparison and an independent Markdown attachment.",
+  "receipts": {
+    "owner_live": 1755,
+    "first_suite": 1776,
+    "final_suite": 1788,
+    "transcript_replay": 1789,
+    "activation": 1790,
+    "deployed_browser_api": 1791
+  },
+  "owner_live_before": [
+    {
+      "question": "On the internet, look for similar papers to the topic of NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which paper in the selected ZIP should I compare with the public studies?",
+      "continued_question": null,
+      "links": null
+    },
+    {
+      "question": "Compare the NASA final paper. with a paper on the internet.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I couldn’t verify both the local and web sides of the comparison.",
+      "continued_question": null,
+      "links": null
+    },
+    {
+      "question": "in archive in the internet look for similar papers",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026). Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "continued_question": null,
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ]
+    },
+    {
+      "question": "in arxiv, look for similar papers",
+      "origin": "typed",
+      "status": "clarification",
+      "answer": "Which topic should I search on arXiv?",
+      "continued_question": null,
+      "links": null
+    },
+    {
+      "question": "search for papers with similar topic to the nasa  final paper",
+      "origin": "typed",
+      "status": "clarification",
+      "answer": "I couldn’t match that document title. What is the exact title or public link?",
+      "continued_question": null,
+      "links": null
+    }
+  ],
+  "replay_summary": {
+    "search_only": true,
+    "generic_public_comparison": true,
+    "contextual_catalog": true,
+    "arxiv_anchored": true,
+    "followup_kept_arxiv": true,
+    "explicit_doi": true,
+    "standalone_markdown": true,
+    "no_unrequested_download": true
+  },
+  "replay_turns": [
+    {
+      "prompt": "What are the files in pbox test AI 221 V2 zip?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 11
+    },
+    {
+      "prompt": "What is the difference between AI 221 proposal and NASA final paper?",
+      "status": "answered",
+      "answer": "The AI 221 proposal focuses on the NASA C-MAPSS FD001 dataset with simulated turbofan engines under a single operating condition and single fault mode. The NASA final paper implements specific models including a naive mean baseline, Ridge Regression, Random Forest, and XGBoost tested on held-out Unit 5. The AI 221 proposal uses a fixed threshold of 30 cycles as a reference operating point for threshold-based maintenance decisions. The NASA final paper applies a decision-aware layer converting continuous RUL predictions into maintenance alerts using a threshold of 20 cycles.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "locator": "page 2",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 3",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 13406
+    },
+    {
+      "prompt": "On the internet, look for similar papers to the topic of NASA final paper.",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026). Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 3441
+    },
+    {
+      "prompt": "Compare the NASA final paper. with a paper on the internet.",
+      "status": "answered",
+      "answer": "The local paper by Ubalde and de Guzman uses the NASA N-CMAPSS DS02-006 dataset, whereas the public paper by Tezcan and Kuscu evaluates models on the NASA CMAPSS FD001 dataset. The local paper engineers 128 features from operating conditions, measured sensors, and virtual sensors aggregated at the cycle level, while the public paper uses 21 on-board sensor channels with a piecewise linear degradation label capped at 125 cycles. Both studies evaluate classical machine learning models including regression, random forest, and gradient boosting, but the local paper also includes an asymmetric prognostic scoring and maintenance decision cost layer. The local paper reports that XGBoost achieved MAE = 11.299, RMSE = 15.561, and R2 = 0.633, whereas the public paper reports that Random Forest achieved RMSE = 17.09, MAE = 12.10, and R2 = 0.818.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 15545
+    },
+    {
+      "prompt": "in archive in the internet look for similar papers",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026). Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 3104
+    },
+    {
+      "prompt": "in arxiv, look for similar papers",
+      "status": "answered",
+      "answer": "I found 5 recent arXiv preprints on Remaining Useful Life Prediction, ordered by submission date. RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction (2026-11-26). Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks (2026-10-25). Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction (2026-10-01). Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction (2026-09-25). Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings (2026-09-25).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "source": "Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2610.34159v1"
+        },
+        {
+          "source": "Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2610.01530v1"
+        },
+        {
+          "source": "Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2609.31338v1"
+        },
+        {
+          "source": "Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2609.30972v1"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction (2026-11-26)",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "title": "Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks (2026-10-25)",
+          "url": "https://arxiv.org/abs/2610.34159v1"
+        },
+        {
+          "title": "Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction (2026-10-01)",
+          "url": "https://arxiv.org/abs/2610.01530v1"
+        },
+        {
+          "title": "Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction (2026-09-25)",
+          "url": "https://arxiv.org/abs/2609.31338v1"
+        },
+        {
+          "title": "Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings (2026-09-25)",
+          "url": "https://arxiv.org/abs/2609.30972v1"
+        }
+      ],
+      "ms": 627
+    },
+    {
+      "prompt": "search for papers with similar topic to the nasa  final paper",
+      "status": "answered",
+      "answer": "I found 5 recent arXiv preprints on Remaining Useful Life Prediction, ordered by submission date. RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction (2026-11-26). Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks (2026-10-25). Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction (2026-10-01). Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction (2026-09-25). Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings (2026-09-25).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "source": "Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2610.34159v1"
+        },
+        {
+          "source": "Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2610.01530v1"
+        },
+        {
+          "source": "Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2609.31338v1"
+        },
+        {
+          "source": "Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2609.30972v1"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction (2026-11-26)",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "title": "Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks (2026-10-25)",
+          "url": "https://arxiv.org/abs/2610.34159v1"
+        },
+        {
+          "title": "Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction (2026-10-01)",
+          "url": "https://arxiv.org/abs/2610.01530v1"
+        },
+        {
+          "title": "Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction (2026-09-25)",
+          "url": "https://arxiv.org/abs/2609.31338v1"
+        },
+        {
+          "title": "Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings (2026-09-25)",
+          "url": "https://arxiv.org/abs/2609.30972v1"
+        }
+      ],
+      "ms": 238
+    },
+    {
+      "prompt": "Compare the NASA final paper with https://doi.org/10.3390/engproc2026150075.",
+      "status": "answered",
+      "answer": "The local paper uses the NASA N-CMAPSS DS02-006 dataset focusing on Unit 5 as a held-out engine, whereas the public paper uses the classic NASA CMAPSS FD001 simulation dataset. Both papers evaluate classical machine learning approaches including random forest and gradient boosting or XGBoost for remaining useful life prediction. The local paper additionally incorporates an asymmetric RUL scoring system and a decision-aware maintenance cost layer.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 19309
+    },
+    {
+      "prompt": "Compare this document with https://doi.org/10.3390/engproc2026150075",
+      "status": "answered",
+      "answer": "The local document Telemetry benchmark notes.md outlines using operating cycles and sensor telemetry to predict remaining useful life, noting that maintenance decisions depend on false negative costs. In the public paper, Random Forest achieved the best performance with an RMSE of 17.09, MAE of 12.10, and R2 of 0.818.",
+      "sources": [
+        {
+          "source": "Telemetry benchmark notes.md",
+          "locator": "lines 1–3",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 19491
+    },
+    {
+      "prompt": "Goodbye.",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 0
+    }
+  ],
+  "deployed_smoke": {
+    "version": "0.10.40",
+    "related_search": true,
+    "cited_comparison": true,
+    "arxiv_followup": true,
+    "benchmark_adapter": true
+  }
+}

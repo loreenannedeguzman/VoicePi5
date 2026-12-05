@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c19">
+  <title>VoicePi</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="masthead">
+      <div class="identity">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <h1>VoicePi</h1>
+      </div>
+      <button id="open-sources" type="button" class="secondary">Sources</button>
+    </header>
+    <div class="layout">
+      <section class="conversation" aria-labelledby="conversation-title">
+          <div class="conversation-header"><h2 id="conversation-title" class="sr-only">Conversation</h2><span id="state" class="status" role="status">Stopped</span></div>
+        <div id="thread" class="thread" aria-live="polite" aria-relevant="additions">
+          <p id="empty" class="empty">Ask by voice or text. Add files in Sources.</p>
+        </div>
+        <p id="transcript" class="transcript" aria-live="off" hidden></p>
+        <form id="ask">
+          <label class="sr-only" for="question">Your question</label>
+          <textarea id="question" rows="2" maxlength="2500" placeholder="Message VoicePi…" required></textarea>
+          <div class="controls">
+            <button id="microphone" type="button" class="microphone" aria-pressed="false" title="Start mic">
+              <span class="mic-icon" aria-hidden="true"></span><span id="mic-label" class="sr-only">Start mic</span>
+            </button>
+            <button id="send" type="submit" class="secondary">Send</button>
+            <button id="stop" type="button" class="secondary" disabled>Stop</button>
+          </div>
+        </form>
+        <p id="source-summary" class="source-summary" role="status" hidden></p>
+      </section>
+      <aside class="activity" aria-labelledby="activity-title">
+        <h2 id="activity-title">Activity</h2>
+        <p id="activity-empty" class="muted">Requests in this conversation appear here.</p>
+        <ol id="activity-list" class="activity-list"></ol>
+      </aside>
+    </div>
+  </main>
+  <dialog id="sources" aria-labelledby="sources-title">
+    <div class="sources-header">
+      <h2 id="sources-title">Sources</h2>
+      <form method="dialog"><button class="secondary" autofocus>Close</button></form>
+    </div>
+    <p id="connection" class="muted" role="status" hidden></p>
+    <div id="upload-form">
+      <label class="file-picker" for="uploads">Add ZIP or documents</label>
+      <input id="uploads" type="file" multiple>
+    </div>
+    <p id="upload-state" class="muted" role="status"></p>
+    <label for="collection" class="select-label">Use sources from</label>
+    <select id="collection"><option value="">All uploaded files</option></select>
+    <ul id="source-list"></ul>
+  </dialog>
+  <dialog id="remove-source" aria-labelledby="remove-source-title" aria-describedby="remove-source-description">
+    <h2 id="remove-source-title">Remove source?</h2>
+    <p id="remove-source-description"></p>
+    <form method="dialog" class="source-actions">
+      <button type="submit" value="cancel" class="secondary" autofocus>Cancel</button>
+      <button type="submit" value="remove" class="secondary remove-source">Remove</button>
+    </form>
+  </dialog>
+</body>
+</html>

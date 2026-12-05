@@ -1,0 +1,18 @@
+{
+  "version": "0.6.0",
+  "pi_release": "122047df803294e8",
+  "windows_tests": 23,
+  "raspberry_pi_tests": 23,
+  "browser": {
+    "browser": "Chromium on the Pi",
+    "form_status": 303,
+    "authorization_host": "accounts.google.com",
+    "requested_scope": "gmail.readonly",
+    "uses_s256": true
+  },
+  "oauth_client": "Reused the Google Desktop client configuration on the Pi. A fresh authorization is requested for Gmail read access.",
+  "personal_mailbox": {
+    "status": "waiting_for_owner_consent",
+    "mail_message_content_accessed": false
+  }
+}

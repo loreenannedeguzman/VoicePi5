@@ -1,0 +1,169 @@
+{
+  "version": "0.10.25",
+  "pi_release": "2fbbb4341ad04528",
+  "unit_tests_passed": 57,
+  "health": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.25"
+  },
+  "benchmark_adapter": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.25"
+  },
+  "original_archive": {
+    "health": {
+      "ok": true,
+      "name": "VoicePi",
+      "version": "0.10.25"
+    },
+    "sha256": "b55090557c0d27567eb09d8c715a1958c77a03f908a824cc20b7dde076f61cb2",
+    "sources": 10,
+    "passages": 43
+  },
+  "replay": [
+    {
+      "prompt": "Read the abstract of the final paper.",
+      "status": "answered",
+      "answer": "Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure. Although RUL models are commonly evaluated using regression metrics such as mean absolute error (MAE) and root mean squared error (RMSE), practical maintenance settings also require attention to asymmetric prognostic risk and threshold-based maintenance decisions. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. The study focuses on one held-out engine, Unit 5, while using the other development engines for training. High-frequency sensor observations are aggregated into cycle-level features to create an interpretable tabular learning problem suitable for classical regression models. Ridge Regression, Random Forest, and XGBoost are compared against a naive mean baseline using predictive accuracy, asymmetric RUL scoring, residual analysis by degradation phase, feature diagnostics, and a decision-aware maintenance cost layer. Results show that XGBoost achieves the strongest overall performance among the tested models, with MAE = 11.299, RMSE = 15.561,R 2 = 0.633, and the lowest maintenance decision cost. Diagnostic analyses show that measured and virtual sensor summaries carry most of the predictive information, while operating-condition variables alone are insufficient for accurate RUL prediction. The study provides a transparent and rigorous classical machine learning baseline for RUL estimation on N-CMAPSS while avoiding claims of leaderboard-level or deployment-ready performance.",
+      "evidence": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "digest": "862eddea596e6475932c38559a4af099f6b9ec3d997304dc989bddd80fd921e6",
+          "quotes": [
+            "Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure. Although RUL models are commonly evaluated using"
+          ]
+        }
+      ],
+      "elapsed_ms": 194
+    },
+    {
+      "prompt": "What are the files inside P-Box Test AI 221?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v1.zip contains 10 files.",
+      "evidence": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip",
+          "locator": "ZIP member directory",
+          "digest": "b55090557c0d27567eb09d8c715a1958c77a03f908a824cc20b7dde076f61cb2",
+          "quotes": [
+            "PiVoxTEST-AI221/INDEX.md\nPiVoxTEST-AI221/data/CMAPSS dataset readme.txt\nPiVoxTEST-AI221/data/RUL_FD001.txt\nPiVoxTEST-AI221/data/RUL_FD004.txt\nPiVoxTEST-AI221/papers/AI221 Proposal.pdf\nPiVoxTEST-AI221/papers/NASA_FINAL_PA"
+          ]
+        }
+      ],
+      "elapsed_ms": 12,
+      "members": [
+        "PiVoxTEST-AI221/INDEX.md",
+        "PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+        "PiVoxTEST-AI221/data/RUL_FD001.txt",
+        "PiVoxTEST-AI221/data/RUL_FD004.txt",
+        "PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+        "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "PiVoxTEST-AI221/results/loeo_all_results.csv",
+        "PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+        "PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+        "PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx"
+      ],
+      "mode": "uploaded_inventory"
+    },
+    {
+      "prompt": "Extract the files inside. Pbox test AI 221 zip.",
+      "status": "local",
+      "answer": "I extracted 10 files from PiVoxTEST-AI221-v1.zip and saved them on the Pi.",
+      "evidence": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip",
+          "locator": "ZIP member directory",
+          "digest": "b55090557c0d27567eb09d8c715a1958c77a03f908a824cc20b7dde076f61cb2",
+          "quotes": [
+            "PiVoxTEST-AI221/INDEX.md\nPiVoxTEST-AI221/data/CMAPSS dataset readme.txt\nPiVoxTEST-AI221/data/RUL_FD001.txt\nPiVoxTEST-AI221/data/RUL_FD004.txt\nPiVoxTEST-AI221/papers/AI221 Proposal.pdf\nPiVoxTEST-AI221/papers/NASA_FINAL_PA"
+          ]
+        }
+      ],
+      "elapsed_ms": 50,
+      "members": [
+        "PiVoxTEST-AI221/INDEX.md",
+        "PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+        "PiVoxTEST-AI221/data/RUL_FD001.txt",
+        "PiVoxTEST-AI221/data/RUL_FD004.txt",
+        "PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+        "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "PiVoxTEST-AI221/results/loeo_all_results.csv",
+        "PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+        "PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+        "PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx"
+      ],
+      "mode": "uploaded_extraction",
+      "downloaded_files_verified": 10
+    },
+    {
+      "prompt": "Summarize the abstract of NASA_FINAL_PAPER.pdf from the selected ZIP. Cite the page.",
+      "status": "answered",
+      "answer": "The paper presents a classical machine learning case study for Remaining Useful Life (RUL) prediction using the NASA N-CMAPSS DS02-006 dataset. The study focuses on Unit 5 as a held-out engine while training on the other development engines. High-frequency sensor observations are aggregated into cycle-level features for classical regression models including Ridge Regression, Random Forest, and XGBoost. XGBoost achieves the strongest overall performance with MAE = 11.299, RMSE = 15.561, R2 = 0.633, and the lowest maintenance decision cost. Diagnostic analyses show that measured and virtual sensor summaries carry most of the predictive information, while operating-condition variables alone are insufficient. The study provides a transparent and rigorous baseline while avoiding claims of leaderboard-level or deployment-ready performance.",
+      "evidence": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "digest": "862eddea596e6475932c38559a4af099f6b9ec3d997304dc989bddd80fd921e6",
+          "quotes": [
+            "This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset.",
+            "The study focuses on one held-out engine, Unit 5, while using the other development engines for training.",
+            "High-frequency sensor observations are aggregated into cycle-level features to create an interpretable tabular learning problem suitable for classical regression models.",
+            "Results show that XGBoost achieves the strongest overall performance among the tested models, with MAE = 11.299, RMSE = 15.561,R 2 = 0.633, and the lowest maintenance decision cost.",
+            "Diagnostic analyses show that measured and virtual sensor summaries carry most of the predictive information, while operating-condition variables alone are insufficient for accurate RUL prediction.",
+            "The study provides a transparent and rigorous classical machine learning baseline for RUL estimation on N-CMAPSS while avoiding claims of leaderboard-level or deployment-ready performance."
+          ]
+        }
+      ],
+      "elapsed_ms": 9072
+    },
+    {
+      "prompt": "Compare the objective in AI221 Proposal.pdf with the results reported in NASA_FINAL_PAPER.pdf. Cite the relevant page from both PDFs.",
+      "status": "answered",
+      "answer": "The final paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset, focusing on held-out Unit 5. The proposal objective is evaluated on NASA C-MAPSS FD001, whereas the final paper reports results on NASA N-CMAPSS DS02-006.",
+      "evidence": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "digest": "862eddea596e6475932c38559a4af099f6b9ec3d997304dc989bddd80fd921e6",
+          "quotes": [
+            "This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. The study focuses on one held-out engine, Unit 5",
+            "This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset."
+          ]
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "locator": "page 1",
+          "archive_member": "PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "digest": "a30a289795b53a3601243c7afd70386e557006b9b84c48f6bdb7008e382d8bb1",
+          "quotes": [
+            "The study uses theNASA C-MAPSS FD001subset"
+          ]
+        }
+      ],
+      "elapsed_ms": 9876
+    }
+  ],
+  "existing_upload_check": {
+    "health": {
+      "ok": true,
+      "name": "VoicePi",
+      "version": "0.10.25"
+    },
+    "members": 10,
+    "reused_existing_upload": true,
+    "abstract_citation": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+    "abstract_locator": "page 1"
+  },
+  "pi_receipts": {
+    "unit_tests": "1319",
+    "original_archive_replay": "1320",
+    "activation": "1321",
+    "existing_upload_check": "1322"
+  }
+}

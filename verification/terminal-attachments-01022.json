@@ -1,0 +1,69 @@
+{
+  "version": "0.10.22",
+  "pi_release": "b4d3bc0a8c7de403",
+  "unit_tests_passed": 53,
+  "live_cli": [
+    {
+      "source": "source-flow.mmd",
+      "status": "answered",
+      "answer": "The diagram starts with a browser client sending a file upload to the VoicePi intake. The VoicePi intake passes extracted passages to the local source index. The local source index provides line-cited evidence to generate the VoicePi answer.",
+      "evidence": [
+        {
+          "source": "source-flow.mmd",
+          "locator": "lines 1–4",
+          "quotes": [
+            "Browser[\"Browser client\"] -->|\"File upload\"| Intake[\"VoicePi intake\"]",
+            "Intake -->|\"Extracted passages\"| Index[\"Local source index\"]",
+            "Index -->|\"Line-cited evidence\"| Answer[\"VoicePi answer\"]"
+          ]
+        }
+      ],
+      "elapsed_ms": 10434
+    },
+    {
+      "source": "architecture.md",
+      "status": "answered",
+      "answer": "The laptop terminal reaches VoicePi via an SSH port forwarding tunnel on localhost port 18797. The terminal sends file paths and questions, and uploads, submits, and reads answers over the SSH tunnel.",
+      "evidence": [
+        {
+          "source": "architecture.md",
+          "locator": "lines 1–34",
+          "quotes": [
+            "LaptopTerminal[\"Terminal client · localhost 18797\"]",
+            "LaptopTerminal <-->|\"Upload, submit and read answer over SSH tunnel\"| Service"
+          ]
+        },
+        {
+          "source": "architecture.md",
+          "locator": "lines 68–101",
+          "quotes": [
+            "Person -->|\"File paths and question\"| Terminal",
+            "Terminal <-->|\"Uploads, selected collection and cited answer\"| API"
+          ]
+        }
+      ],
+      "elapsed_ms": 15553
+    }
+  ],
+  "health": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.22"
+  },
+  "benchmark_adapter": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.22"
+  },
+  "checks": {
+    "hermes": true,
+    "gemini_configured": true,
+    "ocr": true,
+    "semantic_configured": true,
+    "mail_configured": true
+  },
+  "attach_control_served": true,
+  "tests_receipt": "1182",
+  "live_receipt": "1183",
+  "activation_receipt": "1184"
+}

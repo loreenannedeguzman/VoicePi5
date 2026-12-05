@@ -1,0 +1,339 @@
+{
+  "validation_date": "2026-12-02",
+  "version": "0.8.2",
+  "pi_release": "9801595fc4174113",
+  "scope": "Read-only access, provenance, local PDF extraction, whole-document RAG, and web discovery",
+  "input": "Exact typed replay of trial wording in separate production conversations. No additional personal Gmail read.",
+  "filesystem_and_retrieval": {
+    "version": "0.8.2",
+    "folder_inventory_counts_only": {
+      "Downloads": {
+        "exists": true,
+        "visible_regular_files": 9,
+        "visible_subfolders": 1
+      },
+      "Documents": {
+        "exists": true,
+        "visible_regular_files": 53,
+        "visible_subfolders": 1
+      },
+      "workspace": {
+        "configured_reference_folder": false
+      }
+    },
+    "pdf_pages": 47,
+    "page_10_begins_with_continuation": true,
+    "page_10_single_sentence_selection_contains_internal_terminator": true,
+    "page_10_footnote_contains_private_use": true,
+    "music_intent": {
+      "other_music": null,
+      "explicit_folder": [
+        "list",
+        ""
+      ]
+    },
+    "pdf_match": {
+      "spoken_variant_matches": 0,
+      "short_title_matches": 1
+    },
+    "retrieval_diagnostics": {
+      "Give a summary of the entire document.": {
+        "reference_only": false,
+        "references": 0,
+        "relevant_pages_ranked": []
+      },
+      "Summarize Magnifica Humanitas.": {
+        "reference_only": true,
+        "references": 1,
+        "relevant_pages_ranked": [
+          "page 44",
+          "page 47",
+          "page 23"
+        ],
+        "indexed_pdf_pages": 47
+      },
+      "What does this document say about the key to the entire societal question?": {
+        "reference_only": true,
+        "references": 1,
+        "relevant_pages_ranked": [
+          "page 10",
+          "page 35",
+          "page 3"
+        ],
+        "indexed_pdf_pages": 47
+      }
+    }
+  },
+  "web_backend": "Wikipedia",
+  "web_search": [
+    {
+      "query": "Pontificia Humanitas",
+      "results": 5,
+      "exact_title_returned": false,
+      "elapsed_seconds": 1.1
+    },
+    {
+      "query": "Magnifica Humanitas",
+      "results": 5,
+      "exact_title_returned": true,
+      "elapsed_seconds": 0.53
+    }
+  ],
+  "direct_connector_fetch": {
+    "official_page_fetch": true,
+    "official_url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+    "record_count": 1,
+    "title_found": true
+  },
+  "production_replay": {
+    "open_pdf": {
+      "terminal_stage": "completed",
+      "result_status": "local",
+      "generic_unknown": false,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 92,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 0.6,
+      "stages": [
+        "accepted",
+        "completed"
+      ],
+      "view_page": 1
+    },
+    "page_ten": {
+      "terminal_stage": "completed",
+      "result_status": "local",
+      "generic_unknown": false,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 93,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 0.6,
+      "stages": [
+        "accepted",
+        "completed"
+      ],
+      "view_page": 10
+    },
+    "first_sentence": {
+      "terminal_stage": "completed",
+      "result_status": "local",
+      "generic_unknown": false,
+      "evidence_count": 1,
+      "cited_pages": [
+        10
+      ],
+      "cites_official_web_page": false,
+      "answer_chars": 333,
+      "answer_has_private_use_markers": true,
+      "elapsed_seconds": 0.6,
+      "stages": [
+        "accepted",
+        "completed"
+      ],
+      "view_page": 10
+    },
+    "downloads_list": {
+      "terminal_stage": "completed",
+      "result_status": "unknown",
+      "generic_unknown": true,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 12,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 3.6,
+      "stages": [
+        "accepted",
+        "started",
+        "completed"
+      ]
+    },
+    "whole_document_context": {
+      "terminal_stage": "completed",
+      "result_status": "answered",
+      "generic_unknown": false,
+      "evidence_count": 1,
+      "cited_pages": [
+        1
+      ],
+      "cites_official_web_page": false,
+      "answer_chars": 53,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 4.8,
+      "stages": [
+        "accepted",
+        "started",
+        "verifying",
+        "completed"
+      ]
+    },
+    "documents_list": {
+      "terminal_stage": "completed",
+      "result_status": "unknown",
+      "generic_unknown": true,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 12,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 60.2,
+      "stages": [
+        "accepted",
+        "waiting_provider",
+        "started",
+        "completed"
+      ]
+    },
+    "whole_document_named": {
+      "terminal_stage": "completed",
+      "result_status": "unknown",
+      "generic_unknown": true,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 12,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 63.8,
+      "stages": [
+        "accepted",
+        "waiting_provider",
+        "started",
+        "completed"
+      ]
+    },
+    "workspace_list": {
+      "terminal_stage": "completed",
+      "result_status": "unknown",
+      "generic_unknown": true,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 12,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 63.2,
+      "stages": [
+        "accepted",
+        "waiting_provider",
+        "started",
+        "completed"
+      ]
+    },
+    "web_spoken_title": {
+      "terminal_stage": "completed",
+      "result_status": "unknown",
+      "generic_unknown": true,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 12,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 58.4,
+      "stages": [
+        "accepted",
+        "waiting_provider",
+        "started",
+        "completed"
+      ]
+    },
+    "music_filter": {
+      "terminal_stage": "completed",
+      "result_status": "unknown",
+      "generic_unknown": true,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 12,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 56.6,
+      "stages": [
+        "accepted",
+        "waiting_provider",
+        "started",
+        "completed"
+      ]
+    },
+    "music_list": {
+      "terminal_stage": "completed",
+      "result_status": "local",
+      "generic_unknown": false,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 178,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 0.0,
+      "stages": [
+        "completed"
+      ]
+    },
+    "web_correct_title": {
+      "terminal_stage": "completed",
+      "result_status": "unknown",
+      "generic_unknown": true,
+      "evidence_count": 0,
+      "cited_pages": [],
+      "cites_official_web_page": false,
+      "answer_chars": 12,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 55.4,
+      "stages": [
+        "accepted",
+        "waiting_provider",
+        "started",
+        "completed"
+      ]
+    },
+    "web_known_url": {
+      "terminal_stage": "completed",
+      "result_status": "answered",
+      "generic_unknown": false,
+      "evidence_count": 1,
+      "cited_pages": [
+        1
+      ],
+      "cites_official_web_page": false,
+      "answer_chars": 136,
+      "answer_has_private_use_markers": false,
+      "elapsed_seconds": 64.4,
+      "stages": [
+        "accepted",
+        "waiting_provider",
+        "started",
+        "verifying",
+        "completed"
+      ]
+    }
+  },
+  "summary_source_identity": {
+    "active_pdf_source_identity_checked_by_sha256": true,
+    "matched_summary_requests": [
+      {
+        "status": "unknown",
+        "open_pdf_digest_citations": 0,
+        "other_digest_citations": 0,
+        "total_citations": 0
+      },
+      {
+        "status": "answered",
+        "open_pdf_digest_citations": 0,
+        "other_digest_citations": 1,
+        "total_citations": 1
+      }
+    ]
+  },
+  "explicit_web_source_identity": {
+    "matched_explicit_web_requests": [
+      {
+        "status": "answered",
+        "explicit_vatican_url_citations": 0,
+        "open_pdf_digest_citations": 1,
+        "other_digest_citations": 0,
+        "total_citations": 1
+      }
+    ]
+  }
+}

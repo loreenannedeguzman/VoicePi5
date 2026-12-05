@@ -1,0 +1,18 @@
+{
+  "version": "0.6.1",
+  "pi_release": "8b820727656fbfcf",
+  "windows_tests": 24,
+  "raspberry_pi_tests": 24,
+  "personal_mailbox": {
+    "status": "connected",
+    "mail_configured": true,
+    "owner_authorized": true,
+    "refresh_grant_verified": true,
+    "authenticated_gmail_profile_http": 200,
+    "account_binding_verified": true,
+    "read_only_scope_enforced": true,
+    "subject_search_probe": "passed_with_no_results",
+    "mail_message_content_accessed": false
+  },
+  "previous_observation": "On 0.6.0, the user screenshot showed Gmail connected. The follow-up subject search returned HTTP 204 and was treated as an error. The corrected build returns an empty result."
+}

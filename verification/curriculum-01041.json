@@ -1,0 +1,923 @@
+{
+  "version": "0.10.41",
+  "pi_release": "b18c5b0d325e33e1",
+  "collection": "ME4 Documents.zip",
+  "course_document_type": "hypothetical sample curriculum",
+  "unit_tests_passed": 62,
+  "replayed_prompts": 23,
+  "origin": "recorded microphone transcripts",
+  "checks": {
+    "ok": true,
+    "verified_real_pptx": true,
+    "curriculum_rows": 51,
+    "full_prerequisites": true,
+    "web_books": true,
+    "exact_prior_teaching_plan": true
+  },
+  "pi_browser_api": {
+    "version": "0.10.41",
+    "me4_files": 6,
+    "ai_courses": 23,
+    "credits": 152,
+    "pptx_slides": 5,
+    "pptx_exact_plan": true,
+    "website_links_titled": true,
+    "web_toggle_respected": true,
+    "other_archive_files": 11,
+    "benchmark_adapter": true
+  },
+  "laptop_browser_health": {
+    "ok": true,
+    "version": "0.10.41"
+  },
+  "acceptance_limit": "Recorded speech transcripts and the browser API were replayed. Live microphone capture and audio playback were not exercised.",
+  "replay": [
+    {
+      "prompt": "What are the files in ME4 documents?",
+      "status": "local",
+      "answer": "ME4 Documents.zip contains 6 files.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip",
+          "locator": "ZIP member directory"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 13
+    },
+    {
+      "prompt": "content of the course",
+      "status": "answered",
+      "answer": "The BS Applied Intelligence program trains students to design, build, deploy and govern practical intelligent systems. It combines a rigorous foundation in mathematics, statistics and computing with hands-on work in machine learning, deep learning, natural language processing, computer vision, reinforcement learning and robotics, culminating in a two-semester capstone project and a supervised industry internship. Graduates are prepared for roles such as machine learning engineer, AI product engineer, data scientist and robotics software engineer, or for graduate study in AI and related fields. The plan lists 51 courses totaling 152 units. The documents describe a hypothetical sample curriculum.",
+      "rows": [
+        [
+          "First Year — First Semester",
+          20,
+          "AI 101 — Foundations of Applied Intelligence; CS 101 — Introduction to Computing and Programming; MT 111 — Discrete Mathematics; GE 101 — Understanding the Self; GE 102 — Readings in Philippine History; PE 101 — Movement Competency Training; NT 101 — National Service Training Program 1"
+        ],
+        [
+          "First Year — Second Semester",
+          20,
+          "AI 102 — Linear Algebra for Intelligence Systems; CS 102 — Object-Oriented Programming; MT 112 — Calculus for Intelligence Systems; GE 103 — Purposive Communication; GE 104 — Science, Technology and Society; PE 102 — Exercise-Based Fitness Activities; NT 102 — National Service Training Program 2"
+        ],
+        [
+          "Second Year — First Semester",
+          20,
+          "CS 201 — Data Structures and Algorithms; AI 201 — Probability and Statistics for Intelligence; AI 202 — Principles of Machine Learning; CS 202 — Computer Organization and Architecture; MT 211 — Multivariate Calculus; GE 105 — Ethics; PE 103 — Team and Individual Sports"
+        ],
+        [
+          "Second Year — Second Semester",
+          20,
+          "AI 203 — Deep Learning Fundamentals; AI 204 — Data Engineering for AI; AI 205 — Symbolic Logic and Knowledge Representation; CS 203 — Database Systems; CS 204 — Operating Systems and Concurrency; GE 106 — Art Appreciation; PE 104 — Outdoor and Adventure Activities"
+        ],
+        [
+          "Third Year — First Semester",
+          21,
+          "AI 301 — Natural Language Processing; AI 302 — Computer Vision; AI 303 — Reinforcement Learning; AI 304 — AI Systems Deployment and MLOps; DS 301 — Big Data Analytics; MT 311 — Optimization Methods; GE 107 — The Contemporary World"
+        ],
+        [
+          "Third Year — Second Semester",
+          18,
+          "AI 305 — Large Language Models and Generative AI; AI 306 — Robotics and Embodied Intelligence; AI 307 — AI Ethics, Safety and Governance; AI 308 — Applied Intelligence Elective I; CAP 301 — Capstone Project I; GE 108 — Communication for the Professions"
+        ],
+        [
+          "Fourth Year — First Semester",
+          18,
+          "AI 401 — Trustworthy and Explainable AI; AI 402 — Multi-Agent Systems; AI 403 — Applied Intelligence Elective II; AI 404 — AI Product Management and Entrepreneurship; CAP 401 — Capstone Project II; GE 109 — Great Works and Modern Thought"
+        ],
+        [
+          "Fourth Year — Second Semester",
+          15,
+          "AI 405 — Internship and Practicum in Applied Intelligence; AI 406 — Advanced Topics in Applied Intelligence; AI 407 — Research Methods and Scientific Writing; AI 408 — Applied Intelligence Elective III"
+        ]
+      ],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 2"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 290
+    },
+    {
+      "prompt": "Give all the AI subjects for the BS Applied Intelligence.",
+      "status": "answered",
+      "answer": "Applied Intelligence Core has 23 listed courses totaling 72 units. AI 101 — Foundations of Applied Intelligence; AI 102 — Linear Algebra for Intelligence Systems; AI 201 — Probability and Statistics for Intelligence; AI 202 — Principles of Machine Learning; AI 203 — Deep Learning Fundamentals; AI 204 — Data Engineering for AI; AI 205 — Symbolic Logic and Knowledge Representation; AI 301 — Natural Language Processing; AI 302 — Computer Vision; AI 303 — Reinforcement Learning; AI 304 — AI Systems Deployment and MLOps; AI 305 — Large Language Models and Generative AI; AI 306 — Robotics and Embodied Intelligence; AI 307 — AI Ethics, Safety and Governance; AI 308 — Applied Intelligence Elective I; AI 401 — Trustworthy and Explainable AI; AI 402 — Multi-Agent Systems; AI 403 — Applied Intelligence Elective II; AI 404 — AI Product Management and Entrepreneurship; AI 405 — Internship and Practicum in Applied Intelligence; AI 406 — Advanced Topics in Applied Intelligence; AI 407 — Research Methods and Scientific Writing; AI 408 — Applied Intelligence Elective III.",
+      "rows": [
+        [
+          "AI 101",
+          "Foundations of Applied Intelligence",
+          "3",
+          "None"
+        ],
+        [
+          "AI 102",
+          "Linear Algebra for Intelligence Systems",
+          "3",
+          "MT 111"
+        ],
+        [
+          "AI 201",
+          "Probability and Statistics for Intelligence",
+          "3",
+          "AI 102"
+        ],
+        [
+          "AI 202",
+          "Principles of Machine Learning",
+          "3",
+          "AI 101, AI 102"
+        ],
+        [
+          "AI 203",
+          "Deep Learning Fundamentals",
+          "3",
+          "AI 202"
+        ],
+        [
+          "AI 204",
+          "Data Engineering for AI",
+          "3",
+          "CS 201"
+        ],
+        [
+          "AI 205",
+          "Symbolic Logic and Knowledge Representation",
+          "3",
+          "MT 111"
+        ],
+        [
+          "AI 301",
+          "Natural Language Processing",
+          "3",
+          "AI 203"
+        ],
+        [
+          "AI 302",
+          "Computer Vision",
+          "3",
+          "AI 203"
+        ],
+        [
+          "AI 303",
+          "Reinforcement Learning",
+          "3",
+          "AI 202"
+        ],
+        [
+          "AI 304",
+          "AI Systems Deployment and MLOps",
+          "3",
+          "AI 204"
+        ],
+        [
+          "AI 305",
+          "Large Language Models and Generative AI",
+          "3",
+          "AI 301"
+        ],
+        [
+          "AI 306",
+          "Robotics and Embodied Intelligence",
+          "3",
+          "AI 303"
+        ],
+        [
+          "AI 307",
+          "AI Ethics, Safety and Governance",
+          "3",
+          "AI 202"
+        ],
+        [
+          "AI 308",
+          "Applied Intelligence Elective I",
+          "3",
+          "AI 203"
+        ],
+        [
+          "AI 401",
+          "Trustworthy and Explainable AI",
+          "3",
+          "AI 305"
+        ],
+        [
+          "AI 402",
+          "Multi-Agent Systems",
+          "3",
+          "AI 306"
+        ],
+        [
+          "AI 403",
+          "Applied Intelligence Elective II",
+          "3",
+          "AI 308"
+        ],
+        [
+          "AI 404",
+          "AI Product Management and Entrepreneurship",
+          "3",
+          "Senior standing"
+        ],
+        [
+          "AI 405",
+          "Internship and Practicum in Applied Intelligence",
+          "6",
+          ">= 120 units earned"
+        ],
+        [
+          "AI 406",
+          "Advanced Topics in Applied Intelligence",
+          "3",
+          "AI 401"
+        ],
+        [
+          "AI 407",
+          "Research Methods and Scientific Writing",
+          "3",
+          "GE 108"
+        ],
+        [
+          "AI 408",
+          "Applied Intelligence Elective III",
+          "3",
+          "AI 403"
+        ]
+      ],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 284
+    },
+    {
+      "prompt": "How many units are required for the course BS Applied Intelligence?",
+      "status": "answered",
+      "answer": "Bachelor of Science in Applied Intelligence (BSAI) requires 152 units across 8 semesters. The documents describe a hypothetical sample curriculum.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 1"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 284
+    },
+    {
+      "prompt": "What are the general education subjects? for the applied intelligence course",
+      "status": "answered",
+      "answer": "General Education has 9 listed courses totaling 27 units. GE 101 — Understanding the Self; GE 102 — Readings in Philippine History; GE 103 — Purposive Communication; GE 104 — Science, Technology and Society; GE 105 — Ethics; GE 106 — Art Appreciation; GE 107 — The Contemporary World; GE 108 — Communication for the Professions; GE 109 — Great Works and Modern Thought.",
+      "rows": [
+        [
+          "GE 101",
+          "Understanding the Self",
+          "3",
+          "None"
+        ],
+        [
+          "GE 102",
+          "Readings in Philippine History",
+          "3",
+          "None"
+        ],
+        [
+          "GE 103",
+          "Purposive Communication",
+          "3",
+          "None"
+        ],
+        [
+          "GE 104",
+          "Science, Technology and Society",
+          "3",
+          "None"
+        ],
+        [
+          "GE 105",
+          "Ethics",
+          "3",
+          "GE 101"
+        ],
+        [
+          "GE 106",
+          "Art Appreciation",
+          "3",
+          "None"
+        ],
+        [
+          "GE 107",
+          "The Contemporary World",
+          "3",
+          "None"
+        ],
+        [
+          "GE 108",
+          "Communication for the Professions",
+          "3",
+          "GE 103"
+        ],
+        [
+          "GE 109",
+          "Great Works and Modern Thought",
+          "3",
+          "None"
+        ]
+      ],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 283
+    },
+    {
+      "prompt": "What are the subjects for year 4 semester 2?",
+      "status": "answered",
+      "answer": "Fourth Year — Second Semester has 4 listed courses totaling 15 units. AI 405 — Internship and Practicum in Applied Intelligence; AI 406 — Advanced Topics in Applied Intelligence; AI 407 — Research Methods and Scientific Writing; AI 408 — Applied Intelligence Elective III.",
+      "rows": [
+        [
+          "AI 405",
+          "Internship and Practicum in Applied Intelligence",
+          "6",
+          ">= 120 units earned"
+        ],
+        [
+          "AI 406",
+          "Advanced Topics in Applied Intelligence",
+          "3",
+          "AI 401"
+        ],
+        [
+          "AI 407",
+          "Research Methods and Scientific Writing",
+          "3",
+          "GE 108"
+        ],
+        [
+          "AI 408",
+          "Applied Intelligence Elective III",
+          "3",
+          "AI 403"
+        ]
+      ],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 314
+    },
+    {
+      "prompt": "What are the course categories?",
+      "status": "answered",
+      "answer": "The curriculum lists Applied Intelligence Core, General Education, Computing & Systems, Mathematics, Physical Education, National Service Training, Capstone, Data Science.",
+      "rows": [
+        [
+          "Applied Intelligence Core",
+          "AI",
+          23,
+          72
+        ],
+        [
+          "General Education",
+          "GE",
+          9,
+          27
+        ],
+        [
+          "Computing & Systems",
+          "CS",
+          6,
+          18
+        ],
+        [
+          "Mathematics",
+          "MT",
+          4,
+          12
+        ],
+        [
+          "Physical Education",
+          "PE",
+          4,
+          8
+        ],
+        [
+          "National Service Training",
+          "NT",
+          2,
+          6
+        ],
+        [
+          "Capstone",
+          "CAP",
+          2,
+          6
+        ],
+        [
+          "Data Science",
+          "DS",
+          1,
+          3
+        ]
+      ],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 284
+    },
+    {
+      "prompt": "What are the objectives of the applied intelligence program?",
+      "status": "answered",
+      "answer": "The stated program outcomes are to apply linear algebra, probability, optimization and discrete mathematics to model intelligent behavior; implement, train and evaluate learning systems; engineer and manage data for AI; deploy, monitor and operate AI systems in production; reason about the ethics, safety and societal impact of intelligent systems.",
+      "rows": [
+        [
+          "Apply linear algebra, probability, optimization and discrete mathematics to model intelligent behavior"
+        ],
+        [
+          "Implement, train and evaluate learning systems"
+        ],
+        [
+          "Engineer and manage data for AI"
+        ],
+        [
+          "Deploy, monitor and operate AI systems in production"
+        ],
+        [
+          "Reason about the ethics, safety and societal impact of intelligent systems"
+        ]
+      ],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 309
+    },
+    {
+      "prompt": "What is the grade requirement?",
+      "status": "answered",
+      "answer": "Admission: high school diploma or equivalent and a passing score in the university entrance assessment. Retention: a semester GWA of at least 2.25 in major (AI/CS/MT) courses; a student who fails a major course twice is placed on academic probation. Graduation: completion of all 152 units with a minimum cumulative GWA of 2.25, successful defense of CAP 401, completion of AI 405 (at least 240 internship hours), and clearance of all university and departmental obligations. The documents describe a hypothetical sample curriculum.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 2"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 285
+    },
+    {
+      "prompt": "What should the capstone demonstrate?",
+      "status": "answered",
+      "answer": "CAP 301 — Capstone Project I covers team-based proposal, requirements, design, and prototype of an applied intelligence system. CAP 401 — Capstone Project II covers implementation, evaluation, defense, and documentation of the capstone intelligent system. The documents describe a hypothetical sample curriculum.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 285
+    },
+    {
+      "prompt": "What are the prerequisites for taking the course AI306?",
+      "status": "answered",
+      "answer": "AI 306 — Robotics and Embodied Intelligence lists prerequisites of AI 303.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 284
+    },
+    {
+      "prompt": "Trace the entire sequence of prerequisites. In order to get AI 306.",
+      "status": "answered",
+      "answer": "AI 306 requires AI 303. AI 303 requires AI 202. AI 202 requires AI 101, AI 102. AI 102 requires MT 111.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 310
+    },
+    {
+      "prompt": "What other subjects are dependent on AI 102?",
+      "status": "answered",
+      "answer": "Courses directly dependent on AI 102: AI 201 — Probability and Statistics for Intelligence, AI 202 — Principles of Machine Learning.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 284
+    },
+    {
+      "prompt": "What are the prerequisites for AI 202?",
+      "status": "answered",
+      "answer": "AI 202 — Principles of Machine Learning lists prerequisites of AI 101, AI 102.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 284
+    },
+    {
+      "prompt": "What subject depends on AI 202?",
+      "status": "answered",
+      "answer": "Courses directly dependent on AI 202: AI 203 — Deep Learning Fundamentals, AI 303 — Reinforcement Learning, AI 307 — AI Ethics, Safety and Governance.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 283
+    },
+    {
+      "prompt": "What are the prerequisites for AI 2?",
+      "status": "clarification",
+      "answer": "Which course code should I use? I found AI 201, AI 202, AI 203, AI 204, AI 205.",
+      "rows": [],
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 284
+    },
+    {
+      "prompt": "validate if the courses that are being taught for the applied intelligence program will be able to achieve the objectives of the program itself",
+      "status": "answered",
+      "answer": "The course descriptions provide evidence of intended coverage. The mapping below is an inference from the sample curriculum. Actual attainment would require assessment rubrics, student work, and performance results for each outcome.",
+      "rows": [
+        [
+          "Apply linear algebra, probability, optimization and discrete mathematics to model intelligent behavior",
+          "MT 111 — Discrete Mathematics; AI 102 — Linear Algebra for Intelligence Systems; AI 201 — Probability and Statistics for Intelligence; MT 311 — Optimization Methods"
+        ],
+        [
+          "Implement, train and evaluate learning systems",
+          "AI 202 — Principles of Machine Learning; AI 303 — Reinforcement Learning; AI 203 — Deep Learning Fundamentals; AI 204 — Data Engineering for AI"
+        ],
+        [
+          "Engineer and manage data for AI",
+          "AI 204 — Data Engineering for AI; DS 301 — Big Data Analytics; CS 201 — Data Structures and Algorithms; AI 404 — AI Product Management and Entrepreneurship"
+        ],
+        [
+          "Deploy, monitor and operate AI systems in production",
+          "AI 304 — AI Systems Deployment and MLOps; AI 404 — AI Product Management and Entrepreneurship; AI 307 — AI Ethics, Safety and Governance"
+        ],
+        [
+          "Reason about the ethics, safety and societal impact of intelligent systems",
+          "AI 307 — AI Ethics, Safety and Governance; GE 105 — Ethics; AI 101 — Foundations of Applied Intelligence"
+        ]
+      ],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 290
+    },
+    {
+      "prompt": "Search the internet for possible book references needed for AI 101.",
+      "status": "answered",
+      "answer": "I couldn’t verify prescribed books for AI 101 in the supplied curriculum. These library catalog matches are suggested references: Artificial Intelligence by Stuart J. Russell, Peter Norvig; Artificial Intelligence and Soft Computing by Leszek Rutkowski; Artificial intelligence by George F. Luger, William A. Stubblefield; Artificial intelligence by Patrick Henry Winston.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL2896994W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL19827983W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL2710037W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL2024373W"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Artificial Intelligence — Stuart J. Russell, Peter Norvig",
+          "url": "https://openlibrary.org/works/OL2896994W"
+        },
+        {
+          "title": "Artificial Intelligence and Soft Computing — Leszek Rutkowski",
+          "url": "https://openlibrary.org/works/OL19827983W"
+        },
+        {
+          "title": "Artificial intelligence — George F. Luger, William A. Stubblefield",
+          "url": "https://openlibrary.org/works/OL2710037W"
+        },
+        {
+          "title": "Artificial intelligence — Patrick Henry Winston",
+          "url": "https://openlibrary.org/works/OL2024373W"
+        }
+      ],
+      "ms": 2982
+    },
+    {
+      "prompt": "Generate a sample outline. For teaching AI 202.",
+      "status": "answered",
+      "answer": "I prepared a draft syllabus for AI 202 — Principles of Machine Learning. The draft covers Supervised Learning Foundations; Regression Analysis; Decision Trees; Ensemble Methods; Clustering Techniques; Model Evaluation; Scikit-Learn Practice. It includes learning outcomes, lesson examples, exercises, and a proposed assessment plan.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7"
+        }
+      ],
+      "artifacts": [
+        "AI 202 draft syllabus.md"
+      ],
+      "links": [],
+      "ms": 19938
+    },
+    {
+      "prompt": "Using the materials in the internet, generate a syllabus for CS202.",
+      "status": "answered",
+      "answer": "I prepared a draft syllabus for CS 202 — Computer Organization and Architecture. The draft covers Introduction to Computer Organization; Instruction Set Architecture and Design; Assembly Language Programming; Computer Arithmetic and Processing Unit; Memory System Design; Input-Output and Pipelining. It includes learning outcomes, lesson examples, exercises, and a proposed assessment plan. Public readings are linked below.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL4606542W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL5839699W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL12354449W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL283083W"
+        }
+      ],
+      "artifacts": [
+        "CS 202 draft syllabus.md"
+      ],
+      "links": [
+        {
+          "title": "Computer Organization and Architecture — William Stallings",
+          "url": "https://openlibrary.org/works/OL4606542W"
+        },
+        {
+          "title": "The essentials of computer organization and architecture — Linda Null",
+          "url": "https://openlibrary.org/works/OL5839699W"
+        },
+        {
+          "title": "Fundamentals of computer organization and architecture — Mostafa Abd-El-Barr, Hesham El-Rewini",
+          "url": "https://openlibrary.org/works/OL12354449W"
+        },
+        {
+          "title": "Computer Architecture and Organization — John P. Hayes",
+          "url": "https://openlibrary.org/works/OL283083W"
+        }
+      ],
+      "ms": 20304
+    },
+    {
+      "prompt": "Create the materials needed for teaching AI 101.",
+      "status": "answered",
+      "answer": "I prepared teaching materials for AI 101 — Foundations of Applied Intelligence. The draft covers History and Scopes of Artificial Intelligence; Introduction to Intelligent Agents; Uninformed Search Strategies; Informed Search and Heuristics; Applied AI Across Industries; Ethics of Intelligent Systems. It includes learning outcomes, lesson examples, exercises, and a proposed assessment plan.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7"
+        }
+      ],
+      "artifacts": [
+        "AI 101 teaching materials.md"
+      ],
+      "links": [],
+      "ms": 24220
+    },
+    {
+      "prompt": "of Teaching AI 101",
+      "status": "answered",
+      "answer": "I created a five-slide PowerPoint lesson for AI 101 on History and Scopes of Artificial Intelligence. It includes a worked example, a practice activity, and a check for understanding.",
+      "rows": [],
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7"
+        }
+      ],
+      "artifacts": [
+        "AI 101 sample lesson.pptx"
+      ],
+      "links": [],
+      "ms": 406
+    },
+    {
+      "prompt": "Goodbye.",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "rows": [],
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 0
+    }
+  ]
+}

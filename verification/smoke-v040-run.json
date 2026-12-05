@@ -1,0 +1,36 @@
+{
+  "student": "voicepi-final",
+  "mode": "smoke",
+  "crb_version": "0.1.0",
+  "crb_commit": "eef79dd",
+  "adapter_url": "http://127.0.0.1:8000",
+  "adapter_health": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.4.0"
+  },
+  "pi": {
+    "python": "3.13.5",
+    "machine": "aarch64",
+    "os": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+    "cpus": 4,
+    "model": "Raspberry Pi 5 Model B Rev 1.1",
+    "mem_total_mb": 8058
+  },
+  "sample": "dev",
+  "start": "2026-12-02T08:04:37Z",
+  "end": "2026-12-02T08:08:35Z",
+  "status": "done",
+  "judge": false,
+  "notes": [],
+  "ingest": {
+    "dev_vidore": {
+      "ok": true,
+      "seconds": 11.53,
+      "pages": 12,
+      "error": null
+    }
+  },
+  "elapsed_s": 237.7,
+  "scored": true
+}

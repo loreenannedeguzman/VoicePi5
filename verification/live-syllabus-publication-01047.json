@@ -1,0 +1,171 @@
+{
+  "date_manila": "2026-12-05",
+  "live_owner_test": {
+    "version": "0.10.46",
+    "turns": [
+      {
+        "id": "OSqcEFd_j5d5aX-n9kQJJlRc8s7qhDbZ",
+        "status": "clarification",
+        "question": "Use the BS Applied Intelligence curriculum in the selected ZIP to develop a syllabus for AI 202, Principles of Machine Learning. Search arXiv for recent preprints relevant to the course topics. Use those papers to design reading assignments or exercises, and cite each paper with its authors, submission date, and arXiv link. Generate a downloadable PDF of the syllabus. Then create a private repository on my GitHub account named Applied Intelligence, using Applied-Intelligence as the GitHub repository name. Push the PDF you just generated to that repository. Verify that the committed file matches the generated PDF, and give me both the PDF download link and the link to the committed file on GitHub.",
+        "answer": "I created a PDF draft syllabus for AI 202 — Principles of Machine Learning from the catalog. It includes a teaching schedule, exercises, and proposed assessments. I searched arXiv and incorporated 4 recent preprints into the reading exercises. Which GitHub repository should receive AI 202 draft syllabus.pdf?",
+        "artifacts": [
+          {
+            "id": "9K6kWtOvPZhW8DgaM5Grj4ECGhv6mdoT",
+            "name": "AI 202 draft syllabus.pdf",
+            "sha256": "d0ff97fa640d98a7a309a29c334b38f93d7cb8736ac7998a36ce6f432299b19f",
+            "bytes": 9564,
+            "url": "/api/artifacts/9K6kWtOvPZhW8DgaM5Grj4ECGhv6mdoT/AI%20202%20draft%20syllabus.pdf",
+            "generated": true
+          }
+        ],
+        "origin": "typed"
+      },
+      {
+        "id": "KoNuwFDQAeNsmEYwiI2Gj4cA3CU2aYlZ",
+        "status": "unknown",
+        "question": "create the repository applied AI and push the pdf there",
+        "answer": "I don't know",
+        "artifacts": [],
+        "origin": "typed"
+      }
+    ],
+    "pdf": {
+      "identity": "9K6kWtOvPZhW8DgaM5Grj4ECGhv6mdoT",
+      "filename": "AI 202 draft syllabus.pdf",
+      "mime": "application/pdf",
+      "size": 9564,
+      "pages": 3,
+      "sha256": "d0ff97fa640d98a7a309a29c334b38f93d7cb8736ac7998a36ce6f432299b19f",
+      "links": [
+        "https://arxiv.org/abs/2612.04563v1",
+        "https://arxiv.org/abs/2612.05296v1",
+        "https://arxiv.org/abs/2612.05653v1",
+        "https://arxiv.org/abs/2612.05866v1"
+      ],
+      "rendered_pages_reviewed": 3,
+      "research_exercises": "Four dated preprints with authors, links, abstract excerpts, and reading exercises embedded in the PDF."
+    },
+    "github": {
+      "read_only": true,
+      "checks": [
+        {
+          "repository": "loreenannedeguzman/Applied-Intelligence",
+          "accessible": false
+        },
+        {
+          "repository": "loreenannedeguzman/Applied-AI",
+          "accessible": false
+        }
+      ],
+      "publication_turns_recorded": 0
+    }
+  },
+  "isolated_replay": {
+    "version": "0.10.47",
+    "release": "a8ae6d8c7c9a888f",
+    "exact_combined_prompt": {
+      "status": "local",
+      "repository_slug": "Applied-Intelligence",
+      "private": true,
+      "exact_pdf_bytes": true,
+      "verified_immutable_commit": true,
+      "pdf_sha256": "c86cbd9aa84e2b2fb652f351d1a5aae25c7489601948621c4fd54af954244751",
+      "pdf_pages": 3,
+      "arxiv_records": [
+        "https://arxiv.org/abs/2612.04563v1",
+        "https://arxiv.org/abs/2612.05296v1",
+        "https://arxiv.org/abs/2612.05653v1",
+        "https://arxiv.org/abs/2612.05866v1"
+      ]
+    },
+    "exact_followup_after_clarification": {
+      "status": "local",
+      "repository_slug": "applied-AI",
+      "private": true,
+      "original_live_pdf_sha256": "d0ff97fa640d98a7a309a29c334b38f93d7cb8736ac7998a36ce6f432299b19f",
+      "exact_pdf_bytes": true,
+      "verified_immutable_commit": true,
+      "regenerated": false
+    }
+  },
+  "replay_github": "Simulated create, commit and immutable readback. No production GitHub write performed.",
+  "regression_tests": 71,
+  "health": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.47"
+  },
+  "service_checks": {
+    "hermes": true,
+    "gemini_configured": true,
+    "ocr": true,
+    "semantic_configured": true,
+    "mail_configured": true
+  },
+  "successful_live_retest": {
+    "release": "0.10.47",
+    "turn_id": "H4RlIjhYerhKxAaRiMeT8DW4n-ZEpuHs",
+    "receipt_status": "local",
+    "health": {
+      "ok": true,
+      "name": "VoicePi",
+      "version": "0.10.47"
+    },
+    "status": {
+      "hermes": true,
+      "gemini_configured": true,
+      "ocr": true,
+      "semantic_configured": true,
+      "mail_configured": true
+    },
+    "pdf": {
+      "name": "AI 202 draft syllabus.pdf",
+      "size": 9564,
+      "pages": 3,
+      "mime": "application/pdf",
+      "sha256": "c4e48cd984ef05e60c8a61eb69da1a216fee9f34c531aee7fba8100ae112c730",
+      "download": "/api/artifacts/wHwAYjgL64UFE6vnLUnLQRHUPKFgpo7M/AI%20202%20draft%20syllabus.pdf",
+      "arxiv": [
+        [
+          "2612.05653v1",
+          "Guy Ben Razon, Daniel Bazar, Jonathan Svirsky, Uri Shaham",
+          "2026-12-03"
+        ],
+        [
+          "2612.05866v1",
+          "Yiyao Yang",
+          "2026-12-03"
+        ],
+        [
+          "2612.05296v1",
+          "Hui Chen, Rui Yu, Xinjie Wang, Xianchao Xiu, Wanquan Liu",
+          "2026-12-03"
+        ],
+        [
+          "2612.04563v1",
+          "Chiranjib Chaudhuri",
+          "2026-12-02"
+        ]
+      ],
+      "links": [
+        "https://arxiv.org/abs/2612.04563v1",
+        "https://arxiv.org/abs/2612.05296v1",
+        "https://arxiv.org/abs/2612.05653v1",
+        "https://arxiv.org/abs/2612.05866v1"
+      ],
+      "research_exercises": 4,
+      "rendered_pages_reviewed": 3
+    },
+    "github": {
+      "repository": "loreenannedeguzman/Applied-Intelligence",
+      "private": true,
+      "commit": "e5908b7ccb9600aa73c3d05ebccb9293db53b44c",
+      "sha256": "c4e48cd984ef05e60c8a61eb69da1a216fee9f34c531aee7fba8100ae112c730",
+      "exact_bytes": true,
+      "url": "https://github.com/loreenannedeguzman/Applied-Intelligence/blob/e5908b7ccb9600aa73c3d05ebccb9293db53b44c/AI%20202%20draft%20syllabus.pdf",
+      "verification_method": "Authenticated read-only GET of repository and committed PDF"
+    },
+    "date_manila": "2026-12-05",
+    "browser_health": "http://127.0.0.1:18797/health"
+  }
+}

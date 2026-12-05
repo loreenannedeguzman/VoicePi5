@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.deps/
+.venv/
+.env
+.env.*
+config/
+hermes-profile/
+data/
+benchmark-data/
+logs/
+runtime/

@@ -1,0 +1,24 @@
+{
+  "version": "0.8.1",
+  "pi_release": "b4e271647932c265",
+  "windows_tests": 30,
+  "raspberry_pi_tests": 30,
+  "browser": {
+    "browser": "Chromium on Pi with muted audio",
+    "music_playing_while_reading": true,
+    "volume_after_command": 0.45,
+    "volume_during_speech": 0.16,
+    "restored_volume": 0.45,
+    "browser_pdf_inline_http": 200,
+    "pdf_page_fragment": 2,
+    "requested_sentence_cited": true
+  },
+  "broader_comparison": {
+    "status": "unknown",
+    "answer": "I couldn’t verify both the local and web sides of the comparison.",
+    "error": "",
+    "elapsed_seconds": 5.01,
+    "citations": [],
+    "web_source": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
+  }
+}

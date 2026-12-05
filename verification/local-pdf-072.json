@@ -1,0 +1,43 @@
+{
+  "version": "0.7.2",
+  "pi_release": "2ed01c5d615764d5",
+  "windows_tests": 28,
+  "raspberry_pi_tests": 28,
+  "browser": {
+    "browser": "Chromium on Pi with muted output",
+    "local_pdf": "Magnifica Humanitas",
+    "rendered_pages": [
+      1,
+      2,
+      1
+    ],
+    "sentence_citation_page": 2,
+    "quoted_character_count": 352,
+    "browser_speech_playhead_advanced_seconds": 0.23,
+    "source_text_in_receipt": false
+  },
+  "cues": {
+    "configured_voice": "Aoede",
+    "cues": {
+      "welcome": {
+        "status": 200,
+        "duration_seconds": 2.35,
+        "sha256": "3e4fe37334ea24b550ef5bb21ca8f18d7dc5830ef7e5cdb82070d211000579e5",
+        "repeat_matches": true
+      },
+      "farewell": {
+        "status": 200,
+        "duration_seconds": 0.84,
+        "sha256": "4eaf4d76c724f14403c304ac06b6521a936f55e4bdd90eed80e77f8a5732ab7b",
+        "repeat_matches": true
+      }
+    }
+  },
+  "cue_engine": {
+    "both_cues_use_same_engine": true,
+    "actual_cue_engines": {
+      "welcome": "Flite slt",
+      "farewell": "Flite slt"
+    }
+  }
+}

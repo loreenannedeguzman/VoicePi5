@@ -1,0 +1,213 @@
+{
+  "fixture": "authored North Bay reference bundle and public ME4 benchmark repository",
+  "scope": "actual Pi, actual Hermes and Gemini providers, synthesized input for software voice",
+  "checks": {
+    "documents": {
+      "version": "0.4.0",
+      "results": [
+        {
+          "intake": {
+            "name": "north-bay-check-documents.zip",
+            "passages": 8,
+            "sources": 8,
+            "issues": []
+          }
+        },
+        {
+          "answer": "The eligible North Bay total is 130 units, which is 50 units lower than the published PDF total of 180 units.",
+          "elapsed_ms": 41124,
+          "status": "answered",
+          "roles": [
+            "computed"
+          ],
+          "sources": [
+            "north-bay-check-documents.zip/readings.xlsx",
+            "north-bay-check-documents.zip/field-protocol.docx",
+            "north-bay-check-documents.zip/executive-summary.pdf",
+            "VoicePi calculator",
+            "VoicePi calculator"
+          ],
+          "artifacts": []
+        },
+        {
+          "answer": "The cells covering the excluded device are A4, B4, and C4.",
+          "elapsed_ms": 8986,
+          "status": "answered",
+          "roles": [
+            "document"
+          ],
+          "sources": [
+            "north-bay-check-documents.zip/readings.xlsx"
+          ],
+          "artifacts": []
+        }
+      ]
+    },
+    "python_artifact": {
+      "version": "0.4.0",
+      "results": [
+        {
+          "intake": {
+            "name": "north-bay-check-python.zip",
+            "passages": 8,
+            "sources": 8,
+            "issues": []
+          }
+        },
+        {
+          "answer": "The computed eligible North Bay total is 130 units, excluding North Bay C (50 units, Eligible=No).",
+          "elapsed_ms": 52798,
+          "status": "answered",
+          "roles": [
+            "computed"
+          ],
+          "sources": [
+            "VoicePi isolated Python"
+          ],
+          "artifacts": [
+            "corrected.md"
+          ]
+        }
+      ]
+    },
+    "original_image": {
+      "version": "0.4.1",
+      "results": [
+        {
+          "intake": {
+            "name": "north-bay-check-visual.zip",
+            "passages": 8,
+            "sources": 8,
+            "issues": []
+          }
+        },
+        {
+          "answer": "The instrument label indicates a calibrated torque of 42 newton meters.",
+          "elapsed_ms": 19301,
+          "status": "answered",
+          "roles": [
+            "document"
+          ],
+          "sources": [
+            "north-bay-check-visual.zip/instrument-label.png"
+          ],
+          "artifacts": []
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E8",
+          "source": "north-bay-check-visual.zip/instrument-label.png",
+          "locator": "original image inspection · position 1 · E1",
+          "kind": "document",
+          "digest": "c77a03af9a6b0b5b0dabd8e359e8d46d3fcf09d4430936dfc8612e5e2641765e",
+          "quotes": [
+            "Instrument label: calibrated torque 42 newton meters."
+          ]
+        }
+      ]
+    },
+    "github_retry": {
+      "version": "0.4.1",
+      "results": [
+        {
+          "answer": "The web answer mode uses only the local HTML pages provided with each question.",
+          "elapsed_ms": 10537,
+          "status": "answered",
+          "roles": [
+            "external"
+          ],
+          "sources": [
+            "https://github.com/airimonda/me4-rag-bench/blob/eef79dd7a35edd1df27b7f8884e28c5a8e9754fc/docs/ADAPTER.md · ADAPTER.md"
+          ],
+          "artifacts": []
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E5",
+          "source": "https://github.com/airimonda/me4-rag-bench/blob/eef79dd7a35edd1df27b7f8884e28c5a8e9754fc/docs/ADAPTER.md · ADAPTER.md",
+          "locator": "lines 70–103 · commit eef79dd7a35edd1df27b7f8884e28c5a8e9754fc",
+          "kind": "external",
+          "digest": "46fd82dbf47682daaf8930a525b44ee0b4607577e276df47edf836d1442768a8",
+          "url": "https://github.com/airimonda/me4-rag-bench/blob/eef79dd7a35edd1df27b7f8884e28c5a8e9754fc/docs/ADAPTER.md",
+          "retrieved_at": "2026-12-02T08:11:39.834351+00:00",
+          "quotes": [
+            "| `web` | 4 | `pages`: 5 local HTML files, `query_time` | Answer from those 5 pages. Do not use the internet. |"
+          ]
+        }
+      ]
+    },
+    "synthesized_voice": {
+      "version": "0.4.1",
+      "results": [
+        {
+          "intake": {
+            "name": "north-bay-check-voice.zip",
+            "passages": 8,
+            "sources": 8,
+            "issues": []
+          }
+        },
+        {
+          "answer": "The published load total in the executive summary PDF is 180 units.",
+          "elapsed_ms": 8908,
+          "status": "answered",
+          "roles": [
+            "document"
+          ],
+          "sources": [
+            "north-bay-check-voice.zip/executive-summary.pdf"
+          ],
+          "artifacts": [],
+          "transcript": "What is the published total in the executive summary PDF?",
+          "tts_seconds": 4.88,
+          "tts_sha256": "8a51940668402990c3710f6b8c839bf1a9e77295b42bde16d77cfa1c9740ca1c"
+        }
+      ]
+    },
+    "missing_fact": {
+      "version": "0.4.1",
+      "results": [
+        {
+          "answer": "I don't know",
+          "elapsed_ms": 2344,
+          "status": "unknown",
+          "roles": [],
+          "sources": [],
+          "artifacts": []
+        }
+      ]
+    }
+  },
+  "release_signoff": {
+    "release": "VoicePi5",
+    "version": "0.10.61",
+    "bundle": "235f88a1dc95bb1d",
+    "frozen_at": "2026-12-05T11:52:28+08:00",
+    "browser": "http://127.0.0.1:18797/",
+    "pi_browser": "http://127.0.0.1:8797/",
+    "hardware": "Raspberry Pi 5 Model B Rev 1.1",
+    "rehearsal": {
+      "pi_unit_tests": 97,
+      "live_mic_and_playback": "passed",
+      "inventory_refresh": "passed",
+      "expansion_payroll_php": [
+        249600,
+        499200
+      ],
+      "pdf_repository": "loreenannedeguzman/VoicePi5-AI203-Release-01061",
+      "pdf_commit": "f8646743a369509c0890de822ae2226a26bb6c7b",
+      "pdf_sha256": "881647707c144f8ad793377d76f2e50ee0cea86789149596c0b7420094624d11",
+      "source_receipts": [
+        "2545",
+        "2548",
+        "2549",
+        "2552",
+        "2553"
+      ]
+    },
+    "freeze_receipt": "2554",
+    "manifest": "voicepi5-0.10.61-release.json"
+  }
+}

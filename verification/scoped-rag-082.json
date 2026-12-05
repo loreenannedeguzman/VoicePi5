@@ -1,0 +1,53 @@
+{
+  "version": "0.8.2",
+  "pi_release": "9801595fc4174113",
+  "windows_tests": 30,
+  "raspberry_pi_tests": 30,
+  "browser": {
+    "browser": "Chromium on Pi with muted audio",
+    "music_playing_while_reading": true,
+    "volume_after_command": 0.45,
+    "volume_during_speech": 0.16,
+    "restored_volume": 0.45,
+    "browser_pdf_inline_http": 200,
+    "pdf_page_fragment": 2,
+    "requested_sentence_cited": true
+  },
+  "live_comparison": {
+    "status": "answered",
+    "answer": "The local paper holds out Unit 5 as the case-study engine. Section 17 of the NASA webpage states that the run-to-failure data uses realistic flight conditions.",
+    "error": "",
+    "elapsed_seconds": 8.02,
+    "citations": [
+      {
+        "source": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "locator": "page 2",
+        "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+        "collection": "ref-ff14d0f8b02b52559ed9feca8a7f",
+        "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "quotes": [
+          "The analysis focuses on Unit 5 as the held-out case-\nstudy engine."
+        ]
+      },
+      {
+        "source": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+        "locator": "observed content",
+        "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+        "collection": null,
+        "archive_member": null,
+        "quotes": [
+          "provides a new realistic data set of run-to-failure trajectories for a small fleet of aircraft engines under realistic flight conditions."
+        ]
+      }
+    ],
+    "web_source": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
+  },
+  "broader_comparison": {
+    "status": "unknown",
+    "answer": "I couldn’t verify both the local and web sides of the comparison.",
+    "error": "",
+    "elapsed_seconds": 6.01,
+    "citations": [],
+    "web_source": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
+  }
+}

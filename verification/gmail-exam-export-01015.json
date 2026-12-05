@@ -1,0 +1,511 @@
+{
+  "version": "0.10.15",
+  "pi_release": "b94c7c266285df63",
+  "pi_unit_tests": 47,
+  "owner_microphone_trial": {
+    "owner_exam_origin": "microphone_transcript",
+    "owner_questions": 10,
+    "owner_originals": 5,
+    "previous_export_origin": "microphone_transcript",
+    "previous_export_artifacts": 5,
+    "previous_export_reused_source_hashes": true,
+    "pdf_generation_request_matched_exam_route": true,
+    "reportlab": false,
+    "pdftotext": true,
+    "pdftoppm": true
+  },
+  "pdf_visual_review": {
+    "source_hashes_verified": true,
+    "all_pages_inspected": true,
+    "no_answers_in_question_document": true,
+    "original_equation_and_table_layout": true,
+    "outputs": [
+      {
+        "name": "Mock exam.pdf",
+        "pages": 2,
+        "bytes": 535840,
+        "original_layout_sections": 10
+      },
+      {
+        "name": "Answer key.pdf",
+        "pages": 2,
+        "bytes": 528251,
+        "original_layout_sections": 10
+      }
+    ]
+  },
+  "browser_replay": {
+    "stage": "complete",
+    "browser": "Chromium on Pi",
+    "input": "typed replay of the owner’s microphone transcript",
+    "initial": {
+      "passed": true,
+      "seconds": 15.02,
+      "summary": {
+        "subject": "AI 222 EXAM",
+        "message_sha256": "472d181a37e97f0a1cbc29f758fa78564cda664668cfeb66b5dd08b0f93c144e",
+        "attachment_count": 5,
+        "question_count": 10,
+        "source_coverage": [
+          {
+            "name": "VAE_AI_by_Hand.pdf",
+            "readable_pages": 14,
+            "questions": 2,
+            "basis": "worked_exercises"
+          },
+          {
+            "name": "Normalizing_Flows_AI_by_Hand.pdf",
+            "readable_pages": 17,
+            "questions": 2,
+            "basis": "worked_exercises"
+          },
+          {
+            "name": "GAN_AI_by_Hand.pdf",
+            "readable_pages": 15,
+            "questions": 2,
+            "basis": "worked_exercises"
+          },
+          {
+            "name": "Flow_and_Diffusion_AI_by_Hand.pdf",
+            "readable_pages": 17,
+            "questions": 2,
+            "basis": "worked_exercises"
+          },
+          {
+            "name": "Autoencoders_AI_by_Hand.pdf",
+            "readable_pages": 15,
+            "questions": 2,
+            "basis": "worked_exercises"
+          }
+        ]
+      },
+      "browser_exam_items": 10,
+      "browser_answer_items": 10,
+      "page_citations": 10,
+      "original_downloads": [
+        {
+          "sha256": "44027cac28e2bb92b2610de49039a697f95c1dbe02e74c9a8f840970abe20d86",
+          "bytes": 465028
+        },
+        {
+          "sha256": "a3261fbd87169aad3407f15f0bc9cc4ccf0ca9520f78d799b46b9986d6c566cc",
+          "bytes": 471715
+        },
+        {
+          "sha256": "55d7d7df962f6bc57628bb8a3de9b0bd9853c2146eb46b6d2a10abba0e3a75c1",
+          "bytes": 439563
+        },
+        {
+          "sha256": "72bc4ca48218ec5ba8590a3fc9df04f29fecfd04df0352235e3da30acdd7b051",
+          "bytes": 481064
+        },
+        {
+          "sha256": "980dc4e9d51a463ad526ca7b19469e957c2e18c510ca4afa4f9b0fa27c87fb84",
+          "bytes": 445364
+        }
+      ]
+    },
+    "export": {
+      "seconds": 4.36,
+      "metadata": {
+        "targets": [
+          "exam",
+          "key"
+        ],
+        "question_count": 10,
+        "original_layout_sections": {
+          "exam": 10,
+          "key": 10
+        },
+        "source_sha256": [
+          "44027cac28e2bb92b2610de49039a697f95c1dbe02e74c9a8f840970abe20d86",
+          "a3261fbd87169aad3407f15f0bc9cc4ccf0ca9520f78d799b46b9986d6c566cc",
+          "55d7d7df962f6bc57628bb8a3de9b0bd9853c2146eb46b6d2a10abba0e3a75c1",
+          "72bc4ca48218ec5ba8590a3fc9df04f29fecfd04df0352235e3da30acdd7b051",
+          "980dc4e9d51a463ad526ca7b19469e957c2e18c510ca4afa4f9b0fa27c87fb84"
+        ]
+      },
+      "download_checks": [
+        {
+          "name": "Mock exam.pdf",
+          "bytes": 535840,
+          "sha256": "d259ca2a5ba94667e0f89ce314239ecf5b67cb53e937f59af47e7f1ec71e3415",
+          "pages": 2,
+          "numbered_items": 10,
+          "download_verified": true,
+          "other_conversation_denied": true,
+          "key_source_citations": 0
+        },
+        {
+          "name": "Answer key.pdf",
+          "bytes": 528251,
+          "sha256": "3b026bd27fa69cf179d20f45f4feea690a1f1b9db9bac39f0f0fd90c71c4f465",
+          "pages": 2,
+          "numbered_items": 10,
+          "download_verified": true,
+          "other_conversation_denied": true,
+          "key_source_citations": 10
+        }
+      ],
+      "inline_exam_count": 1,
+      "source_download_count": 5
+    }
+  },
+  "owner_regressions": {
+    "stage": "complete",
+    "checks": {
+      "pdf_summary": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+        ],
+        "answer_chars": 620,
+        "elapsed_seconds": 0.61,
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "evidence_pages": [
+          "page 3",
+          "page 4",
+          "page 19",
+          "page 21",
+          "page 32",
+          "page 33"
+        ]
+      },
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 354,
+        "elapsed_seconds": 0.0
+      },
+      "open_pdf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 92,
+        "elapsed_seconds": 0.61
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 93,
+        "elapsed_seconds": 1.25
+      },
+      "paragraph_38": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+        ],
+        "answer_chars": 184,
+        "elapsed_seconds": 3.68
+      },
+      "spoken_presentation": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx"
+        ],
+        "answer_chars": 120,
+        "elapsed_seconds": 0.6,
+        "download_verified": true
+      },
+      "search_official": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [
+          "Vatican doctrinal documents index"
+        ],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.6
+      },
+      "open_suggested_declaration": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ],
+        "answer_chars": 71,
+        "elapsed_seconds": 2.41,
+        "citation_urls": [
+          "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ]
+      },
+      "unrelated_conversation": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 72,
+        "elapsed_seconds": 0.0
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0.0
+      },
+      "checklist_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.6
+      },
+      "checklist_followup": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 69,
+        "elapsed_seconds": 0.0
+      }
+    }
+  },
+  "core_regressions": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 7,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.86,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.82,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.82,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.02,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.83,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "whole_pdf": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.84,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 3",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 4",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 19",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 21",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 32",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 33",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          }
+        ],
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "contextual_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 2.47,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  }
+}

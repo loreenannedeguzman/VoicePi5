@@ -1,0 +1,559 @@
+{
+  "version": "0.10.36",
+  "date": "2026-12-04",
+  "pi_release": "98f89cb21b0026ed",
+  "pi_tests": 60,
+  "replay_mode": "Saved microphone and typed inputs, real arXiv results and original PDF. Additional PDF network fetches were disabled after the original download.",
+  "receipts": {
+    "owner_live": 1672,
+    "first_artifact_fixture": 1683,
+    "transcript_replay": 1684,
+    "final_tests": 1695,
+    "activation": 1696,
+    "deployed_browser_api": 1697
+  },
+  "owner_live_before": [
+    {
+      "question": "search from arxiv for related papers to nasa final paper",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "I found 5 recent arXiv preprints on Remaining Useful Life Prediction, ordered by submission date. RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction (2026-11-26). Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks (2026-10-25). Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction (2026-10-01). Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction (2026-09-25). Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings (2026-09-25).",
+      "arxiv_paper": null,
+      "arxiv_lookup": {
+        "topic": "Remaining Useful Life Prediction",
+        "checked_at": "2026-12-04T18:46:44.345974+08:00",
+        "papers": [
+          {
+            "title": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+            "date": "2026-11-26",
+            "url": "https://arxiv.org/abs/2611.36076v1"
+          },
+          {
+            "title": "Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks",
+            "date": "2026-10-25",
+            "url": "https://arxiv.org/abs/2610.34159v1"
+          },
+          {
+            "title": "Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction",
+            "date": "2026-10-01",
+            "url": "https://arxiv.org/abs/2610.01530v1"
+          },
+          {
+            "title": "Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction",
+            "date": "2026-09-25",
+            "url": "https://arxiv.org/abs/2609.31338v1"
+          },
+          {
+            "title": "Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings",
+            "date": "2026-09-25",
+            "url": "https://arxiv.org/abs/2609.30972v1"
+          }
+        ]
+      }
+    },
+    {
+      "question": "Download the first paper.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "Downloaded the original arXiv PDF for RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction.",
+      "arxiv_paper": {
+        "record_url": "https://arxiv.org/abs/2611.36076v1",
+        "pdf_url": "https://arxiv.org/pdf/2611.36076v1",
+        "sha256": "8e7b8d133e5dee3ebc898eee2c00c7dc8495c57bcccd573d8fdb3368fe212637",
+        "bytes": 538889
+      },
+      "arxiv_lookup": null
+    },
+    {
+      "question": "Summarize that paper for me.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "Key points from the PDF in the authors’ words. Data-driven remaining-useful-life (RUL) estimation predicts when a machine will fail and enables planning ahead, yet it requires run-to-failure histories that production assets rarely provide. Recent studies therefore repurpose time-series foundation models for prognostics, while pretraining on degradation processes remains largely unexplored. This paper presents RULix, a prognostic foundation model pretrained exclusively on synthetic run-to-failure data. Calibrated with two to four run-to-failure units, it predicts the RUL more accurately than models trained on the same units, so it can be deployed as soon as the first failures are recorded. From eight units on, a trained LSTM is more accurate, but it must be retrained for every dataset, whereas RULix keeps its weights and could still be fine-tuned.",
+      "arxiv_paper": {
+        "record_url": "https://arxiv.org/abs/2611.36076v1",
+        "pdf_url": "https://arxiv.org/pdf/2611.36076v1",
+        "sha256": "8e7b8d133e5dee3ebc898eee2c00c7dc8495c57bcccd573d8fdb3368fe212637",
+        "bytes": 538889,
+        "pages_with_text": 6
+      },
+      "arxiv_lookup": null
+    },
+    {
+      "question": "Who is the author of that paper?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I opened the source, but couldn’t verify a complete answer.",
+      "arxiv_paper": null,
+      "arxiv_lookup": null
+    },
+    {
+      "question": "Create an infographic based on that paper.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "arxiv_paper": null,
+      "arxiv_lookup": null
+    },
+    {
+      "question": "Create an infographic based on the paper · RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+      "origin": "typed",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "arxiv_paper": null,
+      "arxiv_lookup": null
+    },
+    {
+      "question": "Compare the Rolex paper with the NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which other file in the selected ZIP should I compare it with?",
+      "arxiv_paper": null,
+      "arxiv_lookup": null
+    },
+    {
+      "question": "compare the RuLix paper with the NASA final paper",
+      "origin": "typed",
+      "status": "clarification",
+      "answer": "Which other file in the selected ZIP should I compare it with?",
+      "arxiv_paper": null,
+      "arxiv_lookup": null
+    },
+    {
+      "question": "Bye-bye.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I didn’t catch what you wanted me to do. Could you rephrase the request?",
+      "arxiv_paper": null,
+      "arxiv_lookup": null
+    }
+  ],
+  "replay_summary": {
+    "archive_members": 11,
+    "arxiv_record": "https://arxiv.org/abs/2611.36076v1",
+    "verified_pdf_sha256": "8e7b8d133e5dee3ebc898eee2c00c7dc8495c57bcccd573d8fdb3368fe212637",
+    "arxiv_author_count": 4,
+    "public_infographics": 2,
+    "local_infographic_preserved": true,
+    "two_source_comparisons": 2,
+    "pdf_network_refetches": 0,
+    "farewell": true
+  },
+  "replay_turns": [
+    {
+      "prompt": "What are the files in pivox test AI 221 B2 zip?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 11
+    },
+    {
+      "prompt": "from the internet look for archive research papers that are similar to the topic of the NESA final paper.",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026). Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 2249
+    },
+    {
+      "prompt": "search from arxiv for related papers to nasa final paper",
+      "status": "answered",
+      "answer": "I found 5 recent arXiv preprints on Remaining Useful Life Prediction, ordered by submission date. RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction (2026-11-26). Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks (2026-10-25). Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction (2026-10-01). Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction (2026-09-25). Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings (2026-09-25).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "source": "Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2610.34159v1"
+        },
+        {
+          "source": "Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2610.01530v1"
+        },
+        {
+          "source": "Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2609.31338v1"
+        },
+        {
+          "source": "Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2609.30972v1"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction (2026-11-26)",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "title": "Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks (2026-10-25)",
+          "url": "https://arxiv.org/abs/2610.34159v1"
+        },
+        {
+          "title": "Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction (2026-10-01)",
+          "url": "https://arxiv.org/abs/2610.01530v1"
+        },
+        {
+          "title": "Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction (2026-09-25)",
+          "url": "https://arxiv.org/abs/2609.31338v1"
+        },
+        {
+          "title": "Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings (2026-09-25)",
+          "url": "https://arxiv.org/abs/2609.30972v1"
+        }
+      ],
+      "ms": 234
+    },
+    {
+      "prompt": "Download the first paper.",
+      "status": "answered",
+      "answer": "Downloaded the original arXiv PDF for RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction.",
+      "sources": [
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "PDF download receipt",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "artifacts": [
+        "RULix A Synthetically Pretrained Foundation Model for Remaining Useful Life Predictio.pdf"
+      ],
+      "links": [
+        {
+          "title": "Open the arXiv record",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "title": "Open arXiv PDF",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "ms": 218
+    },
+    {
+      "prompt": "Summarize that paper for me.",
+      "status": "answered",
+      "answer": "Key points from the PDF in the authors’ words. Data-driven remaining-useful-life (RUL) estimation predicts when a machine will fail and enables planning ahead, yet it requires run-to-failure histories that production assets rarely provide. Recent studies therefore repurpose time-series foundation models for prognostics, while pretraining on degradation processes remains largely unexplored. This paper presents RULix, a prognostic foundation model pretrained exclusively on synthetic run-to-failure data. Calibrated with two to four run-to-failure units, it predicts the RUL more accurately than models trained on the same units, so it can be deployed as soon as the first failures are recorded. From eight units on, a trained LSTM is more accurate, but it must be retrained for every dataset, whereas RULix keeps its weights and could still be fine-tuned.",
+      "sources": [
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 5",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 5",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the arXiv record",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "title": "Open arXiv PDF",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "ms": 609
+    },
+    {
+      "prompt": "Who is the author of that paper?",
+      "status": "answered",
+      "answer": "The authors are Felix Saretzky, Andreas Pauly, Thomas Engel, Jakob Rehof.",
+      "sources": [
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "arXiv author metadata",
+          "kind": "external",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the arXiv record",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Create an infographic based on that paper.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction.",
+      "sources": [
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 5",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [
+        {
+          "title": "Open the arXiv record",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "title": "Open arXiv PDF",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "ms": 628
+    },
+    {
+      "prompt": "Create an infographic based on the paper · RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction.",
+      "sources": [
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 5",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [
+        {
+          "title": "Open the arXiv record",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "title": "Open arXiv PDF",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "ms": 589
+    },
+    {
+      "prompt": "Compare the Rolex paper with the NASA final paper.",
+      "status": "answered",
+      "answer": "NASA_FINAL_PAPER.pdf is a classical machine learning case study focusing on the NASA N-CMAPSS DS02-006 dataset with cross-engine training and tree-based/regression models. RULix is a prognostic foundation model pretrained exclusively on synthetic run-to-failure data generated using stochastic differential equations and structural causal graphs. Both papers address Remaining Useful Life (RUL) prediction for predictive maintenance but use fundamentally different methodologies, with NASA_FINAL_PAPER employing classical regression models and engineered features, and RULix employing an extended long short-term memory encoder and synthetic pretraining without requiring extensive target tuning.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        }
+      ],
+      "ms": 7356
+    },
+    {
+      "prompt": "compare the RuLix paper with the NASA final paper",
+      "status": "answered",
+      "answer": "Both papers discuss remaining useful life prediction. Here is how each paper describes its study. From NASA_FINAL_PAPER.pdf. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure.\n\nFrom RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction. This paper presents RULix, a prognostic foundation model pretrained exclusively on synthetic run-to-failure data. Calibrated with two to four run-to-failure units, it predicts the RUL more accurately than models trained on the same units, so it can be deployed as soon as the first failures are recorded.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "page 5",
+          "kind": "external",
+          "url": "https://arxiv.org/pdf/2611.36076v1"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        }
+      ],
+      "ms": 9221
+    },
+    {
+      "prompt": "Create an infographic based on the NASA final paper.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [],
+      "ms": 215
+    },
+    {
+      "prompt": "Bye-bye.",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 0
+    }
+  ],
+  "deployed_smoke": {
+    "version": "0.10.36",
+    "arxiv_record_verified": true,
+    "arxiv_authors_verified": true,
+    "public_infographic_preview": true,
+    "farewell": true,
+    "benchmark_adapter": true
+  }
+}

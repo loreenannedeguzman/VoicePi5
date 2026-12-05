@@ -1,0 +1,26 @@
+{
+  "candidate": "0.5.0",
+  "browser": {
+    "browser": "Chromium on Pi",
+    "status": "passed",
+    "checks": [
+      "desktop and narrow layout",
+      "settings, source selection and permissions",
+      "typed submit, citation, activity timing and reply navigation",
+      "microphone control present"
+    ]
+  },
+  "deployment": {
+    "version": "0.5.0",
+    "interface": "served",
+    "benchmark_adapter": "ready",
+    "hermes": "ready",
+    "reference_collections": 13
+  },
+  "owner_observation": {
+    "release": "0.4.1",
+    "browser": "Edge",
+    "reported": "The live microphone trial returned the expected executive-summary answer.",
+    "acoustic_interruption": "unverified"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": "0.7.2",
+  "pi_release": "2ed01c5d615764d5",
+  "files": {
+    "deploy/configure_pi.py": "34918be62342045d46e90a8a059eff291d34c34cd64afa79a2b5aec03f6c42e8",
+    "deploy/measure_retrieval.py": "b03aaac870d3f2c9028434b9c60ea20f462fb08ebd0279c8c767df0d6415e735",
+    "deploy/start_pi.sh": "34df3325f30329da5bcf776772f4aa8940b903f09789f4dbdb1e2a110a1d2025",
+    "deploy/verify_pi.py": "5b1fc2f1091a4a73fbe02cb19fe267a301b92a259395a6f2003fcb1b8556afc2",
+    "requirements.txt": "c01b45359a99e5596206aad8e2981c92593f2530b336b80eac4d4cc6112b479f",
+    "tests/test_voicepi.py": "276dca70150d96651bad67669d9a7d9ae4d34bd4eaa4f8454ad937a88685fd95",
+    "voicepi/__init__.py": "2e02922559a2152243b8f54ec5f6acde33f975d2b4c84f2bc92891d55ae5e670",
+    "voicepi/answer.py": "4031b97fca01f27076c396f4972e44cadee90ec84d5b730f6a483eb4ae0f1ae5",
+    "voicepi/app.py": "0f602d680dc66a18263ea87be8a9684a16a1d07c1b44970246388f91c7e7f932",
+    "voicepi/archive.py": "b19a87bd22cdb18a9fe81a84766d2558742b98bbf02ee8418edcd5d0013a7335",
+    "voicepi/capabilities.py": "7dc9eeed9efbd7e835cfe55d38ae5a4eddead5285a074b2024716e4ab2e33bb0",
+    "voicepi/extract.py": "910ca93f67f2f77edf971847a1e2a7833ed98599df12aa24cee2f59e69af22c2",
+    "voicepi/gmail_oauth.py": "9863ba646d6bc91ba57d6a73078c46a12a180ae9a5a9adcc76a3bfe25f843cb4",
+    "voicepi/hermes.py": "3b6eb44c47e7d597deeba1ebd738f9f19cc0ab32e4d5a3739844e02abb7db704",
+    "voicepi/index.py": "0a248debbaeb7321787d2b8701b1176df3c8f3952e28ba168fc6262721da4cca",
+    "voicepi/mail.py": "8d528d4b8021fefe19b2357aac632fdb39626150a8cfda0bfbe4447169fbbcfa",
+    "voicepi/mcp_tools.py": "87ebacfdc6026144b1fd275561ed847820c0f2593912eeee8ded7aa7187c10ab",
+    "voicepi/music.py": "b32139f8cd1c6b0e6e830e4a0ef8ee18314bf34bf62244071860f403139e11e5",
+    "voicepi/pdf_reader.py": "70cf245a1d935da93ac2ea5a9f9e84d36cf86f475b52be7eea39e8322df63b8e",
+    "voicepi/runtime.py": "3f850515b64726616d567b1c40f0a767ecc705db07d0a9f7bc672ca2833a6570",
+    "voicepi/semantic.py": "449960bebc59c9b70ff7738911fb854477bf4da8efd1dc767255df958d016244",
+    "voicepi/site/app.js": "dbc73b1058a13bfa087e0400e93c3c0bd688fed4f1877cd2bc105884ee3dcb71",
+    "voicepi/site/index.html": "9640465ccbc462ebd8892bfd2087d1c3b31d4bc9a767fd397a74fc47e269c94c",
+    "voicepi/site/mic.js": "108606d87d7ca409898697226278efcddc332328f2eab710368adbb43642b478",
+    "voicepi/site/style.css": "8a2b61d241f57ab273e37b0ca88e872f31eb11e0a21218ac6cf84d6fc8264635",
+    "voicepi/visual.py": "faafd39e613976f2d8d008ccccb0b9257086e8c85b192d9bed2fba78f426c6cd",
+    "voicepi/voice.py": "4358c496c1daa8bc6e701a6edf08a43e36d649cd705ac78830e2d51db1e1c6f0"
+  }
+}

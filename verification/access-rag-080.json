@@ -1,0 +1,186 @@
+{
+  "version": "0.8.0",
+  "pi_release": "9a1e3385ed24e657",
+  "windows_tests": 30,
+  "raspberry_pi_tests": 30,
+  "browser": {
+    "browser": "Chromium on Pi with muted audio",
+    "music_playing_while_reading": true,
+    "volume_after_command": 0.45,
+    "volume_during_speech": 0.16,
+    "restored_volume": 0.45,
+    "browser_pdf_inline_http": 200,
+    "pdf_page_fragment": 2,
+    "requested_sentence_cited": true
+  },
+  "live_spoken_commands": {
+    "provider": "Gemini Live",
+    "audio_input": "synthetic Flite PCM",
+    "checks": [
+      {
+        "transcript": "Lower the volume of the music.",
+        "status": "local",
+        "music_action": "volume_down",
+        "pdf_page": null,
+        "observed_page_text": false,
+        "page_identified_as_headings": false
+      },
+      {
+        "transcript": "Read page two first sentence of Magnifica Humanitas.",
+        "status": "local",
+        "music_action": null,
+        "pdf_page": 2,
+        "observed_page_text": true,
+        "page_identified_as_headings": true
+      }
+    ]
+  },
+  "pdf_sentence": {
+    "document": "Magnifica Humanitas",
+    "page": 3,
+    "first_prose_sentence_verified": true,
+    "quote_sha256": "f0789899997b69e95a65673c0696762d3f25608e4d7e46683d0e54705e36e34d",
+    "quoted_characters": 183
+  },
+  "cues": {
+    "configured_voice": "Aoede",
+    "cues": {
+      "welcome": {
+        "status": 200,
+        "duration_seconds": 2.36,
+        "sha256": "a945325f4ec43f2666d3694bb32ef775b4cdcce5765e924657248d39249259c7",
+        "repeat_matches": true
+      },
+      "farewell": {
+        "status": 200,
+        "duration_seconds": 1.32,
+        "sha256": "77f0e9aa910bddf2df907665a66a3ffc36aeab6b5ee59ede6c526b7ba4cd7f76",
+        "repeat_matches": true
+      }
+    }
+  },
+  "speech_provider_probe": [
+    {
+      "model": "gemini-3.8-flash-lite-tts",
+      "status": 429
+    },
+    {
+      "model": "gemini-3.1-flash-tts-preview",
+      "status": 200,
+      "audio": true
+    },
+    {
+      "model": "gemini-2.5-flash-preview-tts",
+      "status": 200,
+      "audio": true
+    }
+  ],
+  "local_and_web": {
+    "status": "answered",
+    "answer": "Both the local Magnifica Humanitas PDF and the official Vatican web page identify the theme of safeguarding the human person and human dignity in the context of artificial intelligence and emerging technologies.",
+    "error": "",
+    "citations": [
+      {
+        "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+        "locator": "page 18",
+        "url": null,
+        "collection": "ref-855857c89cab52f9fe1911bf7fc1",
+        "quotes": [
+          "Faced with this concentration of power in the digital world, the criteria for judgment and discernment in this new situation are the noble principles of Social Doctrine: the inalienable dignity of the human person"
+        ]
+      },
+      {
+        "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+        "locator": "observed content",
+        "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+        "collection": null,
+        "quotes": [
+          "Faced with this concentration of power in the digital world, the criteria for judgment and discernment in this new situation are the noble principles of Social Doctrine: the inalienable dignity of the human person, the common good, the universal destination of goods, subsidiarity, solidarity and social justice."
+        ]
+      }
+    ],
+    "elapsed_seconds": 70.67,
+    "gmail_connected": true
+  },
+  "public_archive": {
+    "stage": "completed",
+    "archive": {
+      "filename": "PiVoxTEST-AI221-v2.zip",
+      "sha256": "8b2b2debaf505d1fe9e858882cfb9e3f581ba5d42b56287271d232aca5eb30ce",
+      "publisher_sha256_matched": true,
+      "download_mode": "complete",
+      "downloaded_bytes": 1387418733,
+      "extracted_members": [
+        "PiVoxTEST-AI221/INDEX.md",
+        "PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+        "PiVoxTEST-AI221/data/RUL_FD001.txt",
+        "PiVoxTEST-AI221/data/RUL_FD004.txt",
+        "PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+        "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "PiVoxTEST-AI221/results/loeo_all_results.csv",
+        "PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+        "PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+        "PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+        "PiVoxTEST-AI221/data/N-CMAPSS/N-CMAPSS_DS02-006.h5"
+      ],
+      "reused_download": false,
+      "elapsed_seconds": 504.32,
+      "dataset": {
+        "name": "PiVoxTEST-AI221/data/N-CMAPSS/N-CMAPSS_DS02-006.h5",
+        "bytes": 2450472504,
+        "sha256": "47971a68b239ecb756833218a95d68ded6eb7e63ee84e86671c8b188de1ca765"
+      },
+      "dataset_range_and_magic_verified": true
+    },
+    "comparisons": [
+      {
+        "status": "answered",
+        "answer": "The final project paper states that the study focuses on one held-out engine, Unit 5, while using the other development engines for training. The CSV experiment results cover leave-one-engine-out (LOEO) evaluation metrics including MAE, RMSE, R-squared, asymmetric score, and decision costs for cycle-level models (Naive Mean, Ridge, Random Forest, XGBoost) tested across multiple held-out units including Unit 5.",
+        "error": "",
+        "elapsed_seconds": 18.03,
+        "citations": [
+          {
+            "source": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "locator": "page 1",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "collection": "ref-ff14d0f8b02b52559ed9feca8a7f",
+            "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "quotes": [
+              "The study focuses on one held-out engine, Unit 5, while using the other development engines for training."
+            ]
+          },
+          {
+            "source": "PiVoxTEST-AI221/results/loeo_all_results.csv",
+            "locator": "rows 2–14",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "collection": "ref-1ee85ad4038808edc39e5f35ebae",
+            "archive_member": "PiVoxTEST-AI221/results/loeo_all_results.csv",
+            "quotes": [
+              "row 6: Condition=Cycle-level | Model=Naive Mean | Heldout_Unit=5.0 | MAE=23.058855002675223 | RMSE=27.055282896098817 | R2=-0.10907323119384427 | Asymmetric_Score=1019.8336137344636 | TP=0 | FP=0 | FN=21 | TN=68 | Cost=210"
+            ]
+          }
+        ]
+      },
+      {
+        "status": "unknown",
+        "answer": "I couldn’t verify both the local and web sides of the comparison.",
+        "error": "",
+        "elapsed_seconds": 10.02,
+        "citations": []
+      }
+    ]
+  },
+  "archive_reuse": {
+    "reused_matching_publisher_checksum": true,
+    "elapsed_seconds": 6.95,
+    "dataset_evidence_registered": true
+  },
+  "gmail_to_full_archive_fixture": {
+    "synthetic_gmail_message": true,
+    "real_personal_email_read": false,
+    "subject_lookup_followed_by_release_selection": true,
+    "full_archive_download_mode": "complete",
+    "dataset_readback_http": 206,
+    "summary_from_extracted_document": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "dataset": "vidore_v3_hr",
+  "questions": 318,
+  "pages": 1110,
+  "semantic_vectors": 1098,
+  "ingest_seconds": 788.51,
+  "http_adapter": {
+    "ndcg10": 51.577077998615835,
+    "recall10": 58.33042884030758,
+    "n": 318
+  },
+  "lexical_baseline": {
+    "ndcg10": 51.12815298631875,
+    "recall10": 56.34749856680359,
+    "n": 318
+  },
+  "http_latency_ms": {
+    "median": 185.85000000000002,
+    "p95": 366.3
+  },
+  "errors": [],
+  "ingest_issues": []
+}

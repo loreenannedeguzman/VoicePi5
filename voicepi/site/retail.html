@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Retail inventory dashboard · VoicePi</title>
+  <link rel="stylesheet" href="/assets/retail.css">
+  <script defer src="/assets/retail-expansion.js"></script>
+  <script defer src="/assets/retail.js"></script>
+</head>
+<body>
+  <header class="top"><a href="/">VoicePi</a></header>
+  <main>
+    <div class="head">
+      <div>
+        <h1 id="dashboard-title">Retail inventory dashboard</h1>
+        <p id="sources" class="secondary"></p>
+      </div>
+      <div class="refresh">
+        <button id="refresh" type="button" disabled>Refresh market prices</button>
+        <p id="market-time" class="secondary"></p>
+      </div>
+    </div>
+    <p id="status" role="status">Loading the comparison…</p>
+    <section id="metrics" class="metrics" aria-label="Comparison summary"></section>
+    <div id="expansion" hidden>
+      <section class="card" aria-labelledby="network-heading">
+        <div class="head">
+          <div><h2 id="network-heading">Branch network by island and region</h2><p id="branch-source" class="secondary"></p></div>
+          <label>Branch region <select id="branch-region"><option value="">All regions</option></select></label>
+        </div>
+        <p id="branch-count"></p>
+        <div id="branch-geography" class="geography" aria-label="Geographic distribution of branch profiles"></div>
+        <div id="branch-characteristics" class="branch-characteristics"></div>
+        <details><summary>View the branch records in this selection</summary>
+          <div class="table-wrap" role="region" aria-label="Fictional branch records" tabindex="0">
+            <table><thead><tr><th>Profile</th><th>Island and region</th><th>Store format</th><th>Open hours</th><th>Staff</th><th>Distribution centre</th></tr></thead>
+              <tbody id="branch-rows"></tbody></table>
+          </div>
+        </details>
+      </section>
+      <section class="card" aria-labelledby="scenario-heading">
+        <h2 id="scenario-heading">Expansion scenario modeller</h2>
+        <p class="secondary">Area, headcount and hours start from the directory medians for the selected format. Pay, energy intensity, all-in power rate and days are editable illustrative assumptions.</p>
+        <div class="filters scenario-inputs" id="scenario-controls">
+          <label>Proposed stores <input id="scenario-stores" type="number" value="2" min="0" max="5000" step="1"></label>
+          <label>Store format <select id="scenario-format"></select></label>
+          <label>Staff per store <input id="scenario-staff" type="number" min="0" max="500" step="1"></label>
+          <label>Open hours per day <input id="scenario-hours" type="number" min="0" max="24" step="0.5"></label>
+          <label>Open days per month <input id="scenario-days" type="number" value="30" min="0" max="31" step="1"></label>
+          <label>Paid days per staff member <input id="scenario-payd" type="number" value="26" min="0" max="31" step="1"></label>
+          <label>Pay per staff day (PHP) <input id="scenario-wage" type="number" value="800" min="0" max="20000" step="0.01"></label>
+          <label>Energy per m² per open hour (kWh) <input id="scenario-intensity" type="number" value="0.035" min="0" max="10" step="0.001"></label>
+          <label>All-in power rate (PHP/kWh) <input id="scenario-tariff" type="number" value="15" min="0" max="500" step="0.01"></label>
+        </div>
+        <p id="scenario-format-area" class="secondary"></p>
+        <div id="scenario-results" class="metrics" aria-live="polite"></div>
+        <details><summary>Scenario formulas and scope</summary><ul>
+          <li>Staff and floor area are the store count multiplied by the assumptions per store.</li>
+          <li>Open hours are stores × hours per day × open days. Estimated energy is open hours × floor area per store × energy intensity.</li>
+          <li>Payroll is staff × paid days × daily pay. Electricity is estimated energy × assumed power rate.</li>
+          <li>The subtotal includes payroll and electricity only. Rent, fit-out, stock, employer contributions, overtime and freight require separate estimates. Closed-hour electricity is outside this simplified model.</li>
+        </ul></details>
+      </section>
+      <section class="card" aria-labelledby="cost-heading">
+        <h2 id="cost-heading">Public operating-cost references</h2>
+        <p class="secondary">Public benchmarks have their own dates and coverage. The scenario uses the assumptions you enter above.</p>
+        <div id="operating-costs"></div>
+      </section>
+      <section class="card" aria-labelledby="decisions-heading">
+        <h2 id="decisions-heading">What to investigate next</h2>
+        <div id="expansion-decisions"></div>
+        <p id="assortment-note" class="secondary"></p>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Compare products</h2>
+      <div class="filters">
+        <label>Product or SKU <input id="search" type="search" placeholder="Search products or identifiers"></label>
+        <label>Retailer <select id="retailer"><option value="">Both retailers</option></select></label>
+        <label>Category <select id="category"><option value="">All categories</option></select></label>
+        <label>Comparison <select id="view">
+          <option value="matched">Matched products</option>
+          <option value="exact">Exact public prices</option>
+          <option value="approximate">Approximate public prices</option>
+          <option value="missing">Missing exact public price</option>
+          <option value="unmatched">Unmatched and uncertain</option>
+        </select></label>
+        <label>Sort by <select id="sort">
+          <option value="gap">Largest absolute price difference</option>
+          <option value="name">Product name</option>
+        </select></label>
+      </div>
+      <p id="market-note" class="secondary"></p>
+      <div class="table-wrap" role="region" aria-label="Product comparisons" tabindex="0">
+        <table><thead id="columns"></thead><tbody id="rows"></tbody></table>
+      </div>
+      <div class="pagination">
+        <span id="page"></span>
+        <div><button id="previous" type="button">Previous</button> <button id="next" type="button">Next</button></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="category-heading">
+      <h2 id="category-heading">Category price variation</h2>
+      <p class="secondary">Mean absolute selling-price difference across displayed, priced workbook pairs.</p>
+      <div id="variation"></div>
+    </section>
+    <details class="card"><summary>Workbook schemas and matching rules</summary><div id="schemas"></div></details>
+    <details class="card" id="evidence-panel" hidden><summary>Evidence and checked workbook cells</summary><div id="expansion-evidence"></div></details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,787 @@
+{
+  "version": "0.10.31",
+  "date": "2026-12-04",
+  "pi_release": "82f31d9259b56000",
+  "pi_tests": 60,
+  "archive": "PiVoxTEST-AI221-v2.zip",
+  "replay_mode": "Saved microphone transcripts",
+  "github_validation": "Simulated repository API. Checked the destination and exact generated infographic bytes.",
+  "reference_5_host_check": "The Pi received HTTP 403 from eScholarship for the repository page and cataloged PDF URLs.",
+  "receipts": {
+    "owner_voice_log": 1526,
+    "pi_tests": 1567,
+    "transcript_replay": 1568,
+    "activation": 1569,
+    "deployed_smoke": 1570
+  },
+  "observed_before": [
+    {
+      "question": "Search the web for papers similar to the topic of the NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I couldn’t match that document title. What is the exact title or public link?",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Look for archive documents that are similar to the topic of the NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "The archive documents similar in topic to the NASA final paper include the AI 221 project proposal and project presentation slides, both of which focus on Remaining Useful Life (RUL) prediction for turbofan engines using NASA datasets.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/INDEX.md",
+          "lines 1–16"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 1"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Look for arXiv documents that are similar to the topic of the NASA final paper.",
+      "origin": "typed",
+      "status": "clarification",
+      "answer": "Which topic should I search on arXiv?",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Goodbye.",
+      "origin": "microphone_transcript",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "List the files in the selected ZIP.",
+      "origin": "typed",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip",
+          "ZIP member directory"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "What is the difference between RULFD001 and RULFD004?",
+      "origin": "typed",
+      "status": "local",
+      "answer": "RUL_FD001.txt contains 100 numeric labels, with values from 7 to 145 and a mean of 75.52. RUL_FD004.txt contains 248 numeric labels, with values from 6 to 195 and a mean of 86.55.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/data/RUL_FD001.txt",
+          "count, range and mean over 100 labels"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/data/RUL_FD004.txt",
+          "count, range and mean over 248 labels"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "How big is the CMap dataset?",
+      "origin": "typed",
+      "status": "local",
+      "answer": "The selected ZIP has no raw C-MAPSS dataset file to measure. Its directory includes a separate N-CMAPSS dataset file.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip",
+          "ZIP member directory"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "What is the biggest mean and standard deviation in the LOEO summary?",
+      "origin": "typed",
+      "status": "local",
+      "answer": "MAE mean peaks at 18.98 for Naive Mean, Cycle-level. MAE std peaks at 3.589 for XGBoost, Window 3. RMSE mean peaks at 22.13 for Naive Mean, Cycle-level. RMSE std peaks at 4.251 for XGBoost, Window 3. The table shows each column maximum with its model and condition, including ties.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "CSV row 17"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "CSV row 7"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "CSV row 6"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "CSV row 14"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "CSV row 15"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "CSV row 16"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "CSV row 9"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "CSV row 13"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "What are the files in pbox-test-ai221v2.zip?",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip",
+          "ZIP member directory"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Do a comparison between the NASA final paper and the AI 221 proposal.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "The NASA final paper uses the N-CMAPSS DS02-006 dataset, whereas the AI 221 proposal uses the C-MAPSS FD001 subset. The final paper evaluates Ridge Regression, Random Forest, and XGBoost, whereas the proposal also includes Linear Regression, Elastic Net, Extra Trees, LightGBM, and CatBoost. The decision-aware layer uses a 20-cycle threshold in the final paper and a 30-cycle threshold in the proposal.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/INDEX.md",
+          "lines 1–16"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "page 1"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "page 2"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 3"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Explain to me the results.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Explain to me the results of the NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "XGBoost achieves the strongest overall performance among tested models with MAE = 11.299, RMSE = 15.561, R^2 = 0.633, and the lowest maintenance decision cost. Ridge Regression achieves MAE = 12.558, RMSE = 16.448, R^2 = 0.590, asymmetric score = 275.387, and maintenance decision cost = 70. Random Forest achieves MAE = 12.347, RMSE = 17.236, R^2 = 0.550, asymmetric score = 330.137, and maintenance decision cost = 14. Naive Baseline achieves MAE = 23.059, RMSE = 27.055, R^2 = -0.109, asymmetric score = 1019.834, and maintenance decision cost = 210. For XGBoost residual behavior by RUL phase, early-life (51+) has 38 cycles, MAE = 19.256, and mean residual = -19.069. For XGBoost residual behavior by RUL phase, mid-life (21–50) has 30 cycles, MAE = 6.164, and mean residual = -2.172. For XGBoost residual behavior by RUL phase, near-failure (0–20) has 21 cycles, MAE = 4.237, and mean residual = -3.051. XGBoost feature-group importance totals 0.561 for virtual sensors across 56 features. XGBoost feature-group importance totals 0.348 for measured sensors across 56 features. XGBoost feature-group importance totals 0.091 for operating variables across 16 features. The study's limitations include focusing evaluation on one held-out engine (Unit 5), cycle-level aggregation removing temporal detail, and internal evaluation tools not being official PHM scores.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 4"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Generate an infographic. Based on those results.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ]
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ]
+    },
+    {
+      "question": "¿Qué?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Create a repository in my GitHub entitled NASA. And then submit that. Those the infographic. Push that infographic to my GitHub.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which GitHub repository should I use? Include it as owner/repository.",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "my GitHub repository",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I didn’t catch what you wanted me to do. Could you rephrase the request?",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Create a repository in my GitHub entitled NASA and then push that infographic that you made. to that repository.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which GitHub repository should I use? Include it as owner/repository.",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Create the repository entitled NASA.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "What are the references used for the NASA final paper?",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "[1] A. Saxena, K. Goebel, D. Simon, and N. Eklund, “Damage propagation modeling for aircraft engine run-to-failure simulation,” inProceedings of the 1st International Conference on Prognostics and Health Manage- ment, 2008.\n\n[2] M. Arias Chao, C. Kulkarni, K. Goebel, and O. Fink, “Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics,” NASA Prognostics Data Repository, 2021.\n\n[3] PHM Society, “2021 PHM Conference Data Challenge,” 2021. [Online]. Available: https://data.phmsociety.org/ 2021-phm-conference-data-challenge/\n\n[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.\n\n[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ]
+      ],
+      "artifacts": []
+    },
+    {
+      "question": "Download the paper Remaining Useful Life Estimation and Prognostics Using Deep Convolution Neural Networks.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Find in the internet the paper Remaining Useful Life Estimation and Diagnostics Using Deep Convolutional Neural Networks.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I couldn’t match that document title. What is the exact title or public link?",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Find a paper that is similar to the NASA final paper in the internet.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I couldn’t match that document title. What is the exact title or public link?",
+      "evidence": [],
+      "artifacts": []
+    },
+    {
+      "question": "Open the NASA Graphical Abstract PowerPoint.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "I opened NASA Graphical Abstract. Browse the slide text or download the original presentation.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 1"
+        ]
+      ],
+      "artifacts": [
+        "NASA Graphical Abstract.pptx"
+      ]
+    },
+    {
+      "question": "Create an infographic based on slide three of the NASA graphical abstract PowerPoint.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA Graphical Abstract.pptx.",
+      "evidence": [
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 1"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 7"
+        ],
+        [
+          "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 9"
+        ]
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ]
+    },
+    {
+      "question": "Goodbye.",
+      "origin": "microphone_transcript",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "evidence": [],
+      "artifacts": []
+    }
+  ],
+  "replay": [
+    {
+      "prompt": "Do a comparison between the NASA final paper and the AI 221 proposal.",
+      "status": "answered",
+      "answer": "The NASA final paper evaluates classical machine learning models for Remaining Useful Life prediction on the NASA N-CMAPSS DS02-006 dataset, focusing on held-out Unit 5. In the NASA final paper, XGBoost achieves an MAE of 11.299, an RMSE of 15.561, an R2 of 0.633, and the lowest maintenance decision cost. The AI 221 proposal outlines a project using the NASA C-MAPSS FD001 subset for Remaining Useful Life prediction with decision-aware evaluation. The NASA final paper uses the N-CMAPSS DS02-006 dataset with cross-engine training and 128 cycle-level features, whereas the AI 221 proposal targets the C-MAPSS FD001 subset using sliding-window features.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 13797
+    },
+    {
+      "prompt": "Explain to me the results.",
+      "status": "answered",
+      "answer": "XGBoost achieved the strongest overall performance across regression accuracy, asymmetric scoring, and decision cost, with MAE = 11.299, RMSE = 15.561, and R2 = 0.633. Ridge Regression produced an MAE of 12.558, RMSE of 16.448, R2 of 0.590, score of 275.387, and decision cost of 70. Random Forest produced an MAE of 12.347, RMSE of 17.236, R2 of 0.550, score of 330.137, and decision cost of 14. The Naive Baseline produced an MAE of 23.059, RMSE of 27.055, R2 of -0.109, score of 1019.834, and decision cost of 210. Virtual sensors account for 0.561 of feature importance across 56 features, measured sensors account for 0.348 across 56 features, and operating variables account for 0.091 across 16 features.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 4",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 15764
+    },
+    {
+      "prompt": "Generate an infographic. Based on those results.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [],
+      "ms": 200
+    },
+    {
+      "prompt": "¿Qué?",
+      "status": "local",
+      "answer": "Te repito la respuesta anterior. I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 0
+    },
+    {
+      "prompt": "Create a repository in my GitHub entitled NASA. And then submit that. Those the infographic. Push that infographic to my GitHub.",
+      "status": "local",
+      "answer": "I created the private repository fixture/NASA. I committed the infographic to fixture/NASA and verified index.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open index.html on GitHub",
+          "url": "https://github.com/fixture/NASA/blob/main/index.html"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Create a repository in my GitHub entitled NASA and then push that infographic that you made. to that repository.",
+      "status": "local",
+      "answer": "I created the private repository fixture/NASA. I committed the infographic to fixture/NASA and verified index.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open index.html on GitHub",
+          "url": "https://github.com/fixture/NASA/blob/main/index.html"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Push the infographic to my GitHub.",
+      "status": "clarification",
+      "answer": "What should I call the repository for the infographic on fixture’s GitHub account?",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "my GitHub repository",
+      "status": "clarification",
+      "answer": "What should I call the repository for the infographic on fixture’s GitHub account?",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "Create the repository entitled NASA.",
+      "status": "local",
+      "answer": "I created the private repository fixture/NASA. I committed the infographic to fixture/NASA and verified index.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open index.html on GitHub",
+          "url": "https://github.com/fixture/NASA/blob/main/index.html"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Generate an infographic based on slide three of the NASA Graphical Abstract PowerPoint. Then create a repository in my GitHub entitled NASA and push it there.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from slide 3 of NASA Graphical Abstract.pptx. I created the private repository fixture/NASA. I committed the infographic to fixture/NASA and verified index.html.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 3",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 3",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 3",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [
+        {
+          "title": "Open index.html on GitHub",
+          "url": "https://github.com/fixture/NASA/blob/main/index.html"
+        }
+      ],
+      "ms": 103
+    },
+    {
+      "prompt": "What are the references used for the NASA final paper?",
+      "status": "local",
+      "answer": "[1] A. Saxena, K. Goebel, D. Simon, and N. Eklund, “Damage propagation modeling for aircraft engine run-to-failure simulation,” inProceedings of the 1st International Conference on Prognostics and Health Manage- ment, 2008.\n\n[2] M. Arias Chao, C. Kulkarni, K. Goebel, and O. Fink, “Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics,” NASA Prognostics Data Repository, 2021.\n\n[3] PHM Society, “2021 PHM Conference Data Challenge,” 2021. [Online]. Available: https://data.phmsociety.org/ 2021-phm-conference-data-challenge/\n\n[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.\n\n[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 175
+    },
+    {
+      "prompt": "Download the paper Remaining Useful Life Estimation and Prognostics Using Deep Convolution Neural Networks.",
+      "status": "unknown",
+      "answer": "[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018. I found a repository PDF link. The Pi couldn’t save a verified copy.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the repository PDF in your browser",
+          "url": "https://escholarship.org/content/qt5ns8r3fs/qt5ns8r3fs.pdf?t=pihyfp"
+        }
+      ],
+      "ms": 8800
+    },
+    {
+      "prompt": "Find in the internet the paper Remaining Useful Life Estimation and Diagnostics Using Deep Convolutional Neural Networks.",
+      "status": "local",
+      "answer": "[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018. I found a public link for this citation.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open public source · Remaining useful life estimation in prognostics using deep convolution neural networks",
+          "url": "https://doi.org/10.1016/j.ress.2017.11.021"
+        }
+      ],
+      "ms": 3599
+    },
+    {
+      "prompt": "Find in the internet the paper Remaining Useful Life Estimation and Diagnostics Using Deep Convolutional Neural Networks.",
+      "status": "answered",
+      "answer": "I found Remaining useful life estimation in prognostics using deep convolution neural networks.",
+      "sources": [
+        {
+          "source": "Remaining useful life estimation in prognostics using deep convolution neural networks",
+          "locator": "public scholarly record",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Remaining useful life estimation in prognostics using deep convolution neural networks",
+          "url": "https://doi.org/10.1016/j.ress.2017.11.021"
+        }
+      ],
+      "ms": 5927
+    },
+    {
+      "prompt": "Find a paper that is similar to the NASA final paper in the internet.",
+      "status": "answered",
+      "answer": "I found a related paper in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        }
+      ],
+      "ms": 4222
+    },
+    {
+      "prompt": "Open the NASA Graphical Abstract PowerPoint.",
+      "status": "local",
+      "answer": "I opened NASA Graphical Abstract. Browse the slide text or download the original presentation.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "NASA Graphical Abstract.pptx"
+      ],
+      "links": [],
+      "ms": 124
+    },
+    {
+      "prompt": "Create an infographic based on slide three of the NASA graphical abstract PowerPoint.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from slide 3 of NASA Graphical Abstract.pptx.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 3",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 3",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 3",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [],
+      "ms": 104
+    },
+    {
+      "prompt": "Create an infographic from slide 25 of the NASA Graphical Abstract PowerPoint.",
+      "status": "clarification",
+      "answer": "I couldn’t find readable content on slide 25 of NASA Graphical Abstract.pptx.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 105
+    },
+    {
+      "prompt": "Download the fourth reference.",
+      "status": "local",
+      "answer": "I downloaded and verified the PDF for reference 4, Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "locator": "PDF download receipt",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [
+        "Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaini.pdf"
+      ],
+      "links": [
+        {
+          "title": "Open public source · Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "url": "https://personal.ntu.edu.sg/xlli/publication/RUL.pdf"
+        }
+      ],
+      "ms": 8762
+    }
+  ],
+  "replay_checks": [
+    {
+      "downloaded_reference_4": true,
+      "reference_5_saved": false,
+      "reference_5_link": "https://escholarship.org/content/qt5ns8r3fs/qt5ns8r3fs.pdf?t=pihyfp"
+    },
+    {
+      "results_followup_verified": true,
+      "github_simulated_commits": 4,
+      "matched_reference_number": 5,
+      "matched_public_doi": "https://doi.org/10.1016/j.ress.2017.11.021",
+      "related_papers": 1,
+      "requested_slide_evidence": [
+        3
+      ],
+      "requested_slide_not_found": 25
+    }
+  ],
+  "deployed_smoke": {
+    "version": "0.10.31",
+    "settings_sources": 1,
+    "archive_members": 11,
+    "infographic_evidence_slides": [
+      3
+    ],
+    "infographic_preview": true,
+    "github_directive_parse_verified": true
+  }
+}

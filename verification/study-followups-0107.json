@@ -1,0 +1,578 @@
+{
+  "date": "2026-12-03",
+  "version": "0.10.7",
+  "pi_release": "505d9d40afb1e87f",
+  "owner_activity_seconds": {
+    "reviewer": 13.0,
+    "diagrams": 85.4,
+    "autoencoder": 85.0,
+    "arxiv": 85.1
+  },
+  "owner_review_recheck": {
+    "review": {
+      "repository": "roatienza/Deep-Learning-Experiments",
+      "commit": "e9521c333a69c9ee9d0ab275124f4e824981bb21",
+      "topics": [
+        "Autoencoders",
+        "Variational autoencoders",
+        "Generative adversarial networks",
+        "Normalizing flows",
+        "Flow matching",
+        "Diffusion models"
+      ],
+      "worked_topics": [
+        "Autoencoders",
+        "Variational autoencoders",
+        "Generative adversarial networks",
+        "Normalizing flows",
+        "Flow matching",
+        "Diffusion models"
+      ],
+      "source_files": 14,
+      "missing_requested_topics": [],
+      "unavailable_links": 0
+    },
+    "artifacts": {
+      "Study reviewer.html": {
+        "bytes": 16897,
+        "hash_matches_receipt": true,
+        "derivations": 18
+      },
+      "Reviewer sources.zip": {
+        "bytes": 9954498,
+        "hash_matches_receipt": true,
+        "verified_members": [
+          {
+            "path": "README.md",
+            "verified": true
+          },
+          {
+            "path": "sources/01-PDF.pdf",
+            "verified": true
+          },
+          {
+            "path": "sources/02-AE-Denoising-AE.ipynb",
+            "verified": true
+          },
+          {
+            "path": "sources/03-Colorization-AE.ipynb",
+            "verified": true
+          },
+          {
+            "path": "sources/04-PDF.pdf",
+            "verified": true
+          },
+          {
+            "path": "sources/05-VAE.ipynb",
+            "verified": true
+          },
+          {
+            "path": "sources/06-CVAE.ipynb",
+            "verified": true
+          },
+          {
+            "path": "sources/07-PDF.pdf",
+            "verified": true
+          },
+          {
+            "path": "sources/08-DCGAN.ipynb",
+            "verified": true
+          },
+          {
+            "path": "sources/09-CGAN.ipynb",
+            "verified": true
+          },
+          {
+            "path": "sources/10-PDF.pdf",
+            "verified": true
+          },
+          {
+            "path": "sources/11-Normalizing-Flow.ipynb",
+            "verified": true
+          },
+          {
+            "path": "sources/12-PDF.pdf",
+            "verified": true
+          },
+          {
+            "path": "sources/13-DM.ipynb",
+            "verified": true
+          },
+          {
+            "path": "sources/14-Flow-Match.ipynb",
+            "verified": true
+          }
+        ],
+        "ae_url": "https://github.com/roatienza/Deep-Learning-Experiments/blob/e9521c333a69c9ee9d0ab275124f4e824981bb21/versions/2023/autoencoder/demo/autoencoder.ipynb"
+      }
+    }
+  },
+  "browser_replay": {
+    "reviewer": {
+      "repository": "roatienza/Deep-Learning-Experiments",
+      "commit": "e9521c333a69c9ee9d0ab275124f4e824981bb21",
+      "topics": [
+        "Autoencoders",
+        "Variational autoencoders",
+        "Generative adversarial networks",
+        "Normalizing flows",
+        "Flow matching",
+        "Diffusion models"
+      ],
+      "worked_topics": [
+        "Autoencoders",
+        "Variational autoencoders",
+        "Generative adversarial networks",
+        "Normalizing flows",
+        "Flow matching",
+        "Diffusion models"
+      ],
+      "source_files": 14,
+      "missing_requested_topics": [],
+      "unavailable_links": 0
+    },
+    "reviewer_seconds": 13.16,
+    "browser": "Chromium on Pi",
+    "checks": {
+      "diagrams": {
+        "passed": true,
+        "sections": 6,
+        "seconds": 0.11
+      },
+      "arxiv": {
+        "passed": true,
+        "seconds": 0.42,
+        "topic": "Diffusion models",
+        "checked_at": "2026-12-03T02:48:39.631211+00:00",
+        "papers": [
+          {
+            "title": "Domain-Adapted Stable Diffusion for Mask-Guided Residential Landscape Inpainting: A Small-Data Case Study",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03083v1"
+          },
+          {
+            "title": "MCSP: Incorporating multi-view coherence and shape priors in diffusion models for tooth generation",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.02959v1"
+          },
+          {
+            "title": "What, Where, and How: Understanding and Unlearning Visual Features in Diffusion Models",
+            "date": "2026-12-01",
+            "url": "https://arxiv.org/abs/2612.02745v1"
+          },
+          {
+            "title": "Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting",
+            "date": "2026-12-01",
+            "url": "https://arxiv.org/abs/2612.02640v1"
+          },
+          {
+            "title": "Skip Now, Correct Later: Hindsight Integration for Step-Skipping Diffusion Caching",
+            "date": "2026-12-01",
+            "url": "https://arxiv.org/abs/2612.02624v1"
+          }
+        ]
+      },
+      "autoencoder": {
+        "passed": true,
+        "seconds": 4.99,
+        "before": 0.2854771018028259,
+        "after": 0.0722363069653511,
+        "latent": [
+          2
+        ],
+        "train": 512,
+        "test": 128,
+        "epochs": 2,
+        "torch": "2.8.0+cpu",
+        "reconstructions": 6,
+        "notebook": "https://github.com/roatienza/Deep-Learning-Experiments/blob/e9521c333a69c9ee9d0ab275124f4e824981bb21/versions/2023/autoencoder/demo/autoencoder.ipynb",
+        "notebook_sha256": "94e9a8927a703978184e253c812cca3342cf2b6d886bacefae87a8f45edc8943",
+        "dataset": [
+          {
+            "name": "train-images-idx3-ubyte.gz",
+            "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+            "url": "https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz"
+          },
+          {
+            "name": "t10k-images-idx3-ubyte.gz",
+            "sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+            "url": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz"
+          }
+        ]
+      }
+    },
+    "stage": "complete"
+  },
+  "owner_regressions": {
+    "stage": "complete",
+    "checks": {
+      "pdf_summary": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+        ],
+        "answer_chars": 620,
+        "elapsed_seconds": 0.61,
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "evidence_pages": [
+          "page 3",
+          "page 4",
+          "page 19",
+          "page 21",
+          "page 32",
+          "page 33"
+        ]
+      },
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 354,
+        "elapsed_seconds": 0.0
+      },
+      "open_pdf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 92,
+        "elapsed_seconds": 0.61
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 93,
+        "elapsed_seconds": 0.64
+      },
+      "paragraph_38": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+        ],
+        "answer_chars": 184,
+        "elapsed_seconds": 3.73
+      },
+      "spoken_presentation": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx"
+        ],
+        "answer_chars": 120,
+        "elapsed_seconds": 0.6,
+        "download_verified": true
+      },
+      "search_official": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [
+          "Vatican doctrinal documents index"
+        ],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.6
+      },
+      "open_suggested_declaration": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ],
+        "answer_chars": 71,
+        "elapsed_seconds": 2.41,
+        "citation_urls": [
+          "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ]
+      },
+      "unrelated_conversation": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 72,
+        "elapsed_seconds": 0.0
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0.0
+      },
+      "checklist_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.6
+      },
+      "checklist_followup": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 69,
+        "elapsed_seconds": 0.0
+      }
+    }
+  },
+  "core_regressions": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 7,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.84,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.83,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.84,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.87,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "whole_pdf": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.85,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 3",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 4",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 19",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 21",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 32",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 33",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          }
+        ],
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.86,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.08,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "contextual_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 2.48,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  },
+  "unit_tests": {
+    "windows": 40,
+    "pi": 40
+  },
+  "pi_receipts": {
+    "owner_readback": "0691",
+    "autoencoder_preflight": "0720",
+    "activation": "0743",
+    "source_manifest": "0744",
+    "browser_replay": "0745",
+    "regression_readback": "0750"
+  },
+  "scope": "Typed browser replay for the requested workflows. The bounded CPU experiment ran the cited source notebook's model class definitions and a local two-epoch evaluation harness."
+}

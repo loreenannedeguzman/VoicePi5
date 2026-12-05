@@ -1,0 +1,597 @@
+{
+  "version": "0.10.39",
+  "date": "2026-12-04",
+  "pi_release": "83970ef7d672043f",
+  "pi_tests": 60,
+  "replay_mode": "Saved microphone transcripts, real archive, repository abstract and live PDF endpoints.",
+  "receipts": {
+    "owner_live_and_probe": 1728,
+    "first_candidate_suite": 1739,
+    "final_suite": 1751,
+    "transcript_replay": 1752,
+    "activation": 1753,
+    "deployed_browser_api": 1754
+  },
+  "owner_live_and_probe": [
+    {
+      "question": "Who is the author of that paper?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I opened the source, but couldn’t verify a complete answer.",
+      "links": [
+        {
+          "title": "Open in browser · RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        }
+      ]
+    },
+    {
+      "question": "Who is the author of that paper?",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "The authors are Felix Saretzky, Andreas Pauly, Thomas Engel, Jakob Rehof.",
+      "links": [
+        {
+          "title": "Open the arXiv record",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        }
+      ]
+    },
+    {
+      "question": "Download that paper.",
+      "origin": "microphone_transcript",
+      "status": "blocked",
+      "answer": "I couldn’t download the public document. Public source returned HTTP 403",
+      "links": [
+        {
+          "title": "Open the public link",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        }
+      ]
+    },
+    {
+      "question": "Download that paper.",
+      "origin": "typed",
+      "status": "local",
+      "answer": "I downloaded and verified the PDF for Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset.",
+      "links": [
+        {
+          "title": "Open the public record",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Open the verified publisher PDF",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ]
+    },
+    {
+      "question": "Give a summary of the paper Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS Using Deep Recurrent Neural Networks.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "links": null
+    },
+    {
+      "question": "Who is the author of that paper?",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which web source do you mean? Give me its title, result number, or link.",
+      "links": [
+        {
+          "title": "1. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "2. Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "3. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ]
+    },
+    {
+      "question": "número dos",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I didn’t catch what you wanted me to do. Could you rephrase the request?",
+      "links": null
+    },
+    {
+      "question": "Who is the author of the number two paper Predicting Remaining Useful Life of Turbofan Engines on CMaps and CMaps Using Deep Recurrent Neural Networks?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "links": null
+    },
+    {
+      "question": "Download that paper.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which web source do you mean? Give me its title, result number, or link.",
+      "links": [
+        {
+          "title": "1. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "2. Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "3. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ]
+    },
+    {
+      "question": "number two",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I didn’t catch what you wanted me to do. Could you rephrase the request?",
+      "links": null
+    },
+    {
+      "record": "https://scholarworks.sjsu.edu/etd_projects/1360/",
+      "pdf_links": [],
+      "headings": [
+        "Master's Projects",
+        "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+        "Author",
+        "Publication Date",
+        "Degree Type",
+        "Degree Name",
+        "Department",
+        "First Advisor",
+        "Second Advisor",
+        "Third Advisor",
+        "Keywords",
+        "Abstract",
+        "Recommended Citation",
+        "Included in",
+        "Share"
+      ]
+    },
+    {
+      "candidate": "https://scholarworks.sjsu.edu/cgi/viewcontent.cgi?article=2361&context=etd_projects&unstamped=1",
+      "error": "Public source returned HTTP 403"
+    },
+    {
+      "resolver_url": "https://scholarworks.sjsu.edu/etd_projects/1360/",
+      "resolver_type": ".html"
+    }
+  ],
+  "replay_summary": {
+    "named_abstract": true,
+    "author": "Samaikya Tippareddy",
+    "spanish_choice_resumed_author": true,
+    "english_choice_resumed_download": true,
+    "university_pdf_saved": false,
+    "other_result_pdf_saved": true,
+    "local_routes_verified": true
+  },
+  "replay_turns": [
+    {
+      "prompt": "What are the files in the P-box test AI 221B2 zip?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 17
+    },
+    {
+      "prompt": "Give the abstract of the Nasal. final paper.",
+      "status": "answered",
+      "answer": "Remaining Useful Life prediction estimates operating cycles remaining before system failure. The study uses the NASA N-CMAPSS DS02-006 dataset focusing on Unit 5. XGBoost achieves the strongest overall performance with MAE = 11.299, RMSE = 15.561, R2 = 0.633, and lowest cost.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 15807
+    },
+    {
+      "prompt": "What is the difference between AI 221 proposal and NASA final paper?",
+      "status": "answered",
+      "answer": "The AI 221 proposal focuses on the NASA C-MAPSS FD001 dataset containing simulated turbofan engine data under a single condition and single fault mode. The NASA final paper investigates remaining useful life prediction using the NASA N-CMAPSS DS02-006 dataset focusing on held-out Unit 5. The proposal plans to evaluate linear, tree-based, and boosting models with a fixed threshold of 30 cycles. The final paper compares a naive mean baseline, Ridge Regression, Random Forest, and XGBoost using a threshold of 20 cycles.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "locator": "page 2",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 3",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 15831
+    },
+    {
+      "prompt": "Search the internet for similar papers to the NASA final paper topic.",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026). Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 2724
+    },
+    {
+      "prompt": "Give a summary of the paper Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS Using Deep Recurrent Neural Networks.",
+      "status": "answered",
+      "answer": "Based on the public abstract. The source is an academic research project report that introduces data-driven remaining useful life prediction for aircraft engines using the CMAPSS and N-CMAPSS datasets. It explains that deep Recurrent Neural Networks, specifically LSTM networks, are suitable for time-series sensor data and proposes a Bidirectional LSTM model for the CMAPSS sub-datasets. It evaluates various LSTM architectures on N-CMAPSS sub-datasets and reports the best-performing models along with their RMSE values.",
+      "sources": [
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Public abstract",
+          "kind": "external",
+          "url": "https://scholarworks.sjsu.edu/etd_projects/1360/"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open in browser · Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://scholarworks.sjsu.edu/etd_projects/1360/"
+        }
+      ],
+      "ms": 17316
+    },
+    {
+      "prompt": "Who is the author of that paper?",
+      "status": "answered",
+      "answer": "The author is Samaikya Tippareddy.",
+      "sources": [
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Scholarly index author metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the public record",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Search the internet for similar papers to the NASA final paper topic.",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026). Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 3420
+    },
+    {
+      "prompt": "Who is the author of that paper?",
+      "status": "clarification",
+      "answer": "Which web source do you mean? Give me its title, result number, or link.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "1. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "2. Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "3. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "número dos",
+      "status": "answered",
+      "answer": "The author is Samaikya Tippareddy.",
+      "sources": [
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Scholarly index author metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the public record",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Who is the author of the number two paper Predicting Remaining Useful Life of Turbofan Engines on CMaps and CMaps Using Deep Recurrent Neural Networks?",
+      "status": "answered",
+      "answer": "The author is Samaikya Tippareddy.",
+      "sources": [
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Scholarly index author metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the public record",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Download that paper.",
+      "status": "unknown",
+      "answer": "I couldn’t verify a downloadable PDF for Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks. The public record is linked for a browser download.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the public record",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Open the public source",
+          "url": "https://scholarworks.sjsu.edu/etd_projects/1360/"
+        }
+      ],
+      "ms": 11777
+    },
+    {
+      "prompt": "number two",
+      "status": "answered",
+      "answer": "I selected result 2, Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://scholarworks.sjsu.edu/etd_projects/1360/"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Search the internet for similar papers to the NASA final paper topic.",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026). Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 3029
+    },
+    {
+      "prompt": "Download that paper.",
+      "status": "clarification",
+      "answer": "Which web source do you mean? Give me its title, result number, or link.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "1. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "2. Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "3. Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "number two",
+      "status": "unknown",
+      "answer": "I couldn’t verify a downloadable PDF for Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks. The public record is linked for a browser download.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the public record",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Open the public source",
+          "url": "https://scholarworks.sjsu.edu/etd_projects/1360/"
+        }
+      ],
+      "ms": 8031
+    },
+    {
+      "prompt": "Download result number one.",
+      "status": "local",
+      "answer": "I downloaded and verified the PDF for Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset.",
+      "sources": [
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "PDF download receipt",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "artifacts": [
+        "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems A C.pdf"
+      ],
+      "links": [
+        {
+          "title": "Open the public record",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Open the verified publisher PDF",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 6659
+    },
+    {
+      "prompt": "Goodbye.",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 0
+    }
+  ],
+  "deployed_smoke": {
+    "version": "0.10.39",
+    "spanish_clarification": true,
+    "byline_verified": true,
+    "named_abstract": true,
+    "accessible_pdf_verified": true,
+    "benchmark_adapter": true
+  }
+}

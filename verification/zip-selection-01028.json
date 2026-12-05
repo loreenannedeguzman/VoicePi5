@@ -1,0 +1,133 @@
+{
+  "version": "0.10.28",
+  "date": "2026-12-04",
+  "pi_release": "4f5d74b094d953ef",
+  "archive": "PiVoxTEST-AI221-v2.zip",
+  "pi_tests": 59,
+  "receipts": {
+    "owner_voice_log": 1433,
+    "pi_tests": 1443,
+    "transcript_replay": 1444,
+    "activation": 1445,
+    "deployed_smoke": 1446
+  },
+  "observed_before": [
+    {
+      "question": "What are the files in tbox-test-ai221b2.zip?",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "The selected ZIP is PiVoxTEST-AI221-v2.zip. Which ZIP should I use?"
+    },
+    {
+      "question": "Use that one.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I didn’t catch what you wanted me to do. Could you rephrase the request?"
+    },
+    {
+      "question": "What are the files in pivox-test-ai221v2.zip?",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "The selected ZIP is PiVoxTEST-AI221-v2.zip. Which ZIP should I use?"
+    },
+    {
+      "question": "Use that one.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I didn’t catch what you wanted me to do. Could you rephrase the request?"
+    },
+    {
+      "question": "What are the files in VBoxTestAI221.zip?",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "The selected ZIP is PiVoxTEST-AI221-v2.zip. Which ZIP should I use?"
+    },
+    {
+      "question": "muy bien",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I didn’t catch what you wanted me to do. Could you rephrase the request?"
+    }
+  ],
+  "replay": [
+    {
+      "prompt": "What are the files in tbox-test-ai221b2.zip?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "members": 11,
+      "artifact_count": 0,
+      "elapsed_ms": 10
+    },
+    {
+      "prompt": "What are the files in pivox-test-ai221v2.zip?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "members": 11,
+      "artifact_count": 0,
+      "elapsed_ms": 2
+    },
+    {
+      "prompt": "What are the files in VBoxTestAI221.zip?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "members": 11,
+      "artifact_count": 0,
+      "elapsed_ms": 2
+    },
+    {
+      "prompt": "What are the files in PiVoxTEST-AI221-v3.zip?",
+      "status": "clarification",
+      "answer": "I couldn’t match the requested name. Use the selected ZIP, PiVoxTEST-AI221-v2.zip, or give me another filename?",
+      "members": null,
+      "artifact_count": 0,
+      "elapsed_ms": 1
+    },
+    {
+      "prompt": "Use that one.",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "members": 11,
+      "artifact_count": 0,
+      "elapsed_ms": 2
+    },
+    {
+      "prompt": "muy bien",
+      "status": "local",
+      "answer": "De acuerdo.",
+      "members": null,
+      "artifact_count": 0,
+      "elapsed_ms": 0
+    },
+    {
+      "prompt": "List five of the references used for the final paper.",
+      "status": "local",
+      "answer": "[1] A. Saxena, K. Goebel, D. Simon, and N. Eklund, “Damage propagation modeling for aircraft engine run-to-failure simulation,” inProceedings of the 1st International Conference on Prognostics and Health Manage- ment, 2008.\n\n[2] M. Arias Chao, C. Kulkarni, K. Goebel, and O. Fink, “Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics,” NASA Prognostics Data Repository, 2021.\n\n[3] PHM Society, “2021 PHM Conference Data Challenge,” 2021. [Online]. Available: https://data.phmsociety.org/ 2021-phm-conference-data-challenge/\n\n[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.\n\n[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018.",
+      "members": null,
+      "artifact_count": 0,
+      "elapsed_ms": 176
+    },
+    {
+      "prompt": "Give me the fourth reference.",
+      "status": "local",
+      "answer": "[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.",
+      "members": null,
+      "artifact_count": 0,
+      "elapsed_ms": 1
+    },
+    {
+      "prompt": "Goodbye.",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "members": null,
+      "artifact_count": 0,
+      "elapsed_ms": 0
+    }
+  ],
+  "deployed_smoke": {
+    "version": "0.10.28",
+    "verified_inventory_members": 11,
+    "version_conflict_asked_for_confirmation": true,
+    "confirmation_resumed": true,
+    "settings_sources": 1
+  }
+}

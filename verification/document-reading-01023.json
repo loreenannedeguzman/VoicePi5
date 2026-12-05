@@ -1,0 +1,264 @@
+{
+  "version": "0.10.23",
+  "pi_release": "ffcfea36ec441ef7",
+  "unit_tests_passed": 55,
+  "health": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.23"
+  },
+  "benchmark_adapter": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.23"
+  },
+  "attach_control_served": true,
+  "paper": {
+    "original_sha256": "4fb6b4d484d8fa4328ea26cb9174b914c45d0e6d816dae90ade4c06ce7be5ed9",
+    "bytes": 159677
+  },
+  "document_questions": [
+    {
+      "prompt": "What is the proposed algorithm?",
+      "status": "answered",
+      "answer": "The S.E.L.F. proof of concept does not demonstrate the complete systems-informed algorithm yet, but rather a preliminary computational capability using a knowledge graph to identify shared concepts like PCA and clustering across courses. Explicit limits include that the engine has not yet established whether the curriculum is well-designed, redundant, or pedagogically optimal, nor demonstrated the mathematical-to-application progression.",
+      "evidence": [
+        {
+          "evidence_id": "E5",
+          "source": "SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf",
+          "locator": "page 5",
+          "kind": "document",
+          "digest": "4fb6b4d484d8fa4328ea26cb9174b914c45d0e6d816dae90ade4c06ce7be5ed9",
+          "id": "p5",
+          "quotes": [
+            "Does it demonstrate the complete S.E.L.F. systems-informed algorithm?Not yet."
+          ]
+        },
+        {
+          "evidence_id": "E1",
+          "source": "SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf",
+          "locator": "page 1",
+          "kind": "document",
+          "digest": "4fb6b4d484d8fa4328ea26cb9174b914c45d0e6d816dae90ade4c06ce7be5ed9",
+          "id": "p1",
+          "quotes": [
+            "It has not yet established whether the curriculum is well-designed, redundant,\nor pedagogically optimal."
+          ]
+        },
+        {
+          "evidence_id": "E3",
+          "source": "SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf",
+          "locator": "page 3",
+          "kind": "document",
+          "digest": "4fb6b4d484d8fa4328ea26cb9174b914c45d0e6d816dae90ade4c06ce7be5ed9",
+          "id": "p3",
+          "quotes": [
+            "The engine identified the shared concept. It has not yet demonstrated the\nmathematical-to-application progression."
+          ]
+        }
+      ],
+      "elapsed_ms": 6313
+    },
+    {
+      "prompt": "What are the evaluation criteria presented in the paper?",
+      "status": "unknown",
+      "answer": "I couldn’t verify a complete answer in SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf. Here are the closest passages from the document.\n\npage 5. “of a knowledge graph, nor the discovery of PCA. It is the development and evaluation of a framework that attempts to govern evidence-conditioned interpretation and evolution of a”",
+      "evidence": [
+        {
+          "evidence_id": "E7",
+          "source": "SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf",
+          "locator": "page 5",
+          "kind": "document",
+          "digest": "4fb6b4d484d8fa4328ea26cb9174b914c45d0e6d816dae90ade4c06ce7be5ed9",
+          "quotes": [
+            "of a knowledge graph, nor the discovery of PCA. It is the development and evaluation of a framework that attempts to govern evidence-conditioned interpretation and evolution of a"
+          ]
+        }
+      ],
+      "elapsed_ms": 7033
+    },
+    {
+      "prompt": "Explain the proposed system architecture.",
+      "status": "answered",
+      "answer": "The system structures information into a graph linking courses, concepts, outcomes, assessments, prerequisites, evidence, and sources. The engine can inventory and process the corpus, extract statements, represent courses and topics in a graph, and link statements to evidence. The system can identify shared concepts, query cross-course relationships, and flag them for further curricular analysis. The framework attempts to govern evidence-conditioned interpretation and evolution of a curricular knowledge representation. The system has not yet demonstrated whether shared content is pedagogically redundant or if courses exhibit a measurable progression. The engine has not yet established whether PCA or clustering are taught at different depths, or if assessments show progression or duplication. The proof of concept has not yet demonstrated whether the graph comprehensively represents the program.",
+      "evidence": [
+        {
+          "evidence_id": "E4",
+          "source": "SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf",
+          "locator": "page 4",
+          "kind": "document",
+          "digest": "4fb6b4d484d8fa4328ea26cb9174b914c45d0e6d816dae90ade4c06ce7be5ed9",
+          "id": "p4",
+          "quotes": [
+            "Courses↔ concepts↔ outcomes↔ assessments↔ prerequisites↔ evidence↔ sources",
+            "The system can inventory and process the documentary corpus.",
+            "It can extract curricular statements from documents.",
+            "It can represent courses and topics in a structured graph.",
+            "It can link extracted statements to documentary evidence.",
+            "It can identify shared concepts across courses.",
+            "It can query and expose cross-course relationships.",
+            "It can flag relationships for further curricular analysis.",
+            "Whether the shared content is pedagogically redundant.",
+            "Whether courses exhibit a measurable progression in learning.",
+            "Whether PCA or clustering are taught at different levels of depth.",
+            "Whether assessments demonstrate progression or duplication.",
+            "Whether the graph comprehensively represents the program."
+          ]
+        },
+        {
+          "evidence_id": "E5",
+          "source": "SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf",
+          "locator": "page 5",
+          "kind": "document",
+          "digest": "4fb6b4d484d8fa4328ea26cb9174b914c45d0e6d816dae90ade4c06ce7be5ed9",
+          "id": "p5",
+          "quotes": [
+            "development and evaluation of a framework that attempts to govern evidence-conditioned interpretation and evolution of a"
+          ]
+        }
+      ],
+      "elapsed_ms": 5478
+    }
+  ],
+  "section_reads": [
+    {
+      "prompt": "Explain the proposed system architecture in section 2.7.",
+      "status": "unknown",
+      "answer": "I couldn’t locate section 2.7 in SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf. I could verify headings numbered 1, 2, 3, 4, 5, 6, 7, 8.",
+      "evidence": [],
+      "elapsed_ms": 175
+    },
+    {
+      "prompt": "What are the evaluation criteria in saection 2.10?",
+      "status": "unknown",
+      "answer": "I couldn’t locate section 2.10 in SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf. I could verify headings numbered 1, 2, 3, 4, 5, 6, 7, 8.",
+      "evidence": [],
+      "elapsed_ms": 115
+    }
+  ],
+  "evaluation_replay": [
+    {
+      "prompt": "What are the evaluation criteria presented in the paper?",
+      "status": "unknown",
+      "answer": "I couldn’t verify a complete answer in SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf. Here are the closest passages from the document.\n\npage 5. “of a knowledge graph, nor the discovery of PCA. It is the development and evaluation of a framework that attempts to govern evidence-conditioned interpretation and evolution of a”",
+      "evidence": [
+        {
+          "evidence_id": "E7",
+          "source": "SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf",
+          "locator": "page 5",
+          "kind": "document",
+          "digest": "4fb6b4d484d8fa4328ea26cb9174b914c45d0e6d816dae90ade4c06ce7be5ed9",
+          "quotes": [
+            "of a knowledge graph, nor the discovery of PCA. It is the development and evaluation of a framework that attempts to govern evidence-conditioned interpretation and evolution of a"
+          ]
+        }
+      ],
+      "elapsed_ms": 12777
+    },
+    {
+      "prompt": "What questions does the paper suggest asking when evaluating the curriculum?",
+      "status": "answered",
+      "answer": "The paper suggests asking if PCA is derived mathematically in AI 211. The paper suggests asking whether PCA is merely mentioned, or if students’ mastery is assessed. The paper suggests asking if AI 201 uses PCA as an algorithmic tool. The paper suggests asking if AI 201 assumes prior knowledge. The paper suggests asking if the learning objectives are different. The paper suggests asking if one course deepens or extends the treatment of the other.",
+      "evidence": [
+        {
+          "evidence_id": "E3",
+          "source": "SELF_AI201_AI211_Proof_of_Concept_Explanation.pdf",
+          "locator": "page 3",
+          "kind": "document",
+          "digest": "4fb6b4d484d8fa4328ea26cb9174b914c45d0e6d816dae90ade4c06ce7be5ed9",
+          "id": "p3",
+          "quotes": [
+            "• Is PCA derived mathematically in AI 211?",
+            "• Is PCA merely mentioned, or is students’ mastery assessed?",
+            "• Does AI 201 use PCA as an algorithmic tool?",
+            "• Does AI 201 assume prior knowledge?",
+            "• Are the learning objectives different?",
+            "• Does one course deepen or extend the treatment of the other?"
+          ]
+        }
+      ],
+      "elapsed_ms": 5625
+    }
+  ],
+  "visual_fixture": {
+    "vision_fixture": true,
+    "status": "answered",
+    "answer": "The Pump box connects to the Reservoir box via an arrow pointing right.",
+    "evidence": [
+      {
+        "evidence_id": "E1",
+        "source": "equipment-flow",
+        "locator": "original image inspection · position 1 · E1",
+        "kind": "document",
+        "digest": "018308571ff7df9e114abb983525f0fa040b831fe1363db91129717be924eea7",
+        "quotes": [
+          "A box labeled Pump connects via an arrow pointing right to a box labeled Reservoir."
+        ]
+      }
+    ],
+    "elapsed_ms": 7623,
+    "upload": {
+      "name": "equipment-flow",
+      "passages": 1,
+      "sources": 1,
+      "issues": []
+    },
+    "fixture_receipt": "1255"
+  },
+  "owner_raster": {
+    "status": "answered",
+    "answer": "The diagram is a system architecture flow diagram showing Raspberry Pi VoicePi components, local SQLite database, tool implementations, and external integrations including Gemini Live, Gmail, and GitHub. A zoomed view of the left side shows audio input processing, SQLite document stores, local Ollama embedding models, and Hermes Agent gateway. A zoomed view of the right side shows web service endpoints, Gmail workflow integrations, study reviewers, and browser client interactions.",
+    "evidence": [
+      {
+        "evidence_id": "E1",
+        "source": "mermaid-diagram2",
+        "locator": "original image inspection · position 1 · E1",
+        "kind": "document",
+        "digest": "f0d2d39000919f4c2d9229131b4db9d5c0ee2fee847554deef81d5d354c7b303",
+        "quotes": [
+          "System architecture flow diagram showing Raspberry Pi VoicePi components, local SQLite database, tool implementations, and external integrations including Gemini Live, Gmail, and GitHub."
+        ]
+      },
+      {
+        "evidence_id": "E2",
+        "source": "mermaid-diagram2",
+        "locator": "original image inspection · position 1 · E2",
+        "kind": "document",
+        "digest": "f0d2d39000919f4c2d9229131b4db9d5c0ee2fee847554deef81d5d354c7b303",
+        "quotes": [
+          "Zoomed view of the left side showing audio input processing, SQLite document stores, local Ollama embedding models, and Hermes Agent gateway."
+        ]
+      },
+      {
+        "evidence_id": "E3",
+        "source": "mermaid-diagram2",
+        "locator": "original image inspection · position 1 · E3",
+        "kind": "document",
+        "digest": "f0d2d39000919f4c2d9229131b4db9d5c0ee2fee847554deef81d5d354c7b303",
+        "quotes": [
+          "Zoomed view of the right side showing web service endpoints, Gmail workflow integrations, study reviewers, and browser client interactions."
+        ]
+      }
+    ],
+    "elapsed_ms": 12907,
+    "upload": {
+      "name": "mermaid-diagram2",
+      "passages": 1,
+      "sources": 1,
+      "issues": []
+    },
+    "prompt": "Explain the diagram to me.",
+    "format": "PNG",
+    "dimensions": [
+      23358,
+      7464
+    ],
+    "sha256": "f0d2d39000919f4c2d9229131b4db9d5c0ee2fee847554deef81d5d354c7b303"
+  },
+  "pi_receipts": {
+    "tests": "1254",
+    "paper": "1255",
+    "activation": "1256",
+    "evaluation_replay": "1257"
+  }
+}

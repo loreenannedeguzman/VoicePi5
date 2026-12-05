@@ -1,0 +1,533 @@
+{
+  "version": "0.10.35",
+  "date": "2026-12-04",
+  "pi_release": "96f7ddb663f6d2f7",
+  "pi_tests": 60,
+  "replay_mode": "Saved microphone transcripts, real selected ZIP and local files, live public research, authenticated GitHub reads and simulated writes.",
+  "receipts": {
+    "owner_and_readback": 1630,
+    "first_candidate_regression": 1641,
+    "source_routing_replay": 1654,
+    "final_suite": 1668,
+    "final_web_comparison": 1669,
+    "activation": 1670,
+    "deployed_smoke": 1671
+  },
+  "original_failures": [
+    {
+      "question": "Push the findings infographic to my GitHub.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "XGBoost achieved an MAE of 11.299 and an RMSE of 15.561 on held-out Unit 5. Ridge Regression reported an MAE of 12.558 and an RMSE of 16.448. Random Forest reported an MAE of 12.347 and an RMSE of 17.236. The naive baseline reported an MAE of 23.059 and an RMSE of 27.055.",
+      "elapsed_ms": null
+    },
+    {
+      "question": "NASA The repository name is NASA.",
+      "origin": "microphone_transcript",
+      "status": "blocked",
+      "answer": "I couldn’t commit the infographic. GitHub couldn’t find a repository this token can access. If it’s new, explicitly ask to create it.",
+      "elapsed_ms": null
+    },
+    {
+      "question": "Create a new repository, name it the way you want to name it, and push the infographic there.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "elapsed_ms": null
+    },
+    {
+      "question": "Push the infographic. to the GitHub account. Name the repository according to how you want to name it.",
+      "origin": "microphone_transcript",
+      "status": "blocked",
+      "answer": "I couldn’t commit the infographic. GitHub couldn’t find a repository this token can access. If it’s new, explicitly ask to create it.",
+      "elapsed_ms": null
+    },
+    {
+      "question": "Compare the results of the NASA final paper with the most current research on the same topic.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which other file in the selected ZIP should I compare it with?",
+      "elapsed_ms": null
+    },
+    {
+      "question": "in the local folder bookshelf There is a book called Toyotakata. Give me a summary of that book.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "elapsed_ms": null
+    },
+    {
+      "question": "What are the music files? In my folder?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "elapsed_ms": null
+    },
+    {
+      "question": "What is in my beach list?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "elapsed_ms": null
+    },
+    {
+      "question": "Okay.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "elapsed_ms": null
+    }
+  ],
+  "github_readback": [
+    {
+      "expected_repo": "NASA",
+      "accessible": true,
+      "private": true
+    },
+    {
+      "expected_repo": "NASA2",
+      "accessible": false,
+      "private": null
+    },
+    {
+      "expected_repo": "menu",
+      "accessible": true,
+      "private": true
+    }
+  ],
+  "source_routing_summary": {
+    "archive_members": 11,
+    "results_infographic": true,
+    "private_repository_name_delegated": true,
+    "git_write_simulations": 3,
+    "git_create_simulations": 1,
+    "recent_comparison_links": 4,
+    "bookshelf_pages": 332,
+    "book_citations": 4,
+    "music_tracks_listed": "The Pi’s music folder has 9 tracks",
+    "beach_checklist": true,
+    "pdf_pages": 47,
+    "acknowledgment_local": true
+  },
+  "source_routing_replay": [
+    {
+      "prompt": "What are the files in P-Box Test AI 221 V2Z?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 11
+    },
+    {
+      "prompt": "Give me the final results of the NASA final paper.",
+      "status": "answered",
+      "answer": "XGBoost achieved the strongest overall performance with MAE = 11.299, RMSE = 15.561, R2 = 0.633, and the lowest maintenance decision cost. Ridge Regression achieved MAE = 12.558, RMSE = 16.448, R2 = 0.590, and cost = 70. Random Forest achieved MAE = 12.347, RMSE = 17.236, R2 = 0.550, and cost = 14. The Naive Baseline achieved MAE = 23.059, RMSE = 27.055, R2 = -0.109, and cost = 210. Virtual sensors total importance was 0.561 across 56 features. Measured sensors total importance was 0.348 across 56 features. Operating variables total importance was 0.091 across 16 features. The paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset focusing on Unit 5.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 4",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 11506
+    },
+    {
+      "prompt": "Create an infographic based on the final results.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [],
+      "ms": 210
+    },
+    {
+      "prompt": "Push the findings infographic to my GitHub.",
+      "status": "clarification",
+      "answer": "Which repository on loreenannedeguzman’s GitHub account should receive the infographic? Give its name, or explicitly ask me to create a new private repository.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "Post the infographic that you created. to my GitHub.",
+      "status": "clarification",
+      "answer": "Which repository on loreenannedeguzman’s GitHub account should receive the infographic? Give its name, or explicitly ask me to create a new private repository.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "NASA The repository name is NASA.",
+      "status": "local",
+      "answer": "I committed the infographic to loreenannedeguzman/NASA and verified study-findings-2bb667eaa653.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open study-findings-2bb667eaa653.html on GitHub",
+          "url": "https://github.com/loreenannedeguzman/NASA/blob/main/study-findings-2bb667eaa653.html"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Create a new repository, name it the way you want to name it, and push the infographic there.",
+      "status": "local",
+      "answer": "I created the private repository loreenannedeguzman/study-findings-2bb667eaa653. I committed the infographic to loreenannedeguzman/study-findings-2bb667eaa653 and verified index.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open index.html on GitHub",
+          "url": "https://github.com/loreenannedeguzman/study-findings-2bb667eaa653/blob/main/index.html"
+        },
+        {
+          "title": "Open the GitHub repository",
+          "url": "https://github.com/loreenannedeguzman/study-findings-2bb667eaa653"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Push the infographic. to the GitHub account. Name the repository according to how you want to name it.",
+      "status": "local",
+      "answer": "I committed the infographic to loreenannedeguzman/study-findings-2bb667eaa653 and verified index.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open index.html on GitHub",
+          "url": "https://github.com/loreenannedeguzman/study-findings-2bb667eaa653/blob/main/index.html"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Compare the results of the NASA final paper with the most current research on the same topic.",
+      "status": "answered",
+      "answer": "Both papers discuss remaining useful life estimation. Here is how each paper describes its study. From NASA_FINAL_PAPER.pdf. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure.\n\nFrom Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset. The benchmark encompasses 100 run-to-failure training trajectories and 100 test sequences, each characterised by 21 on-board sensor channels recorded over successive flight cycles. Anticipating component degradation before failure occurs has become a cornerstone of intelligent condition monitoring in safety-critical engineering environments.\n\nBoth papers discuss remaining useful life prediction. Here is how each paper describes its study. From NASA_FINAL_PAPER.pdf. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure.\n\nFrom Application of SHAP-Based Explainable Machine Learning in Remaining Useful Life Prediction for Aircraft Engine Systems. This study proposes an explainable machine learning framework based on SHAP (SHapley Additive exPlanations) for predicting the remaining useful life (RUL) of turbine systems. SHAP analysis identifies sensor measurements 11 and 15, along with operational cycles (time_in_cycles), as the most influential features for RUL prediction.\n\nBoth papers discuss remaining useful life rul prediction. Here is how each paper describes its study. From NASA_FINAL_PAPER.pdf. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure.\n\nFrom Remaining Useful Life (RUL) Prediction of Industrial Equipment Using a Hybrid Deep Learning Framework: Autoencoders, GANs, and Bayesian Ridge Regression. In this paper, a new hybrid model is proposed, where the integration of auto-encoders, Generative Adversarial Networks (GANs), and Bayesian Ridge Regression (BRR) is expected to realize high accuracy in RUL prediction. This model was tested against the NASA C-MAPSS dataset and arrived at very promising results in terms of RUL prediction accuracy, attaining RMSE values of 32.10 for FD001, 34.20 for FD002, 54.32 for FD003, and 48.63 for FD004. I could only verify the catalog entries for Research on Remaining Useful Life Prediction of Batteries Based on Explainable Machine Learning: A Case Study of NASA Battery Data. For Application of SHAP-Based Explainable Machine Learning in Remaining Useful Life Prediction for Aircraft Engine Systems, Remaining Useful Life (RUL) Prediction of Industrial Equipment Using a Hybrid Deep Learning Framework: Autoencoders, GANs, and Bayesian Ridge Regression, the comparison uses the available abstract.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        },
+        {
+          "source": "Application of SHAP-Based Explainable Machine Learning in Remaining Useful Life Prediction for Aircraft Engine Systems",
+          "locator": "Crossref abstract",
+          "kind": "external",
+          "url": "https://doi.org/10.21203/rs.3.rs-7802765/v1"
+        },
+        {
+          "source": "Remaining Useful Life (RUL) Prediction of Industrial Equipment Using a Hybrid Deep Learning Framework: Autoencoders, GANs, and Bayesian Ridge Regression",
+          "locator": "Crossref abstract",
+          "kind": "external",
+          "url": "https://doi.org/10.21203/rs.3.rs-6925164/v1"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "1. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        },
+        {
+          "title": "2. Application of SHAP-Based Explainable Machine Learning in Remaining Useful Life Prediction for Aircraft Engine Systems",
+          "url": "https://doi.org/10.21203/rs.3.rs-7802765/v1"
+        },
+        {
+          "title": "3. Remaining Useful Life (RUL) Prediction of Industrial Equipment Using a Hybrid Deep Learning Framework: Autoencoders, GANs, and Bayesian Ridge Regression",
+          "url": "https://doi.org/10.21203/rs.3.rs-6925164/v1"
+        },
+        {
+          "title": "4. Research on Remaining Useful Life Prediction of Batteries Based on Explainable Machine Learning: A Case Study of NASA Battery Data",
+          "url": "https://doi.org/10.1109/net-lc65482.2025.11071212"
+        }
+      ],
+      "ms": 20545
+    },
+    {
+      "prompt": "Find in the internet a similar paper to the NASA final paper. Compare the results. And tell me the similarities and differences.",
+      "status": "answered",
+      "answer": "Regarding evaluation, the local paper reports XGBoosting achieving MAE = 11.299, RMSE = 15.561, and R2 = 0.633 alongside asymmetric RUL scoring and maintenance costs, while the public paper reports Random Forest as best with RMSE = 17.09, MAE = 12.10, and R2 = 0.818 without direct cross-dataset performance ranking.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 20838
+    },
+    {
+      "prompt": "in the local folder bookshelf There is a book called Toyotakata. Give me a summary of that book.",
+      "status": "answered",
+      "answer": "The document explores the competitive advantage of organizations rooted in understanding conditions and creating adaptive solutions rather than relying solely on static tools or solutions. It details how standard management systems and traditional cost-benefit analyses can lead to short-term thinking and hinder long-term adaptability. The book presents two fundamental routines: the improvement kata, which is a repeating routine used to adapt and evolve, and the coaching kata, used by leaders to teach the improvement kata. The text emphasizes that developing continuous improvement behavior requires deliberate coaching, mentor-mentee dialogues, and building internal organizational capabilities rather than relying on quick-fix workshops or outside consultants.",
+      "sources": [
+        {
+          "source": "[Mike_Rother]_Toyota_Kata_Managing_People_for_Imp(b-ok.org).pdf",
+          "locator": "page 29",
+          "kind": "document"
+        },
+        {
+          "source": "[Mike_Rother]_Toyota_Kata_Managing_People_for_Imp(b-ok.org).pdf",
+          "locator": "page 85",
+          "kind": "document"
+        },
+        {
+          "source": "[Mike_Rother]_Toyota_Kata_Managing_People_for_Imp(b-ok.org).pdf",
+          "locator": "page 41",
+          "kind": "document"
+        },
+        {
+          "source": "[Mike_Rother]_Toyota_Kata_Managing_People_for_Imp(b-ok.org).pdf",
+          "locator": "page 259",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 11076
+    },
+    {
+      "prompt": "What are the music files? In my folder?",
+      "status": "local",
+      "answer": "The Pi’s music folder has 9 tracks. Beauty and Madness, Desde Hoy, I Still Remember, In un altra vita, My heart will go on, Nella Fantasia, Nocturne, Only Time, Scarborough Fair.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 7
+    },
+    {
+      "prompt": "What is in my beach list?",
+      "status": "local",
+      "answer": "BEACH CHECKLIST\nEssentials\n[ ] Swimwear\n[ ] Beach towel or mat\n[ ] Change of clothes and underwear\n[ ] Sandals or water shoes\n[ ] Waterproof bag for wet clothes\nSun protection\n[ ] Broad-spectrum, water-resistant SPF 30+ sunscreen\n[ ] Reapply sunscreen every 2 hours and after swimming or sweating, following the label\n[ ] Hat and sunglasses\n[ ] Shade umbrella or beach tent, if allowed\n[ ] Rash guard or lightweight cover-up\nFood and drinks\n[ ] Refillable water bottles and plenty of drinking water\n[ ] Snacks or packed lunch\n[ ] Cooler with ice packs for perishable food\n[ ] Trash bag; take all rubbish home\nPersonal items\n[ ] Phone and waterproof pouch\n[ ] Charged power bank\n[ ] Keys, ID, and cash or payment card\n[ ] Personal medicines and a small first-aid kit\n[ ] Toiletries and hand sanitizer\nOptional extras\n[ ] Beach chairs\n[ ] Book, beach toys, or snorkeling gear\n[ ] Properly fitted life jackets for children and weak swimmers\n[ ] Children's supplies, if needed\n\nBefore leaving\n[ ] Check the gas before leaving\n[ ] Check the weather, tides, beach rules, and swimming advisories\n[ ] Choose a lifeguarded beach when possible\n[ ] Tell someone where you are going and when you expect to return\n[ ] Plan transport and parking\nAt the beach\n[ ] Follow lifeguard instructions and warning flags\n[ ] Swim with a buddy and stay within your ability\n[ ] Keep children within close, constant adult supervision near water\n[ ] Do not rely on inflatable toys as safety devices\n[ ] Stay hydrated and take breaks in the shade\n[ ] Avoid alcohol before and during swimming\n[ ] Pack out rubbish and check for belongings before leaving",
+      "sources": [
+        {
+          "source": "beach_checklist.txt",
+          "locator": "lines 1–34",
+          "kind": "document"
+        },
+        {
+          "source": "beach_checklist.txt",
+          "locator": "lines 36–50",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 6
+    },
+    {
+      "prompt": "in my downloads folder check what are the files inside",
+      "status": "local",
+      "answer": "The Pi’s Downloads folder has 7 files and 1 subfolder. beach_checklist.txt, Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf, Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx, PiVox-public-python-reference-20261121.rst, PiVox-WhatsApp-test.txt, README.md. The listing is in the conversation.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "Give a summary of the encyclical letter Magnificat Humanitas.",
+      "status": "answered",
+      "answer": "The encyclical letter Magnifica Humanitas by Pope Leo XIV addresses safeguarding the human person in the time of artificial intelligence. Chapter one establishes a dynamic approach faithful to the Gospel and the Church's social doctrine in dialogue with human history and sciences. Chapter two details the foundations and principles of the Church's social doctrine, emphasizing human dignity, the common good, subsidiarity, and solidarity. Chapter four safeguards humanity across truth, education, work, family life, freedom, and the prevention of new forms of digital slavery. The document concludes by emphasizing faith, truth, justice, peace, and prayer through the lens of the Incarnation and the guidance of Mary.",
+      "sources": [
+        {
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "locator": "page 2",
+          "kind": "document"
+        },
+        {
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "locator": "page 39",
+          "kind": "document"
+        },
+        {
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "locator": "page 40",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 21552
+    },
+    {
+      "prompt": "Check what are the files inside my Documents folder.",
+      "status": "local",
+      "answer": "The Pi’s Documents folder has 53 files and 1 subfolder. doctest1, doctest2, piconvo, pivox, pivox-gmail-zip-diagnostics-20261202-084029.txt, pivox-live-failure-20261202-122323.txt. The listing is in the conversation.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "Okay.",
+      "status": "local",
+      "answer": "Okay.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 0
+    }
+  ],
+  "final_web_research_summary": {
+    "recent_sources": 4,
+    "local_results_supported": true,
+    "public_results_supported": true,
+    "excluded_battery_study": true,
+    "original_web_comparison": true
+  },
+  "final_web_research_replay": [
+    {
+      "prompt": "Find in the internet a similar paper to the NASA final paper. Compare the results. And tell me the similarities and differences.",
+      "status": "answered",
+      "answer": "The local paper uses the NASA N-CMAPSS DS02-006 dataset with cycle-level engineered features from measured sensors, virtual sensors, and operating conditions. The local paper reports XGBoost as the best model with RMSE = 15.561 and MAE = 11.299, whereas the public paper reports Random Forest as best with RMSE = 17.09 and MAE = 12.10.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 4",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 23239
+    },
+    {
+      "prompt": "Compare the results of the NASA final paper with the most current research on the same topic.",
+      "status": "answered",
+      "answer": "NASA_FINAL_PAPER.pdf reports: Results show that XGBoost achieves the strongest overall performance among the tested models, with MAE = 11.299, RMSE = 15.561,R 2 = 0.633, and the lowest maintenance decision cost.\n\nPredictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset. Among the three candidates, Random Forest delivered the strongest results (RMSE = 17.09, MAE = 12.10, R2 = 0.818), ahead of Gradient Boosting (RMSE = 17.42, R 2 = 0.811) and the linear baseline (RMSE = 20.60, R 2 = 0.736).\n\nApplication of SHAP-Based Explainable Machine Learning in Remaining Useful Life Prediction for Aircraft Engine Systems. I could verify its study description. This study proposes an explainable machine learning framework based on SHAP (SHapley Additive exPlanations) for predicting the remaining useful life (RUL) of turbine systems.\n\nRemaining Useful Life (RUL) Prediction of Industrial Equipment Using a Hybrid Deep Learning Framework: Autoencoders, GANs, and Bayesian Ridge Regression. I could verify its study description. Since traditional approaches toward Remaining Useful Lifetime (RUL) estimation rely on prior knowledge and are incapable of dealing with the complexity and variability of an industrial environment, they often fall short.\n\nAircraft Engine Remaining Useful Life Prediction Using Machine Learning. I could verify its study description. Knowing the Remaining Useful Life (RUL) of aircraft engines is of paramount importance in the aviation industry.\n\nThese figures come from each paper’s own evaluation setup. For Application of SHAP-Based Explainable Machine Learning in Remaining Useful Life Prediction for Aircraft Engine Systems, Remaining Useful Life (RUL) Prediction of Industrial Equipment Using a Hybrid Deep Learning Framework: Autoencoders, GANs, and Bayesian Ridge Regression, Aircraft Engine Remaining Useful Life Prediction Using Machine Learning, the comparison uses the available abstract.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        },
+        {
+          "source": "Application of SHAP-Based Explainable Machine Learning in Remaining Useful Life Prediction for Aircraft Engine Systems",
+          "locator": "Crossref abstract",
+          "kind": "external",
+          "url": "https://doi.org/10.21203/rs.3.rs-7802765/v1"
+        },
+        {
+          "source": "Remaining Useful Life (RUL) Prediction of Industrial Equipment Using a Hybrid Deep Learning Framework: Autoencoders, GANs, and Bayesian Ridge Regression",
+          "locator": "Crossref abstract",
+          "kind": "external",
+          "url": "https://doi.org/10.21203/rs.3.rs-6925164/v1"
+        },
+        {
+          "source": "Aircraft Engine Remaining Useful Life Prediction Using Machine Learning",
+          "locator": "Crossref abstract",
+          "kind": "external",
+          "url": "https://doi.org/10.32473/flairs.37.1.135514"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "1. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        },
+        {
+          "title": "2. Application of SHAP-Based Explainable Machine Learning in Remaining Useful Life Prediction for Aircraft Engine Systems",
+          "url": "https://doi.org/10.21203/rs.3.rs-7802765/v1"
+        },
+        {
+          "title": "3. Remaining Useful Life (RUL) Prediction of Industrial Equipment Using a Hybrid Deep Learning Framework: Autoencoders, GANs, and Bayesian Ridge Regression",
+          "url": "https://doi.org/10.21203/rs.3.rs-6925164/v1"
+        },
+        {
+          "title": "4. Aircraft Engine Remaining Useful Life Prediction Using Machine Learning",
+          "url": "https://doi.org/10.32473/flairs.37.1.135514"
+        }
+      ],
+      "ms": 21396
+    }
+  ],
+  "deployed_smoke": {
+    "version": "0.10.35",
+    "archive_members": 11,
+    "local_music_inventory": true,
+    "local_checklist": true,
+    "documents_inventory": true,
+    "acknowledgment": true,
+    "slide_preview": true,
+    "benchmark_adapter": true
+  }
+}

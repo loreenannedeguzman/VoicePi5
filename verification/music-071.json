@@ -1,0 +1,14 @@
+{
+  "version": "0.7.1",
+  "pi_release": "694effbd9093fd33",
+  "windows_tests": 26,
+  "raspberry_pi_tests": 26,
+  "browser": {
+    "browser": "Chromium on Pi with muted output",
+    "track": "Nella Fantasia",
+    "browser_playhead_advanced_seconds": 0.4,
+    "audio_http_range": 206,
+    "pause_resume_stop_verified": true,
+    "final_indicator": "Stopped"
+  }
+}

@@ -1,0 +1,742 @@
+{
+  "date": "2026-12-03",
+  "version": "0.10.9",
+  "pi_release": "e0debe52e2558955",
+  "owner_transcript_seconds": {
+    "reviewer": 13.8,
+    "diagrams": 0.0,
+    "autoencoder": 4.8,
+    "arxiv": 0.5,
+    "spoken_arxiv_deadline": 85.4,
+    "paper_summary_deadline": 85.1,
+    "pdf_and_summary_deadline": 85.1
+  },
+  "owner_receipt_checks": {
+    "artifacts": {
+      "Study reviewer.html": {
+        "bytes": 16897,
+        "file_matches": true,
+        "derivations": 18,
+        "topics": [
+          "Autoencoders",
+          "Variational autoencoders",
+          "Generative adversarial networks",
+          "Normalizing flows",
+          "Flow matching",
+          "Diffusion models"
+        ]
+      },
+      "Reviewer sources.zip": {
+        "bytes": 9954597,
+        "file_matches": true,
+        "verified_entries": 15,
+        "course_files": {
+          ".pdf": 5,
+          ".ipynb": 9
+        }
+      },
+      "Study diagrams.html": {
+        "bytes": 5316,
+        "file_matches": true,
+        "sections": 6,
+        "topics": [
+          "Autoencoders",
+          "Variational autoencoders",
+          "Generative adversarial networks",
+          "Normalizing flows",
+          "Flow matching",
+          "Diffusion models"
+        ]
+      },
+      "Autoencoder results.html": {
+        "bytes": 7745,
+        "file_matches": true,
+        "embedded_pngs": 12,
+        "metrics": {
+          "before": 0.2854771018028259,
+          "after": 0.0722363069653511,
+          "latent": [
+            2
+          ],
+          "train": 512,
+          "test": 128,
+          "epochs": 2,
+          "torch": "2.8.0+cpu",
+          "reconstructions": 6,
+          "notebook": "https://github.com/roatienza/Deep-Learning-Experiments/blob/e9521c333a69c9ee9d0ab275124f4e824981bb21/versions/2023/autoencoder/demo/autoencoder.ipynb",
+          "notebook_sha256": "94e9a8927a703978184e253c812cca3342cf2b6d886bacefae87a8f45edc8943",
+          "dataset": [
+            {
+              "name": "train-images-idx3-ubyte.gz",
+              "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+              "url": "https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz"
+            },
+            {
+              "name": "t10k-images-idx3-ubyte.gz",
+              "sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+              "url": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz"
+            }
+          ]
+        }
+      }
+    },
+    "verified_search_receipt": {
+      "topic": "diffusion models",
+      "checked_at": "2026-12-03T03:23:14.167713+00:00",
+      "papers": [
+        {
+          "title": "iPAD: Intrinsic Harmonization with Physically Anchored Diffusion for Realistic Image Compositing",
+          "date": "2026-12-02",
+          "url": "https://arxiv.org/abs/2612.03423v1"
+        },
+        {
+          "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+          "date": "2026-12-02",
+          "url": "https://arxiv.org/abs/2612.03254v1"
+        },
+        {
+          "title": "FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors",
+          "date": "2026-12-02",
+          "url": "https://arxiv.org/abs/2612.03220v1"
+        },
+        {
+          "title": "Domain-Adapted Stable Diffusion for Mask-Guided Residential Landscape Inpainting: A Small-Data Case Study",
+          "date": "2026-12-02",
+          "url": "https://arxiv.org/abs/2612.03083v1"
+        },
+        {
+          "title": "MCSP: Incorporating multi-view coherence and shape priors in diffusion models for tooth generation",
+          "date": "2026-12-02",
+          "url": "https://arxiv.org/abs/2612.02959v1"
+        }
+      ]
+    },
+    "evidence_count": 5,
+    "prior_routing": {
+      "spoken_topic": null,
+      "summary": null,
+      "compound": null,
+      "settled_owner_failures_in_receipts": 0
+    },
+    "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+    "canonical": "https://arxiv.org/pdf/2612.03254v1",
+    "bytes": 2406060,
+    "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+    "format": ".pdf",
+    "matches_title": true,
+    "readable_sections": 7
+  },
+  "catalog_limit_probe": [
+    {
+      "github": {
+        "core": {
+          "limit": 60,
+          "remaining": 0,
+          "reset": 1796271119,
+          "used": 60
+        },
+        "search": {
+          "limit": 10,
+          "remaining": 10,
+          "reset": 1796269181,
+          "used": 0
+        }
+      },
+      "http": 200
+    },
+    {
+      "github": {
+        "search_result_count": 0
+      },
+      "http": 200
+    }
+  ],
+  "arxiv_preflight": {
+    "alias_topic": "diffusion models",
+    "title_lookup": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+    "source": "https://arxiv.org/abs/2612.03254v1",
+    "readable_pdf_pages": 7,
+    "excerpt_pages": [
+      "page 1",
+      "page 1",
+      "page 1",
+      "page 5",
+      "page 5"
+    ],
+    "excerpts_characters": [
+      231,
+      121,
+      179,
+      110,
+      136
+    ]
+  },
+  "browser_reviewer": {
+    "browser": "Chromium on Pi",
+    "elapsed_seconds": 11.0,
+    "resources": {
+      ".pdf": 5,
+      ".ipynb": 9
+    },
+    "loaded_inline_preview": true,
+    "worked_derivations": 18,
+    "source_zip_verified": true,
+    "source_zip_bytes": 9954597,
+    "study_review": {
+      "repository": "roatienza/Deep-Learning-Experiments",
+      "commit": "e9521c333a69c9ee9d0ab275124f4e824981bb21",
+      "topics": [
+        "Autoencoders",
+        "Variational autoencoders",
+        "Generative adversarial networks",
+        "Normalizing flows",
+        "Flow matching",
+        "Diffusion models"
+      ],
+      "worked_topics": [
+        "Autoencoders",
+        "Variational autoencoders",
+        "Generative adversarial networks",
+        "Normalizing flows",
+        "Flow matching",
+        "Diffusion models"
+      ],
+      "source_files": 14,
+      "missing_requested_topics": [],
+      "unavailable_links": 0,
+      "catalog_method": "verified_previous_pin"
+    }
+  },
+  "browser_replay": {
+    "reviewer": {
+      "repository": "roatienza/Deep-Learning-Experiments",
+      "commit": "e9521c333a69c9ee9d0ab275124f4e824981bb21",
+      "topics": [
+        "Autoencoders",
+        "Variational autoencoders",
+        "Generative adversarial networks",
+        "Normalizing flows",
+        "Flow matching",
+        "Diffusion models"
+      ],
+      "worked_topics": [
+        "Autoencoders",
+        "Variational autoencoders",
+        "Generative adversarial networks",
+        "Normalizing flows",
+        "Flow matching",
+        "Diffusion models"
+      ],
+      "source_files": 14,
+      "missing_requested_topics": [],
+      "unavailable_links": 0,
+      "catalog_method": "verified_previous_pin"
+    },
+    "reviewer_seconds": 11.0,
+    "browser": "Chromium on Pi",
+    "checks": {
+      "diagrams": {
+        "passed": true,
+        "sections": 6,
+        "seconds": 0.11
+      },
+      "autoencoder": {
+        "passed": true,
+        "seconds": 4.99,
+        "before": 0.2854771018028259,
+        "after": 0.0722363069653511,
+        "latent": [
+          2
+        ],
+        "train": 512,
+        "test": 128,
+        "epochs": 2,
+        "torch": "2.8.0+cpu",
+        "reconstructions": 6,
+        "notebook": "https://github.com/roatienza/Deep-Learning-Experiments/blob/e9521c333a69c9ee9d0ab275124f4e824981bb21/versions/2023/autoencoder/demo/autoencoder.ipynb",
+        "notebook_sha256": "94e9a8927a703978184e253c812cca3342cf2b6d886bacefae87a8f45edc8943",
+        "dataset": [
+          {
+            "name": "train-images-idx3-ubyte.gz",
+            "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+            "url": "https://storage.googleapis.com/cvdf-datasets/mnist/train-images-idx3-ubyte.gz"
+          },
+          {
+            "name": "t10k-images-idx3-ubyte.gz",
+            "sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+            "url": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz"
+          }
+        ]
+      },
+      "spoken_arxiv": {
+        "passed": true,
+        "seconds": 0.42,
+        "topic": "diffusion models",
+        "checked_at": "2026-12-03T03:41:22.844397+00:00",
+        "papers": [
+          {
+            "title": "iPAD: Intrinsic Harmonization with Physically Anchored Diffusion for Realistic Image Compositing",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03423v1"
+          },
+          {
+            "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03254v1"
+          },
+          {
+            "title": "FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03220v1"
+          },
+          {
+            "title": "Domain-Adapted Stable Diffusion for Mask-Guided Residential Landscape Inpainting: A Small-Data Case Study",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03083v1"
+          },
+          {
+            "title": "MCSP: Incorporating multi-view coherence and shape priors in diffusion models for tooth generation",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.02959v1"
+          }
+        ]
+      },
+      "explicit_arxiv": {
+        "passed": true,
+        "seconds": 0.41,
+        "topic": "diffusion models",
+        "checked_at": "2026-12-03T03:41:23.253644+00:00",
+        "papers": [
+          {
+            "title": "iPAD: Intrinsic Harmonization with Physically Anchored Diffusion for Realistic Image Compositing",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03423v1"
+          },
+          {
+            "title": "WD-Mamba: A W-Mamba Diffusion Model for Enhancing Image Synthesis",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03254v1"
+          },
+          {
+            "title": "FastDIRE: Accelerating Diffusion-Generated Image Detection with Multi-Level Reconstruction Errors",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03220v1"
+          },
+          {
+            "title": "Domain-Adapted Stable Diffusion for Mask-Guided Residential Landscape Inpainting: A Small-Data Case Study",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.03083v1"
+          },
+          {
+            "title": "MCSP: Incorporating multi-view coherence and shape priors in diffusion models for tooth generation",
+            "date": "2026-12-02",
+            "url": "https://arxiv.org/abs/2612.02959v1"
+          }
+        ]
+      },
+      "paper_summary": {
+        "passed": true,
+        "seconds": 2.23,
+        "record_url": "https://arxiv.org/abs/2612.03254v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+        "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+        "bytes": 2406060,
+        "pages_with_text": 7,
+        "evidence_pages": [
+          "page 1",
+          "page 5"
+        ],
+        "quotes_checked": 5
+      },
+      "pdf_and_summary": {
+        "passed": true,
+        "seconds": 2.54,
+        "record_url": "https://arxiv.org/abs/2612.03254v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.03254v1",
+        "sha256": "6c1fdae3559d23222029cdd75ad857a42bc7e6b8f618c7c7d86aa75c519c7f78",
+        "bytes": 2406060,
+        "pages_with_text": 7,
+        "download_verified": true,
+        "artifact_name": "WD-Mamba A W-Mamba Diffusion Model for Enhancing Image Synthesis.pdf",
+        "summary_citations": 5
+      },
+      "farewell": {
+        "passed": true,
+        "seconds": 0.11
+      }
+    },
+    "stage": "complete"
+  },
+  "owner_regressions": {
+    "stage": "complete",
+    "checks": {
+      "pdf_summary": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+        ],
+        "answer_chars": 620,
+        "elapsed_seconds": 0.61,
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "evidence_pages": [
+          "page 3",
+          "page 4",
+          "page 19",
+          "page 21",
+          "page 32",
+          "page 33"
+        ]
+      },
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 354,
+        "elapsed_seconds": 0.0
+      },
+      "open_pdf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 92,
+        "elapsed_seconds": 0.61
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 93,
+        "elapsed_seconds": 1.3
+      },
+      "paragraph_38": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+        ],
+        "answer_chars": 184,
+        "elapsed_seconds": 3.68
+      },
+      "spoken_presentation": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx"
+        ],
+        "answer_chars": 120,
+        "elapsed_seconds": 0.6,
+        "download_verified": true
+      },
+      "search_official": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [
+          "Vatican doctrinal documents index"
+        ],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.6
+      },
+      "open_suggested_declaration": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ],
+        "answer_chars": 71,
+        "elapsed_seconds": 0.6,
+        "citation_urls": [
+          "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ]
+      },
+      "unrelated_conversation": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 72,
+        "elapsed_seconds": 0.0
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0.0
+      },
+      "checklist_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.61
+      },
+      "checklist_followup": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 69,
+        "elapsed_seconds": 0.64
+      }
+    }
+  },
+  "core_regressions": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 7,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.84,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.9,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.08,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 1.67,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.95,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "whole_pdf": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.84,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 3",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 4",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 19",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 21",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 32",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 33",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          }
+        ],
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "contextual_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 5.74,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  },
+  "pi_unit_tests": 43,
+  "scope": "The earlier artifacts were generated by the owner's microphone test. The final replay used the transcript as typed Chromium input. The experiment and public PDF download ran on the Pi.",
+  "pi_receipts": {
+    "owner_verification": "0777",
+    "title_ambiguity": "0785",
+    "arxiv_preflight": "0800",
+    "first_full_replay": "0808",
+    "independent_arxiv_replay": "0812",
+    "github_limit": "0813",
+    "catalog_recovery": "0821",
+    "activation": "0822",
+    "manifest": "0823",
+    "browser": "0827",
+    "readback": "0828"
+  }
+}

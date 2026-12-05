@@ -1,0 +1,180 @@
+{
+  "version": "0.10.38",
+  "date": "2026-12-04",
+  "pi_release": "1608200e0a1e201c",
+  "pi_tests": 60,
+  "owner_reference": "PDF manually downloaded using the publisher button",
+  "owner_reference_sha256": "0efce7643d11d9c279dca6d3597db4ea49111b134b692fa85d9e7ea15c7a903a",
+  "receipts": {
+    "owner_live_and_pdf_probe": 1713,
+    "pi_tests": 1724,
+    "transcript_replay": 1725,
+    "activation": 1726,
+    "deployed_browser_api": 1727
+  },
+  "owner_live_and_pdf_probe": [
+    {
+      "question": "Check archive on the internet so that you can find a paper that is similar to the topic of the NASA final paper.",
+      "status": "answered",
+      "answer": "I found a related paper in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026).",
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        }
+      ]
+    },
+    {
+      "question": "Download that paper.",
+      "status": "blocked",
+      "answer": "I couldn’t download the public document. Public source returned HTTP 403",
+      "links": [
+        {
+          "title": "Open the public link",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        }
+      ]
+    },
+    {
+      "doi_fetch_error": "Public source returned HTTP 403"
+    },
+    {
+      "publisher_pdf": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf",
+      "bytes": 2593482,
+      "pages": 8,
+      "sha256": "0efce7643d11d9c279dca6d3597db4ea49111b134b692fa85d9e7ea15c7a903a"
+    }
+  ],
+  "replay_summary": {
+    "archive_members": 11,
+    "downloaded_pdf": true,
+    "pages": 8,
+    "bytes": 2593482,
+    "sha256": "0efce7643d11d9c279dca6d3597db4ea49111b134b692fa85d9e7ea15c7a903a",
+    "publisher_pdf": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf",
+    "doi": "https://doi.org/10.3390/engproc2026150075",
+    "summary_reused_saved_pdf": true,
+    "pdf_refetches": 0
+  },
+  "replay_turns": [
+    {
+      "prompt": "What are the files in pbox test AI 221 B2 zip?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 11
+    },
+    {
+      "prompt": "Check archive on the internet so that you can find a paper that is similar to the topic of the NASA final paper.",
+      "status": "answered",
+      "answer": "I found a related paper in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        }
+      ],
+      "ms": 3167
+    },
+    {
+      "prompt": "Download that paper.",
+      "status": "local",
+      "answer": "I downloaded and verified the PDF for Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset.",
+      "sources": [
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "PDF download receipt",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "artifacts": [
+        "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems A C.pdf"
+      ],
+      "links": [
+        {
+          "title": "Open the public record",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Open the verified publisher PDF",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 10646
+    },
+    {
+      "prompt": "What is the summary of that paper?",
+      "status": "answered",
+      "answer": "The source is a proceeding paper presented at a scientific conference that benchmarks machine learning approaches for remaining useful life estimation. The beginning of the paper introduces predictive maintenance, remaining useful life estimation, and the evaluation of three supervised learning algorithms on the NASA CMAPSS FD001 dataset. The middle of the paper details the methodology, models, and performance results showing that Random Forest achieved the best results with an RMSE of 17.09. The end of the paper concludes that bagging-based ensembles strike a favourable balance between accuracy and operational practicality for condition monitoring.",
+      "sources": [
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 4",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 7",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open in browser · Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 6517
+    },
+    {
+      "prompt": "Goodbye.",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 0
+    }
+  ],
+  "deployed_smoke": {
+    "version": "0.10.38",
+    "download_url": "/api/artifacts/18v3P_e52c_zzDbXG0wcvGN71HcJydAN/Predictive%20Maintenance%20via%20Remaining%20Useful%20Life%20Estimation%20in%20Jet%20Engine%20Systems%20A%20C.pdf",
+    "bytes": 2593482,
+    "sha256": "0efce7643d11d9c279dca6d3597db4ea49111b134b692fa85d9e7ea15c7a903a",
+    "search_and_download": true,
+    "pdf_response_verified": true,
+    "benchmark_adapter": true
+  }
+}

@@ -1,0 +1,680 @@
+{
+  "date": "2026-12-03",
+  "version": "0.10.5",
+  "pi_release": "f87fa878f3e82de2",
+  "unit_tests": {
+    "windows": 38,
+    "pi": 38
+  },
+  "owner_archive": {
+    "release": "580eab5091c3b4b9",
+    "archive": {
+      "filename": "PiVoxTEST-AI221-v2.zip",
+      "sha256": "8b2b2debaf505d1fe9e858882cfb9e3f581ba5d42b56287271d232aca5eb30ce",
+      "download_mode": "complete",
+      "downloaded_bytes": 1387418733,
+      "reused_download": false,
+      "publisher_sha256_matched": true,
+      "hash_verified": true
+    },
+    "summary": {
+      "status": "answered",
+      "extractive": true,
+      "citations": [
+        [
+          "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ],
+        [
+          "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 3"
+        ],
+        [
+          "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 4"
+        ],
+        [
+          "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ]
+      ],
+      "contains_bibliography_entry": true
+    },
+    "matching_receipts_after_acquisition": [
+      {
+        "status": "local",
+        "citations": [
+          [
+            null,
+            "extraction manifest and local file sizes"
+          ]
+        ],
+        "match": "list the extracted files",
+        "answer": ""
+      },
+      {
+        "status": "answered",
+        "citations": [
+          [
+            "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "page 1"
+          ]
+        ],
+        "match": "abstract of the final paper",
+        "answer": ""
+      },
+      {
+        "status": "clarification",
+        "citations": [],
+        "match": "possible research paths",
+        "answer": "I couldn’t match that document title. What is the exact title or public link?"
+      }
+    ],
+    "file_count": 11,
+    "dataset_bytes": 2450472504,
+    "paper_front_matter": [
+      "Classical Machine Learning",
+      "for Remaining Useful Life Prediction (RUL)",
+      "on NASA N-CMAPSS:",
+      "A Benchmark-Aware and Decision-Aware",
+      "Case Study",
+      "Xela Ubalde and Loreen de Guzman",
+      "AI 221 Classical Machine Learning",
+      "University of the Philippines Diliman",
+      "Abstract—Remaining Useful Life (RUL) prediction is a central",
+      "task in predictive maintenance, where models estimate how many",
+      "operating cycles remain before a system reaches failure. Although",
+      "RUL models are commonly evaluated using regression metrics",
+      "such as mean absolute error (MAE) and root mean squared error",
+      "(RMSE), practical maintenance settings also require attention"
+    ],
+    "presentation": {
+      "file": "NASA Graphical Abstract.pptx",
+      "slides": [
+        "slide 1",
+        "slide 2",
+        "slide 3",
+        "slide 4",
+        "slide 5",
+        "slide 6",
+        "slide 7",
+        "slide 8",
+        "slide 9",
+        "slide 10",
+        "slide 11"
+      ]
+    },
+    "loeo_all_results.csv": {
+      "columns": [
+        "Condition",
+        "Model",
+        "Heldout_Unit",
+        "MAE",
+        "RMSE",
+        "R2",
+        "Asymmetric_Score",
+        "TP",
+        "FP",
+        "FN",
+        "TN",
+        "Cost"
+      ],
+      "rows": 96
+    },
+    "loeo_significance_tests.csv": {
+      "columns": [
+        "Comparison",
+        "Metric",
+        "Mean_A",
+        "Mean_B",
+        "p_value"
+      ],
+      "rows": 4
+    },
+    "loeo_summary_mean_std.csv": {
+      "columns": [
+        "Condition",
+        "Model",
+        "MAE_mean",
+        "MAE_std",
+        "RMSE_mean",
+        "RMSE_std",
+        "R2_mean",
+        "R2_std",
+        "Asym_mean",
+        "Asym_std",
+        "Cost_mean",
+        "Cost_std",
+        "FN_mean",
+        "FP_mean"
+      ],
+      "rows": 16
+    },
+    "stage": "complete",
+    "verified_members": 11,
+    "hdf5_signature_verified": true
+  },
+  "study_followups": {
+    "stage": "complete",
+    "checks": {
+      "resume_archive": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "PiVoxTEST-AI221-v2.zip"
+        ],
+        "answer_chars": 65,
+        "elapsed_seconds": 0.61
+      },
+      "graphical_abstract": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "NASA Graphical Abstract.pptx"
+        ],
+        "answer_chars": 105,
+        "elapsed_seconds": 0.64,
+        "original_bytes_verified": true,
+        "slides": 11
+      },
+      "final_paper_authors": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "NASA_FINAL_PAPER.pdf"
+        ],
+        "answer_chars": 69,
+        "elapsed_seconds": 0.68,
+        "byline": [
+          "Xela Ubalde and Loreen de Guzman"
+        ]
+      },
+      "study_results": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "NASA_FINAL_PAPER.pdf",
+          "VoicePi CSV calculation",
+          "loeo_all_results.csv"
+        ],
+        "answer_chars": 687,
+        "elapsed_seconds": 0.75,
+        "answer": "The final paper reports: The study focuses on one held-out engine, Unit 5, while using the other development engines for training. Results show that XGBoost achieves the strongest overall performance among the tested models, with MAE = 11.299, RMSE = 15.561,R 2 = 0.633, and the lowest maintenance decision cost. Diagnostic analyses show that measured and virtual sensor summaries carry most of the predictive information, while operating-condition variables alone are insufficient for accurate RUL prediction. Across the CSV folds, the lowest mean RMSE was 12.02 for Window 10 · Ridge, based on 6 rows. The CSV averages cover a different evaluation scope from the paper’s held-out case."
+      },
+      "csv_infographic": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "loeo_all_results.csv"
+        ],
+        "answer_chars": 87,
+        "elapsed_seconds": 0.63,
+        "download_verified": true,
+        "groups": 16
+      },
+      "significance": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "NASA_FINAL_PAPER.pdf",
+          "loeo_significance_tests.csv"
+        ],
+        "answer_chars": 188,
+        "elapsed_seconds": 1.39,
+        "answer": "The paper evaluates predictive accuracy alongside the cost of maintenance decisions. The significance table lists 4 comparisons with blank p-values. Statistical significance is unverified."
+      },
+      "literature": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset"
+        ],
+        "answer_chars": 502,
+        "elapsed_seconds": 3.13,
+        "links": [
+          {
+            "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+            "url": "https://doi.org/10.3390/engproc2026150075"
+          },
+          {
+            "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+            "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+          },
+          {
+            "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+            "url": "https://doi.org/10.3390/machines11020163"
+          }
+        ]
+      },
+      "research_directions": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "NASA_FINAL_PAPER.pdf",
+          "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "VoicePi CSV calculation",
+          "loeo_all_results.csv",
+          "loeo_significance_tests.csv"
+        ],
+        "answer_chars": 420,
+        "elapsed_seconds": 20.46,
+        "answer": "Proposed follow-up experiments. The CSV covers 6 held-out units. Test whether the model ranking holds on additional independent units. Estimate uncertainty in paired RMSE differences using matched held-out units. Vary the decision thresholds and cost weights, then check whether the model with the lowest cost changes. Use the related publications below to choose comparison methods. The links are bibliographic matches.",
+        "source_types": [
+          "computed",
+          "document",
+          "external"
+        ]
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0
+      },
+      "archive_overview_bibliography_filter": {
+        "passed": true
+      }
+    }
+  },
+  "owner_regressions": {
+    "stage": "complete",
+    "checks": {
+      "archive_list": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "PiVoxTEST-AI221-v2.zip"
+        ],
+        "answer_chars": 65,
+        "elapsed_seconds": 0.61,
+        "members": 11
+      },
+      "pdf_summary": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+        ],
+        "answer_chars": 620,
+        "elapsed_seconds": 0.64,
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "evidence_pages": [
+          "page 3",
+          "page 4",
+          "page 19",
+          "page 21",
+          "page 32",
+          "page 33"
+        ]
+      },
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 354,
+        "elapsed_seconds": 0.15
+      },
+      "open_pdf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 92,
+        "elapsed_seconds": 0.67
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 93,
+        "elapsed_seconds": 0.7
+      },
+      "paragraph_38": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+        ],
+        "answer_chars": 184,
+        "elapsed_seconds": 4.33
+      },
+      "spoken_presentation": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx"
+        ],
+        "answer_chars": 120,
+        "elapsed_seconds": 0.6,
+        "download_verified": true
+      },
+      "search_official": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [
+          "Vatican doctrinal documents index"
+        ],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.6
+      },
+      "open_suggested_declaration": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ],
+        "answer_chars": 71,
+        "elapsed_seconds": 0.6,
+        "citation_urls": [
+          "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ]
+      },
+      "unrelated_conversation": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 72,
+        "elapsed_seconds": 0
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0
+      },
+      "checklist_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.6
+      },
+      "checklist_followup": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 69,
+        "elapsed_seconds": 0
+      }
+    }
+  },
+  "core_regressions": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 7,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.06,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.04,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.85,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.88,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.06,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "whole_pdf": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.92,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 3",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 4",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 19",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 21",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 32",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 33",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          }
+        ],
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "contextual_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.91,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.89,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "fresh_conversation_archive": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 27.41,
+        "stages": [
+          "accepted",
+          "started",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 4",
+            "source": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf"
+          },
+          {
+            "locator": "rows 93–97",
+            "source": "PiVoxTEST-AI221/results/loeo_all_results.csv",
+            "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+            "archive_member": "PiVoxTEST-AI221/results/loeo_all_results.csv"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  },
+  "method": "Rehashed the files from the owner's real Gmail trial. Replayed the follow-up wording as typed turns on the Pi. The initial microphone connection error was outside the text replay."
+}

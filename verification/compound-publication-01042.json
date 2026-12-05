@@ -1,0 +1,491 @@
+{
+  "version": "0.10.42",
+  "pi_release": "a0962425e7c74957",
+  "unit_tests_passed": 64,
+  "replayed_prompts": 17,
+  "sources": [
+    "ME4 Documents.zip",
+    "unfamiliar physics catalog fixture",
+    "facility archive fixture"
+  ],
+  "checks": {
+    "ok": true,
+    "simulated_repository_creation": true,
+    "verified_commit_readback": true,
+    "retry_kept_existing_bytes": true,
+    "markdown_and_powerpoint": true,
+    "actual_github_identity_read_only": "verified",
+    "real_github_writes": false
+  },
+  "deployed_browser_api": {
+    "version": "0.10.42",
+    "general_education_rows": 9,
+    "compound_capstone_outcomes": 5,
+    "download_sha256_verified": true,
+    "publication_selected_exact_saved_file": true,
+    "legacy_archive_files": 11,
+    "real_github_writes": false,
+    "benchmark_adapter": true
+  },
+  "limitations": "The replay uses saved microphone transcripts. GitHub identity was checked read-only. Write requests and readback used a simulated service.",
+  "replay": [
+    {
+      "prompt": "What are the files in the ME4 documents?",
+      "status": "local",
+      "answer": "ME4 Documents.zip contains 6 files.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip",
+          "locator": "ZIP member directory",
+          "url": null
+        }
+      ],
+      "table_rows": null,
+      "artifacts": [],
+      "publication": null,
+      "ms": 14
+    },
+    {
+      "prompt": "using both BS Applied Intelligence PDFs explain how the program is organized and what the students learn.",
+      "status": "answered",
+      "answer": "The BS Applied Intelligence program trains students to design, build, deploy and govern practical intelligent systems. It combines a rigorous foundation in mathematics, statistics and computing with hands-on work in machine learning, deep learning, natural language processing, computer vision, reinforcement learning and robotics, culminating in a two-semester capstone project and a supervised industry internship. Graduates are prepared for roles such as machine learning engineer, AI product engineer, data scientist and robotics software engineer, or for graduate study in AI and related fields. The plan lists 51 courses totaling 152 units. The documents describe a hypothetical sample curriculum.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 1",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 2",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6",
+          "url": null
+        }
+      ],
+      "table_rows": 8,
+      "artifacts": [],
+      "publication": null,
+      "ms": 292
+    },
+    {
+      "prompt": "How many units are required for the BS Applied Intelligence degree?",
+      "status": "answered",
+      "answer": "Bachelor of Science in Applied Intelligence (BSAI) requires 152 units across 8 semesters. The documents describe a hypothetical sample curriculum.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 1",
+          "url": null
+        }
+      ],
+      "table_rows": null,
+      "artifacts": [],
+      "publication": null,
+      "ms": 289
+    },
+    {
+      "prompt": "List all the AI subjects for the BS Applied Intelligence program.",
+      "status": "answered",
+      "answer": "Applied Intelligence Core has 23 listed courses totaling 72 units. AI 101 — Foundations of Applied Intelligence; AI 102 — Linear Algebra for Intelligence Systems; AI 201 — Probability and Statistics for Intelligence; AI 202 — Principles of Machine Learning; AI 203 — Deep Learning Fundamentals; AI 204 — Data Engineering for AI; AI 205 — Symbolic Logic and Knowledge Representation; AI 301 — Natural Language Processing; AI 302 — Computer Vision; AI 303 — Reinforcement Learning; AI 304 — AI Systems Deployment and MLOps; AI 305 — Large Language Models and Generative AI; AI 306 — Robotics and Embodied Intelligence; AI 307 — AI Ethics, Safety and Governance; AI 308 — Applied Intelligence Elective I; AI 401 — Trustworthy and Explainable AI; AI 402 — Multi-Agent Systems; AI 403 — Applied Intelligence Elective II; AI 404 — AI Product Management and Entrepreneurship; AI 405 — Internship and Practicum in Applied Intelligence; AI 406 — Advanced Topics in Applied Intelligence; AI 407 — Research Methods and Scientific Writing; AI 408 — Applied Intelligence Elective III.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6",
+          "url": null
+        }
+      ],
+      "table_rows": 23,
+      "artifacts": [],
+      "publication": null,
+      "ms": 284
+    },
+    {
+      "prompt": "Which subjects are in general education?",
+      "status": "answered",
+      "answer": "General Education has 9 listed courses totaling 27 units. GE 101 — Understanding the Self; GE 102 — Readings in Philippine History; GE 103 — Purposive Communication; GE 104 — Science, Technology and Society; GE 105 — Ethics; GE 106 — Art Appreciation; GE 107 — The Contemporary World; GE 108 — Communication for the Professions; GE 109 — Great Works and Modern Thought.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6",
+          "url": null
+        }
+      ],
+      "table_rows": 9,
+      "artifacts": [],
+      "publication": null,
+      "ms": 284
+    },
+    {
+      "prompt": "Trace the entire prerequisite chain for AI306.",
+      "status": "answered",
+      "answer": "AI 306 requires AI 303. AI 303 requires AI 202. AI 202 requires AI 101, AI 102. AI 102 requires MT 111.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3",
+          "url": null
+        }
+      ],
+      "table_rows": null,
+      "artifacts": [],
+      "publication": null,
+      "ms": 313
+    },
+    {
+      "prompt": "What should students demonstrate in the capstone and how well do the courses support the program objectives?",
+      "status": "answered",
+      "answer": "CAP 301 — Capstone Project I covers team-based proposal, requirements, design, and prototype of an applied intelligence system. CAP 401 — Capstone Project II covers implementation, evaluation, defense, and documentation of the capstone intelligent system. The documents describe a hypothetical sample curriculum.\n\nThe course descriptions provide evidence of intended coverage. The mapping below is an inference from the sample curriculum. Actual attainment would require assessment rubrics, student work, and performance results for each outcome.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4",
+          "url": null
+        }
+      ],
+      "table_rows": 5,
+      "artifacts": [],
+      "publication": null,
+      "ms": 292
+    },
+    {
+      "prompt": "Create teaching materials for AI 101.",
+      "status": "answered",
+      "answer": "I prepared teaching materials for AI 101 — Foundations of Applied Intelligence. The draft covers History and Scopes of Artificial Intelligence; Introduction to Intelligent Agents; Uninformed and Informed Search Strategies; Applied AI Across Healthcare and Finance; Applied AI in Retail and Transportation; Ethics, Bias, and Fairness in AI. It includes learning outcomes, lesson examples, exercises, and a proposed assessment plan.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7",
+          "url": null
+        }
+      ],
+      "table_rows": null,
+      "artifacts": [
+        {
+          "name": "AI 101 teaching materials.md",
+          "sha256": "f9766c885364235cd2eb46aa02e928aaff610d57b895644d52bd662c6062c8af"
+        }
+      ],
+      "publication": null,
+      "ms": 7420
+    },
+    {
+      "prompt": "Based on the materials you created, make a sample PowerPoint lesson on intelligent agents.",
+      "status": "answered",
+      "answer": "I created a five-slide PowerPoint lesson for AI 101 on Introduction to Intelligent Agents. It includes a worked example, a practice activity, and a check for understanding.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7",
+          "url": null
+        }
+      ],
+      "table_rows": null,
+      "artifacts": [
+        {
+          "name": "AI 101 sample lesson.pptx",
+          "sha256": "4cbd0d8536b4a821c1330b7647851cfafe692f94dad7251cc2dc51ab7c3895c5"
+        }
+      ],
+      "publication": null,
+      "ms": 388
+    },
+    {
+      "prompt": "Search the internet for textbooks that would support this course.",
+      "status": "answered",
+      "answer": "I couldn’t verify prescribed books for AI 101 in the supplied curriculum. These library catalog matches are suggested references: Artificial Intelligence by Stuart J. Russell, Peter Norvig; Artificial Intelligence and Soft Computing by Leszek Rutkowski; Artificial intelligence by George F. Luger, William A. Stubblefield; Artificial intelligence by Patrick Henry Winston.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7",
+          "url": null
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL2896994W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL19827983W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL2710037W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL2024373W"
+        }
+      ],
+      "table_rows": null,
+      "artifacts": [],
+      "publication": null,
+      "ms": 1296
+    },
+    {
+      "prompt": "using the curriculum and relevant public sources generate a draft syllabus for CS202",
+      "status": "answered",
+      "answer": "I prepared a draft syllabus for CS 202 — Computer Organization and Architecture. The draft covers Introduction to Instruction Set Architecture; Assembly Language Programming; Computer Arithmetic and Number Representation; Processing Unit Design and Datapath; Memory Hierarchy and Caching; Input-Output Organization and Pipelining. It includes learning outcomes, lesson examples, exercises, and a proposed assessment plan. Public readings are linked below.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4",
+          "url": null
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL4606542W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL5839699W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL12354449W"
+        },
+        {
+          "source": "Open Library",
+          "locator": "observed content",
+          "url": "https://openlibrary.org/works/OL283083W"
+        }
+      ],
+      "table_rows": null,
+      "artifacts": [
+        {
+          "name": "CS 202 draft syllabus.md",
+          "sha256": "2e34c4a94ec3d0051850e6a15a12ca62be7e8cd09c5a27ad241944cc22a13135"
+        }
+      ],
+      "publication": null,
+      "ms": 13645
+    },
+    {
+      "prompt": "Generate a sample teaching outline for AI 202.",
+      "status": "answered",
+      "answer": "I prepared a draft syllabus for AI 202 — Principles of Machine Learning. The draft covers Supervised vs Unsupervised Learning; Regression Fundamentals; Decision Trees; Ensemble Methods; Clustering Techniques; Model Evaluation Metrics; Scikit-Learn Practice. It includes learning outcomes, lesson examples, exercises, and a proposed assessment plan.",
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4",
+          "url": null
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7",
+          "url": null
+        }
+      ],
+      "table_rows": null,
+      "artifacts": [
+        {
+          "name": "AI 202 draft syllabus.md",
+          "sha256": "45cb3e928c820132a52534bd2c66852bc94a63bd5b2e75bfba4ea6b98655c6a0"
+        }
+      ],
+      "publication": null,
+      "ms": 17620
+    },
+    {
+      "prompt": "Create a repository called Applied Intelligence in my GitHub and push the draft the sample teaching outline you made for AI 202.",
+      "status": "local",
+      "answer": "I created the private repository test-owner/Applied-Intelligence. I committed the AI 202 draft syllabus.md to test-owner/Applied-Intelligence and verified AI 202 draft syllabus.md.",
+      "sources": [],
+      "table_rows": null,
+      "artifacts": [],
+      "publication": {
+        "repository": "test-owner/Applied-Intelligence",
+        "branch": "main",
+        "path": "AI 202 draft syllabus.md",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "existing": false,
+        "verified": true,
+        "url": "https://github.com/test-owner/Applied-Intelligence/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/AI%20202%20draft%20syllabus.md",
+        "source_sha256": "45cb3e928c820132a52534bd2c66852bc94a63bd5b2e75bfba4ea6b98655c6a0"
+      },
+      "ms": 5
+    },
+    {
+      "prompt": "Create a repository called Applied Intelligence in my GitHub. And commit that teaching outline you made for AI 202.",
+      "status": "local",
+      "answer": "The private repository test-owner/Applied-Intelligence already exists. The same AI 202 draft syllabus.md is already in test-owner/Applied-Intelligence.",
+      "sources": [],
+      "table_rows": null,
+      "artifacts": [],
+      "publication": {
+        "repository": "test-owner/Applied-Intelligence",
+        "branch": "main",
+        "path": "AI 202 draft syllabus.md",
+        "existing": true,
+        "verified": true,
+        "url": "https://github.com/test-owner/Applied-Intelligence/blob/main/AI%20202%20draft%20syllabus.md",
+        "source_sha256": "45cb3e928c820132a52534bd2c66852bc94a63bd5b2e75bfba4ea6b98655c6a0"
+      },
+      "ms": 2
+    },
+    {
+      "prompt": "Push the PowerPoint to my GitHub.",
+      "status": "clarification",
+      "answer": "Which GitHub repository should receive AI 101 sample lesson.pptx?",
+      "sources": [],
+      "table_rows": null,
+      "artifacts": [],
+      "publication": null,
+      "ms": 1
+    },
+    {
+      "prompt": "The repository is Teaching Lab.",
+      "status": "local",
+      "answer": "I committed the AI 101 sample lesson.pptx to test-owner/Teaching-Lab and verified AI 101 sample lesson.pptx.",
+      "sources": [],
+      "table_rows": null,
+      "artifacts": [],
+      "publication": {
+        "repository": "test-owner/Teaching-Lab",
+        "branch": "main",
+        "path": "AI 101 sample lesson.pptx",
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "existing": false,
+        "verified": true,
+        "url": "https://github.com/test-owner/Teaching-Lab/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/AI%20101%20sample%20lesson.pptx",
+        "source_sha256": "4cbd0d8536b4a821c1330b7647851cfafe692f94dad7251cc2dc51ab7c3895c5"
+      },
+      "ms": 3
+    },
+    {
+      "prompt": "Goodbye.",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "sources": [],
+      "table_rows": null,
+      "artifacts": [],
+      "publication": null,
+      "ms": 1
+    }
+  ]
+}

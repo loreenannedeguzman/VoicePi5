@@ -1,0 +1,293 @@
+{
+  "version": "0.10.44",
+  "pi_release": "fc187187106af702",
+  "unit_tests_passed": 69,
+  "replayed_prompts": 7,
+  "root_cause": "Broad folder inventory matching consumed a multi-document analysis request.",
+  "checks": {
+    "ok": true,
+    "version": "0.10.44",
+    "original_transcript": true,
+    "flattened_transcript": true,
+    "folder_and_archive_inventory": true,
+    "verified_and_missing_connectors": true,
+    "course_associations_and_credentials": true
+  },
+  "deployed_browser_api": {
+    "version": "0.10.44",
+    "archive_inventory": true,
+    "folder_inventory": true,
+    "matched_sources": 2,
+    "related_departments": 6,
+    "visible_and_missing_connectors": true,
+    "legacy_credit_lookup": true,
+    "benchmark_adapter": true
+  },
+  "limitations": "Replay used recorded speech transcripts. The chart reader verifies connectors in supported vector PDFs.",
+  "replay": [
+    {
+      "prompt": "What are the files in ME4 documents?",
+      "origin": "microphone_transcript",
+      "answer": "ME4 Documents.zip contains 6 files.",
+      "status": "local",
+      "table": null,
+      "sources": [
+        {
+          "source": "ME4 Documents.zip",
+          "locator": "ZIP member directory"
+        }
+      ],
+      "ms": 18
+    },
+    {
+      "prompt": "Check what are the files inside my Documents folder.",
+      "origin": "microphone_transcript",
+      "answer": "The Pi’s Documents folder has 1 files and 0 subfolders. Control.txt.",
+      "status": "local",
+      "table": null,
+      "sources": [],
+      "ms": 1
+    },
+    {
+      "prompt": "using the BS Applied Intelligence curriculum and the university's organizational structure:\n\nIdentify the School of Computing and AI, its Dean and its department chairs.\n\nWhich department chairs appear most closely related to the subjects in the BS Applied Intelligence curriculum? Explain the connections using the course titles and the departments shown in the organizational chart.\n\nFor example, trace the academic areas associated with machine learning, robotics, natural language processing, computer vision, data analytics and AI ethics.\n\nWho are the respective department chairs, and what academic qualifications are listed for them?\n\nNow identify the Vice Chancellor to whom the schools report, and trace the reporting relationship from the Chancellor down to the relevant department chairs.\n\nFinally, explain which of your conclusions are explicitly established by the documents and which are reasonable academic associations rather than formally stated reporting or course ownership relationships.",
+      "origin": "microphone_transcript",
+      "answer": "Dr. Lorraine P. Bautista is Dean of the School of Computing & AI. The chart lists Ph.D. Machine Learning (CMU).\n\nThe chart describes a hypothetical university with fictional names and credentials.\n\nReporting paths shown in the chart\nChancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista\n\nDepartment chairs\nSchool of Computing & AI lists Dr. Noah F. Garcia (AI Systems, Ph.D. CS (CMU)), Dr. Ingrid K. Tan (Machine Learning, Ph.D. Statistics (Wharton/UP)), Dr. Yusuf B. Ramos (Robotics & Vision, Ph.D. Robotics (Georgia Tech)) and Dr. Wafa H. Delgado (NLP & Speech, Ph.D. Comp. Linguistics (Edinburgh)).\n\nAcademic connections inferred from the course and department titles\nMachine Learning (Dr. Ingrid K. Tan) aligns with AI 202 — Principles of Machine Learning. The catalog covers supervised and unsupervised learning: regression, trees, ensembles, clustering.\nAI Ethics & Policy (Dr. Jonathan W. Ito) aligns with AI 307 — AI Ethics, Safety and Governance and GE 105 — Ethics. The catalog covers fairness and bias, privacy, model risk, regulation and audit, safety cases, and responsible deployment.\nNLP & Speech (Dr. Wafa H. Delgado) aligns with AI 301 — Natural Language Processing. The catalog covers text processing, embeddings, sequence labeling, transformer architectures, and speech interfaces.\nRobotics & Vision (Dr. Yusuf B. Ramos) aligns with AI 302 — Computer Vision and AI 306 — Robotics and Embodied Intelligence. The catalog covers image formation, convolutional networks, detection and segmentation, vision transformers, video understanding and kinematics, perception, motion planning, simulation and sim-to-real transfer, and robot learning.\nAI Systems (Dr. Noah F. Garcia) aligns with AI 304 — AI Systems Deployment and MLOps. The catalog covers experiment tracking, CI/CD for models, containerized serving, drift monitoring, and responsible release.\nData Analytics (Dr. Bianca T. Ong) aligns with DS 301 — Big Data Analytics. The catalog covers distributed data processing, batch and stream analytics, and visualization of large-scale data.\n\nThe chart establishes the roles, credentials, and visible reporting connectors. The curriculum establishes the course names and topics. Course ownership remains undetermined.",
+      "status": "answered",
+      "table": {
+        "columns": [
+          "Department",
+          "Chair",
+          "Listed qualifications",
+          "School",
+          "Reporting path shown",
+          "Related curriculum courses (inferred)"
+        ],
+        "rows": [
+          [
+            "AI Systems",
+            "Dr. Noah F. Garcia",
+            "Ph.D. CS (CMU)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, AI Systems Dr. Noah F. Garcia",
+            "AI 304 — AI Systems Deployment and MLOps"
+          ],
+          [
+            "Machine Learning",
+            "Dr. Ingrid K. Tan",
+            "Ph.D. Statistics (Wharton/UP)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, Machine Learning Dr. Ingrid K. Tan",
+            "AI 202 — Principles of Machine Learning"
+          ],
+          [
+            "Robotics & Vision",
+            "Dr. Yusuf B. Ramos",
+            "Ph.D. Robotics (Georgia Tech)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, Robotics & Vision Dr. Yusuf B. Ramos",
+            "AI 302 — Computer Vision · AI 306 — Robotics and Embodied Intelligence"
+          ],
+          [
+            "NLP & Speech",
+            "Dr. Wafa H. Delgado",
+            "Ph.D. Comp. Linguistics (Edinburgh)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, NLP & Speech Dr. Wafa H. Delgado",
+            "AI 301 — Natural Language Processing"
+          ],
+          [
+            "AI Ethics & Policy",
+            "Dr. Jonathan W. Ito",
+            "Ph.D. Philosophy (Oxford)",
+            "School of Human & Social AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Human & Social AI Dr. Carlos E. Mendoza. The chair’s box is grouped under School of Human & Social AI without a visible connector to the dean.",
+            "AI 307 — AI Ethics, Safety and Governance · GE 105 — Ethics"
+          ],
+          [
+            "Data Analytics",
+            "Dr. Bianca T. Ong",
+            "Ph.D. Data Sci. (NYU)",
+            "School of Data & Decision Sci",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Data & Decision Sci Dr. Sofia R. Lim → Department Chair, Data Analytics Dr. Bianca T. Ong",
+            "DS 301 — Big Data Analytics"
+          ]
+        ],
+        "total": 6
+      },
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/UAI_Org_Chart.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        }
+      ],
+      "ms": 211
+    },
+    {
+      "prompt": "using the BS Applied Intelligence curriculum and the university's organizational structure: Identify the School of Computing and AI, its Dean and its department chairs. Which department chairs appear most closely related to the subjects in the BS Applied Intelligence curriculum? Explain the connections using the course titles and the departments shown in the organizational chart. For example, trace the academic areas associated with machine learning, robotics, natural language processing, computer vision, data analytics and AI ethics. Who are the respective department chairs, and what academic qualifications are listed for them? Now identify the Vice Chancellor to whom the schools report, and trace the reporting relationship from the Chancellor down to the relevant department chairs. Finally, explain which of your conclusions are explicitly established by the documents and which are reasonable academic associations rather than formally stated reporting or course ownership relationships.",
+      "origin": "microphone_transcript",
+      "answer": "Dr. Lorraine P. Bautista is Dean of the School of Computing & AI. The chart lists Ph.D. Machine Learning (CMU).\n\nThe chart describes a hypothetical university with fictional names and credentials.\n\nReporting paths shown in the chart\nChancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista\n\nDepartment chairs\nSchool of Computing & AI lists Dr. Noah F. Garcia (AI Systems, Ph.D. CS (CMU)), Dr. Ingrid K. Tan (Machine Learning, Ph.D. Statistics (Wharton/UP)), Dr. Yusuf B. Ramos (Robotics & Vision, Ph.D. Robotics (Georgia Tech)) and Dr. Wafa H. Delgado (NLP & Speech, Ph.D. Comp. Linguistics (Edinburgh)).\n\nAcademic connections inferred from the course and department titles\nMachine Learning (Dr. Ingrid K. Tan) aligns with AI 202 — Principles of Machine Learning. The catalog covers supervised and unsupervised learning: regression, trees, ensembles, clustering.\nAI Ethics & Policy (Dr. Jonathan W. Ito) aligns with AI 307 — AI Ethics, Safety and Governance and GE 105 — Ethics. The catalog covers fairness and bias, privacy, model risk, regulation and audit, safety cases, and responsible deployment.\nNLP & Speech (Dr. Wafa H. Delgado) aligns with AI 301 — Natural Language Processing. The catalog covers text processing, embeddings, sequence labeling, transformer architectures, and speech interfaces.\nRobotics & Vision (Dr. Yusuf B. Ramos) aligns with AI 302 — Computer Vision and AI 306 — Robotics and Embodied Intelligence. The catalog covers image formation, convolutional networks, detection and segmentation, vision transformers, video understanding and kinematics, perception, motion planning, simulation and sim-to-real transfer, and robot learning.\nAI Systems (Dr. Noah F. Garcia) aligns with AI 304 — AI Systems Deployment and MLOps. The catalog covers experiment tracking, CI/CD for models, containerized serving, drift monitoring, and responsible release.\nData Analytics (Dr. Bianca T. Ong) aligns with DS 301 — Big Data Analytics. The catalog covers distributed data processing, batch and stream analytics, and visualization of large-scale data.\n\nThe chart establishes the roles, credentials, and visible reporting connectors. The curriculum establishes the course names and topics. Course ownership remains undetermined.",
+      "status": "answered",
+      "table": {
+        "columns": [
+          "Department",
+          "Chair",
+          "Listed qualifications",
+          "School",
+          "Reporting path shown",
+          "Related curriculum courses (inferred)"
+        ],
+        "rows": [
+          [
+            "AI Systems",
+            "Dr. Noah F. Garcia",
+            "Ph.D. CS (CMU)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, AI Systems Dr. Noah F. Garcia",
+            "AI 304 — AI Systems Deployment and MLOps"
+          ],
+          [
+            "Machine Learning",
+            "Dr. Ingrid K. Tan",
+            "Ph.D. Statistics (Wharton/UP)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, Machine Learning Dr. Ingrid K. Tan",
+            "AI 202 — Principles of Machine Learning"
+          ],
+          [
+            "Robotics & Vision",
+            "Dr. Yusuf B. Ramos",
+            "Ph.D. Robotics (Georgia Tech)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, Robotics & Vision Dr. Yusuf B. Ramos",
+            "AI 302 — Computer Vision · AI 306 — Robotics and Embodied Intelligence"
+          ],
+          [
+            "NLP & Speech",
+            "Dr. Wafa H. Delgado",
+            "Ph.D. Comp. Linguistics (Edinburgh)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, NLP & Speech Dr. Wafa H. Delgado",
+            "AI 301 — Natural Language Processing"
+          ],
+          [
+            "AI Ethics & Policy",
+            "Dr. Jonathan W. Ito",
+            "Ph.D. Philosophy (Oxford)",
+            "School of Human & Social AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Human & Social AI Dr. Carlos E. Mendoza. The chair’s box is grouped under School of Human & Social AI without a visible connector to the dean.",
+            "AI 307 — AI Ethics, Safety and Governance · GE 105 — Ethics"
+          ],
+          [
+            "Data Analytics",
+            "Dr. Bianca T. Ong",
+            "Ph.D. Data Sci. (NYU)",
+            "School of Data & Decision Sci",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Data & Decision Sci Dr. Sofia R. Lim → Department Chair, Data Analytics Dr. Bianca T. Ong",
+            "DS 301 — Big Data Analytics"
+          ]
+        ],
+        "total": 6
+      },
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/UAI_Org_Chart.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        }
+      ],
+      "ms": 204
+    },
+    {
+      "prompt": "Using the organizational chart, who is the dean of the School of Data & Decision Sci?",
+      "origin": "microphone_transcript",
+      "answer": "Dr. Sofia R. Lim is Dean of the School of Data & Decision Sci. The chart lists Ph.D. Statistics (Oxford).\n\nThe chart describes a hypothetical university with fictional names and credentials.",
+      "status": "answered",
+      "table": {
+        "columns": [
+          "Department",
+          "Chair",
+          "Listed qualifications",
+          "School",
+          "Reporting path shown",
+          "Related curriculum courses (inferred)"
+        ],
+        "rows": [
+          [
+            "Data Analytics",
+            "Dr. Bianca T. Ong",
+            "Ph.D. Data Sci. (NYU)",
+            "School of Data & Decision Sci",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Data & Decision Sci Dr. Sofia R. Lim → Department Chair, Data Analytics Dr. Bianca T. Ong",
+            ""
+          ],
+          [
+            "Quant. Methods",
+            "Dr. Anders J. Cruz",
+            "Ph.D. Biostatistics (Harvard)",
+            "School of Data & Decision Sci",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Data & Decision Sci Dr. Sofia R. Lim. The chair’s box is grouped under School of Data & Decision Sci without a visible connector to the dean.",
+            ""
+          ],
+          [
+            "Operations & Decisions",
+            "Dr. Fatima Z. Roque",
+            "Ph.D. OR (MIT ORC)",
+            "School of Data & Decision Sci",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Data & Decision Sci Dr. Sofia R. Lim → Department Chair, Operations & Decisions Dr. Fatima Z. Roque",
+            ""
+          ]
+        ],
+        "total": 3
+      },
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/UAI_Org_Chart.pdf",
+          "locator": "page 1"
+        }
+      ],
+      "ms": 51
+    },
+    {
+      "prompt": "How many units are required for the BS Applied Intelligence degree?",
+      "origin": "microphone_transcript",
+      "answer": "Bachelor of Science in Applied Intelligence (BSAI) requires 152 units across 8 semesters. The documents describe a hypothetical sample curriculum.",
+      "status": "answered",
+      "table": null,
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 1"
+        }
+      ],
+      "ms": 285
+    },
+    {
+      "prompt": "Goodbye.",
+      "origin": "microphone_transcript",
+      "answer": "Goodbye.",
+      "status": "farewell",
+      "table": null,
+      "sources": [],
+      "ms": 0
+    }
+  ]
+}

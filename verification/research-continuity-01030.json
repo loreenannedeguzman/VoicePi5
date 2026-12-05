@@ -1,0 +1,780 @@
+{
+  "version": "0.10.30",
+  "date": "2026-12-04",
+  "pi_release": "d4b8975e46b98693",
+  "pi_tests": 60,
+  "archive": "PiVoxTEST-AI221-v2.zip",
+  "github_validation": "Simulated repository API. Verified the exact generated HTML digest passed to the publisher.",
+  "receipts": {
+    "owner_voice_log": 1486,
+    "pi_tests": 1522,
+    "transcript_replay": 1523,
+    "activation": 1524,
+    "deployed_smoke": 1525
+  },
+  "observed_before": [
+    {
+      "question": "What are the values? From the significant tests.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know"
+    },
+    {
+      "question": "Goodbye.",
+      "origin": "microphone_transcript",
+      "status": "farewell",
+      "answer": "Goodbye."
+    },
+    {
+      "question": "List the files in the selected ZIP.",
+      "origin": "typed",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files."
+    },
+    {
+      "question": "Submit an infographic based on the findings of the NASA final paper.",
+      "origin": "typed",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf."
+    },
+    {
+      "question": "Read the infographic.",
+      "origin": "typed",
+      "status": "local",
+      "answer": "Here are the findings on the infographic. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. Results show that XGBoost achieves the strongest overall performance among the tested models, with MAE = 11.299, RMSE = 15.561,R 2 = 0.633, and the lowest maintenance decision cost. Instead of attempting to reproduce leaderboard-level results, it develops a transparent classical machine learning pipeline for RUL prediction using NASA N-CMAPSS DS02-006."
+    },
+    {
+      "question": "What are the values? From the significant tests.",
+      "origin": "typed",
+      "status": "local",
+      "answer": "The significance CSV lists 4 comparisons. It has 0 numeric p-values and 4 blank p-values. The file cannot establish statistical significance."
+    },
+    {
+      "question": "What are the files in pbox-test-ai221b2.zip?",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files."
+    },
+    {
+      "question": "Give five references cited in the final paper.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "[1] A. Saxena, K. Goebel, D. Simon, and N. Eklund, “Damage propagation modeling for aircraft engine run-to-failure simulation,” inProceedings of the 1st International Conference on Prognostics and Health Manage- ment, 2008.\n\n[2] M. Arias Chao, C. Kulkarni, K. Goebel, and O. Fink, “Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics,” NASA Prognostics Data Repository, 2021.\n\n[3] PHM Society, “2021 PHM Conference Data Challenge,” 2021. [Online]. Available: https://data.phmsociety.org/ 2021-phm-conference-data-challenge/\n\n[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.\n\n[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018."
+    },
+    {
+      "question": "Search the internet for the Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life paper.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I couldn’t match that document title. What is the exact title or public link?"
+    },
+    {
+      "question": "It is the fourth paper in the reference list.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016."
+    },
+    {
+      "question": "Search the internet for that paper and try to download it.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I couldn’t match that document title. What is the exact title or public link?"
+    },
+    {
+      "question": "Create an infographic based on the NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf."
+    },
+    {
+      "question": "Create a repository. entitled NASA and in my GitHub. and push that infographic there.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf."
+    },
+    {
+      "question": "Push the infographic to my GitHub create a repository. called NASA. and push it there.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know"
+    },
+    {
+      "question": "What are the results? of the final paper",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "XGBoost achieves an MAE of 11.299, RMSE of 15.561, R^2 of 0.633, asymmetric score of 252.056, and a decision cost of 13 on held-out Unit 5. Ridge Regression achieves an MAE of 12.558, RMSE of 16.448, R^2 of 0.590, asymmetric score of 275.387, and a decision cost of 70. Random Forest achieves an MAE of 12.347, RMSE of 17.236, R^2 of 0.550, asymmetric score of 330.137, and a decision cost of 14. The Naive Baseline achieves an MAE of 23.059, RMSE of 27.055, R^2 of -0.109, asymmetric score of 1019.834, and a decision cost of 210."
+    },
+    {
+      "question": "What is the difference between rule FD001 and rule FD004?",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which file or files in the selected ZIP should I use?"
+    },
+    {
+      "question": "What is the difference between RULFD001 and RULFD004?",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which file or files in the selected ZIP should I use?"
+    },
+    {
+      "question": "How big is the CMap dataset?",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "N-CMAPSS_DS02-006.h5 is 2,450,472,504 bytes uncompressed (2.45 GB)."
+    },
+    {
+      "question": "What is the biggest mean and standard deviation in the LOEO summary?",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "The biggest mean and standard deviation in the LOEO summary belong to the Naive Mean model under the Cycle-level condition, with MAE_mean=18.98199936902781 and MAE_std=2.4809940324281192. The RMSE values for the same entry are RMSE_mean=22.130368740101023 and RMSE_std=2.898472554569089."
+    },
+    {
+      "question": "Explain the LOEO significance tests results.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "The significance CSV lists 4 comparisons. It has 0 numeric p-values and 4 blank p-values. The file cannot establish statistical significance."
+    },
+    {
+      "question": "What is the difference between the AI 221 proposal from the NASA final paper?",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which other file in the selected ZIP should I compare it with?"
+    },
+    {
+      "question": "with an ASA final paper",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know"
+    },
+    {
+      "question": "The NASA Final Paper",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "The NASA Final Paper presents a classical machine learning case study for Remaining Useful Life (RUL) prediction using the NASA N-CMAPSS DS02-006 dataset, focusing on Unit 5 as a held-out test engine."
+    },
+    {
+      "question": "Compare the NASA final paper with the AI 221 proposal PDF. What is the difference between the two papers?",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which other file in the selected ZIP should I compare it with?"
+    },
+    {
+      "question": "Compare the NASA final paper. and the AI 221 proposal PDF.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which other file in the selected ZIP should I compare it with?"
+    },
+    {
+      "question": "Compare the AI 221 proposal and the NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which other file in the selected ZIP should I compare it with?"
+    },
+    {
+      "question": "compare PiVoxTEST-AI221/papers/AI221 Proposal.pdf and PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf - what are the main differences",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "The AI221 Proposal outlines a classical machine learning study for RUL prediction using the NASA C-MAPSS FD001 dataset. The NASA Final Paper presents a case study on remaining useful life prediction using the newer NASA N-CMAPSS DS02-006 dataset. The proposal focuses on the FD001 subset of C-MAPSS operating under a single condition and a single fault mode. The final paper utilizes the N-CMAPSS DS02-006 dataset, which introduces more realistic flight conditions and higher-frequency measurements."
+    },
+    {
+      "question": "Search the web for similar papers.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I found 3 public results. Which one should I open?"
+    },
+    {
+      "question": "Search the web for papers.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I found 3 public results. Which one should I open?"
+    },
+    {
+      "question": "similar to the NISA final paper",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know"
+    },
+    {
+      "question": "Search the web for papers similar to the topic of the NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I couldn’t match that document title. What is the exact title or public link?"
+    },
+    {
+      "question": "Look for archive documents that are similar to the topic of the NASA final paper.",
+      "origin": "microphone_transcript",
+      "status": "answered",
+      "answer": "The archive documents similar in topic to the NASA final paper include the AI 221 project proposal and project presentation slides, both of which focus on Remaining Useful Life (RUL) prediction for turbofan engines using NASA datasets."
+    },
+    {
+      "question": "Look for arXiv documents that are similar to the topic of the NASA final paper.",
+      "origin": "typed",
+      "status": "clarification",
+      "answer": "Which topic should I search on arXiv?"
+    },
+    {
+      "question": "Goodbye.",
+      "origin": "microphone_transcript",
+      "status": "farewell",
+      "answer": "Goodbye."
+    }
+  ],
+  "replay": [
+    {
+      "prompt": "What are the files in pbox-test-ai221b2.zip?",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 10
+    },
+    {
+      "prompt": "Give five references cited in the final paper.",
+      "status": "local",
+      "answer": "[1] A. Saxena, K. Goebel, D. Simon, and N. Eklund, “Damage propagation modeling for aircraft engine run-to-failure simulation,” inProceedings of the 1st International Conference on Prognostics and Health Manage- ment, 2008.\n\n[2] M. Arias Chao, C. Kulkarni, K. Goebel, and O. Fink, “Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics,” NASA Prognostics Data Repository, 2021.\n\n[3] PHM Society, “2021 PHM Conference Data Challenge,” 2021. [Online]. Available: https://data.phmsociety.org/ 2021-phm-conference-data-challenge/\n\n[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.\n\n[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 182
+    },
+    {
+      "prompt": "Search the internet for the Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life paper.",
+      "status": "local",
+      "answer": "[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016. I found a public link for this citation.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open public source · Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "url": "https://doi.org/10.1007/978-3-319-32025-0_14"
+        }
+      ],
+      "ms": 4176
+    },
+    {
+      "prompt": "It is the fourth paper in the reference list.",
+      "status": "local",
+      "answer": "[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "Search the internet for that paper and try to download it.",
+      "status": "local",
+      "answer": "I downloaded and verified the PDF for reference 4, Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "locator": "PDF download receipt",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [
+        "Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaini.pdf"
+      ],
+      "links": [
+        {
+          "title": "Open public source · Deep Convolutional Neural Network Based Regression Approach for Estimation of Remaining Useful Life",
+          "url": "https://oar.a-star.edu.sg/storage/r/r3zk8v8r78/dasfaa2016-014-final-v1.pdf"
+        }
+      ],
+      "ms": 9466
+    },
+    {
+      "prompt": "Create an infographic based on the NASA final paper.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ],
+      "links": [],
+      "ms": 233
+    },
+    {
+      "prompt": "Create a repository. entitled NASA and in my GitHub. and push that infographic there.",
+      "status": "local",
+      "answer": "I created the private repository fixture/NASA. I committed the infographic to fixture/NASA and verified index.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open index.html on GitHub",
+          "url": "https://github.com/fixture/NASA/blob/main/index.html"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Push the infographic to my GitHub create a repository. called NASA. and push it there.",
+      "status": "local",
+      "answer": "I created the private repository fixture/NASA. I committed the infographic to fixture/NASA and verified index.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open index.html on GitHub",
+          "url": "https://github.com/fixture/NASA/blob/main/index.html"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "What is the difference between rule FD001 and rule FD004?",
+      "status": "local",
+      "answer": "RUL_FD001.txt contains 100 numeric labels, with values from 7 to 145 and a mean of 75.52. RUL_FD004.txt contains 248 numeric labels, with values from 6 to 195 and a mean of 86.55.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/data/RUL_FD001.txt",
+          "locator": "count, range and mean over 100 labels",
+          "kind": "computed"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/data/RUL_FD004.txt",
+          "locator": "count, range and mean over 248 labels",
+          "kind": "computed"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 2
+    },
+    {
+      "prompt": "What is the difference between RULFD001 and RULFD004?",
+      "status": "local",
+      "answer": "RUL_FD001.txt contains 100 numeric labels, with values from 7 to 145 and a mean of 75.52. RUL_FD004.txt contains 248 numeric labels, with values from 6 to 195 and a mean of 86.55.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/data/RUL_FD001.txt",
+          "locator": "count, range and mean over 100 labels",
+          "kind": "computed"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/data/RUL_FD004.txt",
+          "locator": "count, range and mean over 248 labels",
+          "kind": "computed"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 2
+    },
+    {
+      "prompt": "How big is the CMap dataset?",
+      "status": "local",
+      "answer": "The selected ZIP has no raw C-MAPSS dataset file to measure. Its directory includes a separate N-CMAPSS dataset file.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 2
+    },
+    {
+      "prompt": "How big is the N-CMAPSS dataset?",
+      "status": "local",
+      "answer": "N-CMAPSS_DS02-006.h5 is 2,450,472,504 bytes uncompressed (2.45 GB).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "What is the biggest mean and standard deviation in the LOEO summary?",
+      "status": "local",
+      "answer": "MAE mean peaks at 18.98 for Naive Mean, Cycle-level. MAE std peaks at 3.589 for XGBoost, Window 3. RMSE mean peaks at 22.13 for Naive Mean, Cycle-level. RMSE std peaks at 4.251 for XGBoost, Window 3. The table shows each column maximum with its model and condition, including ties.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "locator": "CSV row 17",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "locator": "CSV row 7",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "locator": "CSV row 6",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "locator": "CSV row 14",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "locator": "CSV row 15",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "locator": "CSV row 16",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "locator": "CSV row 9",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+          "locator": "CSV row 13",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 2
+    },
+    {
+      "prompt": "Explain the LOEO significance tests results.",
+      "status": "local",
+      "answer": "The significance CSV lists 4 comparisons. It has 0 numeric p-values and 4 blank p-values. The file cannot establish statistical significance.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+          "locator": "CSV row 2",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+          "locator": "CSV row 3",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+          "locator": "CSV row 4",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+          "locator": "CSV row 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [
+        "loeo_significance_tests.csv"
+      ],
+      "links": [],
+      "ms": 2
+    },
+    {
+      "prompt": "Compare the AI 221 proposal and the NASA final paper.",
+      "status": "answered",
+      "answer": "The AI 221 proposal examines Remaining Useful Life prediction using the NASA C-MAPSS FD001 dataset with classical machine learning models evaluated across predictive, benchmark, and decision layers. The NASA final paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset focusing on held-out Unit 5. While the proposal outlines an initial plan using the C-MAPSS FD001 dataset and single-condition run-to-failure data, the final paper executes a cross-engine training setup on the N-CMAPSS DS02-006 dataset, demonstrating that XGBoost achieves the strongest performance with an MAE of 11.299 and an RMSE of 15.561.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 4",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 23726
+    },
+    {
+      "prompt": "Search the web for similar papers.",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026); Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks; Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 5591
+    },
+    {
+      "prompt": "Search the web for papers.",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026); Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks; Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 2342
+    },
+    {
+      "prompt": "Search the web for papers similar to the topic of the NASA final paper.",
+      "status": "answered",
+      "answer": "I found these related papers in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026); Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks; Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets (2023).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        },
+        {
+          "source": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        },
+        {
+          "source": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        },
+        {
+          "title": "Predicting Remaining Useful Life of Turbofan Engines on CMAPSS and N-CMAPSS using Deep Recurrent Neural Networks",
+          "url": "https://doi.org/10.31979/etd.cyfe-z4sj"
+        },
+        {
+          "title": "Explainable Data-Driven Method Combined with Bayesian Filtering for Remaining Useful Lifetime Prediction of Aircraft Engines Using NASA CMAPSS Datasets",
+          "url": "https://doi.org/10.3390/machines11020163"
+        }
+      ],
+      "ms": 5256
+    },
+    {
+      "prompt": "Look for arXiv documents that are similar to the topic of the NASA final paper.",
+      "status": "answered",
+      "answer": "I found 5 recent arXiv preprints on Remaining Useful Life Prediction, ordered by submission date. RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction (2026-11-26). Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks (2026-10-25). Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction (2026-10-01). Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction (2026-09-25). Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings (2026-09-25).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external"
+        },
+        {
+          "source": "Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external"
+        },
+        {
+          "source": "Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external"
+        },
+        {
+          "source": "Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external"
+        },
+        {
+          "source": "Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings",
+          "locator": "arXiv metadata and available abstract",
+          "kind": "external"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "RULix: A Synthetically Pretrained Foundation Model for Remaining Useful Life Prediction (2026-11-26)",
+          "url": "https://arxiv.org/abs/2611.36076v1"
+        },
+        {
+          "title": "Single-Cycle Battery Remaining Useful Life Prediction with Compressed Continuous Wavelet Features and Deep Neural Networks (2026-10-25)",
+          "url": "https://arxiv.org/abs/2610.34159v1"
+        },
+        {
+          "title": "Calibrating Prediction Timeliness Through Multi-Objective Hyperparameter Optimization for Remaining Useful Life Prediction (2026-10-01)",
+          "url": "https://arxiv.org/abs/2610.01530v1"
+        },
+        {
+          "title": "Modeling dependent degradation data considering inherent causal relationships for reliability analysis and remaining useful life prediction (2026-09-25)",
+          "url": "https://arxiv.org/abs/2609.31338v1"
+        },
+        {
+          "title": "Factorized axis convolutional gated recurrent unit with dynamic adaptive pooling for remaining useful life prediction of rolling bearings (2026-09-25)",
+          "url": "https://arxiv.org/abs/2609.30972v1"
+        }
+      ],
+      "ms": 636
+    }
+  ],
+  "replay_checks": {
+    "references_downloaded": 1,
+    "mock_github_calls": 2,
+    "archive_compare_phrasings": 4,
+    "label_file_lengths": [
+      100,
+      248
+    ],
+    "loeo_maximum_rows": 19,
+    "related_queries": 3,
+    "arxiv_results": 5
+  },
+  "deployed_smoke": {
+    "version": "0.10.30",
+    "settings_sources": 1,
+    "archive_members": 11,
+    "vector_lengths": [
+      100,
+      248
+    ],
+    "cmapss_separated_from_ncmapss": true,
+    "summary_maxima_rows": 19
+  }
+}

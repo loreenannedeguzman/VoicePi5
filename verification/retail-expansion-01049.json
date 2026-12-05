@@ -1,0 +1,324 @@
+{
+  "release": "0.10.49",
+  "pi_release": "3250f71d789ca64b",
+  "regression_tests_passed": 77,
+  "replay": {
+    "release": "0.10.49",
+    "url": "/retail/IFW6q0SFzyVTww8jX82pkbucLR-fNxuY",
+    "inventory_url": "/retail/4tSJ-zezbBPZdh59up9vfUp1SF2YuAPQ",
+    "actual_rerun_url": "/retail/TU4o66ldJDVTpPHysN8qmCO538fmMela",
+    "original_dashboard_refresh": "2026-12-05T01:40:18+08:00",
+    "reused": true,
+    "inventory_phases": [],
+    "expansion_phases": [],
+    "workbook_matches": 1116,
+    "unmatched": 718,
+    "checks": [
+      {
+        "product": "Vaporesso Banana Pod 4ml",
+        "sources": [
+          {
+            "workbook": "ME4 Documents.zip/7-11_Store_Inventory_v2_no_circular_refs.xlsx",
+            "sheet": "Inventory",
+            "sku": "SE7-TOE--1408",
+            "price_cell": "H1409",
+            "stock_cells": [
+              "K1409",
+              "L1409"
+            ]
+          },
+          {
+            "workbook": "ME4 Documents.zip/Mighty_Mart_Inventory.xlsx",
+            "sheet": "Inventory",
+            "sku": "MM-T&-1103",
+            "price_cell": "H1104",
+            "stock_cells": [
+              "M1104"
+            ]
+          }
+        ]
+      },
+      {
+        "product": "Coca-Cola Can 330ml",
+        "sources": [
+          {
+            "workbook": "ME4 Documents.zip/7-11_Store_Inventory_v2_no_circular_refs.xlsx",
+            "sheet": "Inventory",
+            "sku": "SE7-BESO-0001",
+            "price_cell": "H2",
+            "stock_cells": [
+              "K2",
+              "L2"
+            ]
+          },
+          {
+            "workbook": "ME4 Documents.zip/Mighty_Mart_Inventory.xlsx",
+            "sheet": "Inventory",
+            "sku": "MM-B-0855",
+            "price_cell": "H856",
+            "stock_cells": [
+              "M856"
+            ]
+          }
+        ]
+      },
+      {
+        "product": "7-Eleven Kitchen Sizzling 4 pcs",
+        "sources": [
+          {
+            "workbook": "ME4 Documents.zip/7-11_Store_Inventory_v2_no_circular_refs.xlsx",
+            "sheet": "Inventory",
+            "sku": "SE7-HODI-1555",
+            "price_cell": "H1556",
+            "stock_cells": [
+              "K1556",
+              "L1556"
+            ]
+          },
+          {
+            "workbook": "ME4 Documents.zip/Mighty_Mart_Inventory.xlsx",
+            "sheet": "Inventory",
+            "sku": "MM-HF-0450",
+            "price_cell": "H451",
+            "stock_cells": [
+              "M451"
+            ]
+          }
+        ]
+      }
+    ],
+    "islands": {
+      "Visayas": 26,
+      "Mindanao": 14,
+      "Luzon": 48
+    },
+    "regions": {
+      "Central Visayas": 5,
+      "Northern Mindanao": 7,
+      "Eastern Visayas": 9,
+      "Western Visayas": 12,
+      "Metro Manila": 9,
+      "Davao": 6,
+      "Ilocos": 13,
+      "CALABARZON": 10,
+      "Bicol": 8,
+      "Central Luzon": 8,
+      "SOCCSKSARGEN": 1
+    },
+    "formats": {
+      "Flagship": {
+        "count": 13,
+        "area": 220,
+        "staff": 13,
+        "hours": 24
+      },
+      "Standard": {
+        "count": 49,
+        "area": 120,
+        "staff": 12,
+        "hours": 24
+      },
+      "Compact": {
+        "count": 22,
+        "area": 85.0,
+        "staff": 13.5,
+        "hours": 24.0
+      },
+      "Kiosk": {
+        "count": 4,
+        "area": 45.0,
+        "staff": 10.5,
+        "hours": 16.0
+      }
+    },
+    "distribution_centers": {
+      "DC Mindanao – Davao City": 30,
+      "DC Visayas – Mandaue, Cebu": 36,
+      "DC Luzon – Santa Rosa, Laguna": 22
+    },
+    "hours": {
+      "24": 64,
+      "16.0": 17,
+      "20.0": 7
+    },
+    "costs": {
+      "offers": {
+        "electricity": {
+          "label": "Meralco General Service B generation charge",
+          "source": "Meralco rate schedule, page 1",
+          "value": 10.6349,
+          "unit": "PHP/kWh",
+          "period": "November 2026",
+          "url": "https://www.meralco.com.ph/uploads/documents/regulatory/rates/11-2026-Rate-Schedule-v2.pdf?v=1795059589#page=1",
+          "scope": "One commercial bill component in the Meralco service area. Demand, delivery, fixed charges and taxes may apply separately.",
+          "checked_at": "2026-12-05T01:41:34+08:00",
+          "status": "Verified"
+        },
+        "labor": {
+          "label": "NCR small retail establishments wage reference",
+          "source": "NWPC, Wage Order NCR-28",
+          "value": 718.0,
+          "unit": "PHP per paid day",
+          "period": "Effective 26 September 2026",
+          "url": "https://nwpc.dole.gov.ph/ncr/",
+          "scope": "Published NCR tier for service or retail establishments with up to 15 workers. Confirm applicable coverage and employer costs separately.",
+          "checked_at": "2026-12-05T01:41:34+08:00",
+          "status": "Verified"
+        }
+      },
+      "checked_at": "2026-12-05T01:41:34+08:00"
+    },
+    "price_checked_pairs": 201,
+    "price_exact": 2,
+    "price_approximate": 6,
+    "download_checks": {
+      "directory": true,
+      "workbook-1": true,
+      "workbook-2": true
+    },
+    "answer": "I built an expansion dashboard using 88 fictional branch profiles. The directory lists Luzon 48, Visayas 26, Mindanao 14, with 64 stores open 24 hours and 3 assigned distribution centres. Use Ilocos as a footprint comparison point, then collect local demand, traffic, sales, rent, competition, and transport data before ranking sites. I reused the prior inventory comparison after verifying both workbook fingerprints. Snacks has 107 unmatched inventory rows, a starting point for checking assortment differences. The dashboard shows store formats, staffing, operating hours and centre assignments. Its scenario costs use editable assumptions. I read 1,555 product rows from 7-Eleven Convenience Store and 1,395 product rows from Mighty Mart and found 1,116 unique workbook matches. 718 rows are unmatched or uncertain. The workbook inventories are simulated. The largest absolute workbook price gap was Vaporesso Banana Pod 4ml, at 26.99 pesos per recorded pack. Tobacco & Vape had the largest average absolute gap, 9.13 pesos across 26 pairs. ShopMetro provided 2 exact-specification prices and 6 approximate references. 1,114 workbook matches lack a verified exact public price. Among workbook prices with an exact reference, 0 were above and 4 were below it. I checked 3 paired products against their source price and stock cells."
+  },
+  "live_refresh": {
+    "market_checked_at": "2026-12-05T01:44:08+08:00",
+    "operating_costs": {
+      "offers": {
+        "electricity": {
+          "label": "Meralco General Service B generation charge",
+          "source": "Meralco rate schedule, page 1",
+          "value": 10.6349,
+          "unit": "PHP/kWh",
+          "period": "November 2026",
+          "url": "https://www.meralco.com.ph/uploads/documents/regulatory/rates/11-2026-Rate-Schedule-v2.pdf?v=1795059589#page=1",
+          "scope": "One commercial bill component in the Meralco service area. Demand, delivery, fixed charges and taxes may apply separately.",
+          "checked_at": "2026-12-05T01:44:08+08:00",
+          "status": "Verified"
+        },
+        "labor": {
+          "label": "NCR small retail establishments wage reference",
+          "source": "NWPC, Wage Order NCR-28",
+          "value": 718.0,
+          "unit": "PHP per paid day",
+          "period": "Effective 26 September 2026",
+          "url": "https://nwpc.dole.gov.ph/ncr/",
+          "scope": "Published NCR tier for service or retail establishments with up to 15 workers. Confirm applicable coverage and employer costs separately.",
+          "checked_at": "2026-12-05T01:44:08+08:00",
+          "status": "Verified"
+        }
+      },
+      "checked_at": "2026-12-05T01:44:08+08:00"
+    },
+    "exact": 2,
+    "approximate": 6
+  },
+  "browser_verification": {
+    "inventory": "Sprite search and exact-price, category and retailer filters. Compared workbook prices PHP 50.71 and PHP 48.20 with ShopMetro PHP 67.00. Verified a new market-check timestamp.",
+    "expansion": "Ilocos filter returned 13 profiles. Beverages filter returned 84 unmatched 7-Eleven records and 20 unmatched Mighty Mart records. A browser refresh updated both price and cost timestamps.",
+    "scenario_baseline": {
+      "area_m2": 240,
+      "energy_kwh": 6048,
+      "format": "Standard",
+      "monthly_payroll_electricity_php": 589920,
+      "staff_per_store": 12,
+      "stores": 2
+    },
+    "scenario_alternative": {
+      "area_m2": 135,
+      "energy_kwh": 2268,
+      "format": "Kiosk",
+      "monthly_payroll_electricity_php": 533220,
+      "staff_per_store": 8,
+      "stores": 3
+    }
+  },
+  "live_rerun": {
+    "date": "2026-12-05",
+    "timezone": "Asia/Manila",
+    "status": "passed",
+    "inventory": {
+      "turn_id": "kROm4N5XVxlXvPz-NDPbiUaR7PIfAkfo",
+      "report_sha256": "6ffb98a3280640ab9a3a260568e8587b6f74cf053eb5ea56611aa6b313def0f7",
+      "inventory_rows": {
+        "7-Eleven": 1555,
+        "Mighty Mart": 1395
+      },
+      "matched_pairs": 1116,
+      "unmatched_or_uncertain_rows": 718,
+      "pairs_checked_against_workbook_cells": 3,
+      "exact_public_references": 2,
+      "approximate_public_references": 6,
+      "initial_price_check": "2026-12-05T01:50:51+08:00",
+      "owner_price_refresh": "2026-12-05T01:52:07+08:00",
+      "summary_audio_served": true
+    },
+    "expansion": {
+      "turn_id": "B_tYhF_ocoYK8RbXk5g38wEp4BOazGzA",
+      "report_sha256": "a8eb6e9d4ac3d2455aee40dd4b7d78f47aab1bdf2aca40c12686d559b58b4f3c",
+      "reused_identical_inventory_comparison": true,
+      "both_workbook_fingerprints_verified": true,
+      "branch_directory_fingerprint_verified": true,
+      "fictional_branch_profiles_by_island": {
+        "Visayas": 26,
+        "Mindanao": 14,
+        "Luzon": 48
+      },
+      "browser_filters": {
+        "region": "Ilocos",
+        "branch_profiles": 13,
+        "category": "Beverages"
+      },
+      "browser_scenarios": [
+        {
+          "area_m2": 240,
+          "energy_kwh": 6048,
+          "format": "Standard",
+          "monthly_payroll_electricity_php": 589920,
+          "staff_per_store": 12,
+          "stores": 2
+        },
+        {
+          "area_m2": 135,
+          "energy_kwh": 2268,
+          "format": "Kiosk",
+          "monthly_payroll_electricity_php": 533220,
+          "staff_per_store": 8,
+          "stores": 3
+        }
+      ],
+      "initial_price_check": "2026-12-05T01:52:42+08:00",
+      "verification_browser_price_refresh": "2026-12-05T01:58:45+08:00",
+      "verification_browser_operating_cost_refresh": "2026-12-05T01:58:45+08:00",
+      "public_operating_cost_status": {
+        "electricity": "Verified",
+        "labor": "Verified"
+      },
+      "summary_audio_served": true
+    },
+    "cleanup": {
+      "dashboards_removed": 2,
+      "files_removed": 4,
+      "previous_dashboard_links_unavailable": 2,
+      "source_zip_digest_preserved": true
+    },
+    "ready_for_next_test": {
+      "health": {
+        "ok": true,
+        "name": "VoicePi",
+        "version": "0.10.49"
+      },
+      "benchmark_adapter_healthy": true,
+      "service_checks": {
+        "hermes": true,
+        "gemini_configured": true,
+        "ocr": true,
+        "semantic_configured": true,
+        "mail_configured": true
+      },
+      "dashboard_assets_available": true,
+      "selected_source": "ME4 Documents.zip",
+      "source_files": 6,
+      "laptop_tunnel_browser_verified": true,
+      "fresh_conversation": true,
+      "microphone_state": "Stopped"
+    }
+  }
+}

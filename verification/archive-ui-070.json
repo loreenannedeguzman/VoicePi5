@@ -1,0 +1,90 @@
+{
+  "version": "0.7.0",
+  "pi_release": "b4def78253662f1b",
+  "windows_tests": 25,
+  "raspberry_pi_tests": 25,
+  "archive": {
+    "filename": "PiVoxTEST-AI221-v2.zip",
+    "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+    "archive_bytes": 1387418733,
+    "download_mode": "byte_ranges",
+    "downloaded_bytes": 9374881,
+    "sha256": "",
+    "extracted_members": [
+      "PiVoxTEST-AI221/INDEX.md",
+      "PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+      "PiVoxTEST-AI221/data/RUL_FD001.txt",
+      "PiVoxTEST-AI221/data/RUL_FD004.txt",
+      "PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+      "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+      "PiVoxTEST-AI221/results/loeo_all_results.csv",
+      "PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+      "PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+      "PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx"
+    ],
+    "issues": [
+      {
+        "member": "PiVoxTEST-AI221/data/N-CMAPSS/N-CMAPSS_DS02-006.h5",
+        "reason": "unsupported format or member size limit"
+      }
+    ]
+  },
+  "public_summary": {
+    "status": "answered",
+    "answer": "The N-CMAPSS project investigates Remaining Useful Life (RUL) prediction for turbofan engines using the NASA N-CMAPSS DS02-006 dataset, focusing on held-out Unit 5 while training on other development engines. A verified result on held-out Unit 5 shows that XGBoost achieves MAE = 11.299, RMSE = 15.561, R2 = 0.633, an asymmetric score of 252.056, and the lowest maintenance decision cost of 13.",
+    "error": "",
+    "elapsed_seconds": 11.03,
+    "stages": [
+      "reading_archive",
+      "started",
+      "verifying",
+      "completed"
+    ],
+    "archive_download_mode": "byte_ranges",
+    "citations": [
+      {
+        "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "locator": "page 1",
+        "quotes": [
+          "This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. The study focuses on one held-out engine, Unit 5, while using the other development engines for training."
+        ]
+      },
+      {
+        "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "locator": "page 4",
+        "quotes": [
+          "XGBoost 11.299 15.561 0.633 252.056 20 3 1 65 13"
+        ]
+      }
+    ]
+  },
+  "browser": {
+    "browser": "Chromium on Pi with fake microphone",
+    "displayed_greeting": "Hi, what’s on your mind today?",
+    "fallback_cues_dispatched": [
+      "Hi, what’s on your mind today?",
+      "Goodbye."
+    ],
+    "gemini_tts_fixture_status": 429,
+    "microphone_track_released": true,
+    "websocket_closed_by_browser": true,
+    "stopped_page_retains_conversation": true,
+    "female_fallback_selected": "Microsoft Zira",
+    "only_four_indicator_states": true,
+    "settings_keeps_upload_without_permissions": true
+  },
+  "live_tts": {
+    "configured_voice": "Aoede",
+    "cues": {
+      "welcome": {
+        "status": 503,
+        "message": "Gemini speech HTTP 429"
+      },
+      "farewell": {
+        "status": 503,
+        "message": "Gemini speech HTTP 429"
+      }
+    }
+  },
+  "personal_gmail_used_for_live_retest": false
+}

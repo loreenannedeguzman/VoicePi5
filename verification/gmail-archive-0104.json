@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-03",
+  "version": "0.10.4",
+  "pi_release": "580eab5091c3b4b9",
+  "unit_tests": {
+    "pi": 37,
+    "windows": 37
+  },
+  "original_source_steps": {
+    "began_at": "2026-12-03T08:33:18.584549+08:00",
+    "route": {
+      "gmail": true,
+      "archive": true,
+      "requires_full": false,
+      "subject": "zip file"
+    },
+    "saved_archives_before": [],
+    "matching_persisted_turns": 0,
+    "stage": "complete",
+    "gmail_connected": true,
+    "gmail_exact_matches": 1,
+    "github_candidate_count": 1,
+    "gmail_elapsed_seconds": 7.31,
+    "archive": {
+      "filename": "PiVoxTEST-AI221-v2.zip",
+      "url": "https://github.com/loreenannedeguzman/PiVoxTEST/releases/download/ai221-v2/PiVoxTEST-AI221-v2.zip",
+      "download_mode": "byte_ranges",
+      "downloaded_bytes": 9374881,
+      "archive_bytes": 1387418733,
+      "extracted_members": [
+        "PiVoxTEST-AI221/INDEX.md",
+        "PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+        "PiVoxTEST-AI221/data/RUL_FD001.txt",
+        "PiVoxTEST-AI221/data/RUL_FD004.txt",
+        "PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+        "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "PiVoxTEST-AI221/results/loeo_all_results.csv",
+        "PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+        "PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+        "PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx"
+      ],
+      "issues": [
+        {
+          "member": "PiVoxTEST-AI221/data/N-CMAPSS/N-CMAPSS_DS02-006.h5",
+          "reason": "unsupported format or member size limit"
+        }
+      ]
+    },
+    "members_in_evidence": [
+      "PiVoxTEST-AI221/INDEX.md",
+      "PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+      "PiVoxTEST-AI221/data/RUL_FD001.txt",
+      "PiVoxTEST-AI221/data/RUL_FD004.txt",
+      "PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+      "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+      "PiVoxTEST-AI221/results/loeo_all_results.csv",
+      "PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+      "PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+      "PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx"
+    ],
+    "archive_elapsed_seconds": 7.19,
+    "saved_archives_after": []
+  },
+  "live_preview_replay": {
+    "stage": "complete",
+    "checks": {
+      "exact_owner_route": {
+        "passed": true,
+        "requires_full_download": true,
+        "preview_remains_available": true
+      },
+      "clean_cache_before": {
+        "passed": true
+      },
+      "live_gmail_preview": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "NASA_FINAL_PAPER.pdf"
+        ],
+        "answer_chars": 623,
+        "elapsed_seconds": 13.85,
+        "method": "extractive",
+        "members": 10,
+        "downloaded_bytes": 9374881,
+        "archive_members": [
+          "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf"
+        ]
+      },
+      "clean_cache_after": {
+        "passed": true
+      }
+    }
+  },
+  "full_download_verification": "The end-to-end fixture verified original ZIP and dataset storage and a cited fallback after a forced model deadline. The live preview left the archive store empty for a fresh full download."
+}

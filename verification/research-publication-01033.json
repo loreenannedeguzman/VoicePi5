@@ -1,0 +1,525 @@
+{
+  "version": "0.10.33",
+  "date": "2026-12-04",
+  "pi_release": "5e210ed1870be369",
+  "pi_tests": 60,
+  "replay_mode": "Saved microphone transcripts with real archive and public research. GitHub readback was live. Writes were simulated.",
+  "receipts": {
+    "original": 1600,
+    "repository_pdf_probe": 1599,
+    "transcript_replay": 1612,
+    "final_unit_suite": 1625,
+    "final_bibliography_replay": 1626,
+    "final_activation": 1627,
+    "deployed_browser_api": 1628
+  },
+  "repository_pdf_probe": [
+    "202 text/html; charset=UTF-8 0 https://escholarship.org/content/qt5ns8r3fs/qt5ns8r3fs.pdf?t=pihyfp",
+    "202 text/html; charset=UTF-8 0 https://escholarship.org/content/qt5ns8r3fs/qt5ns8r3fs_noSplash_7d463f0d432194b63917f89e056f2644.pdf"
+  ],
+  "owner_live_before": [
+    {
+      "question": "Find the references of the paper that can be downloaded from the internet.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I couldn’t match that document title. What is the exact title or public link?"
+    },
+    {
+      "question": "Try to download that repository PDF.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know"
+    },
+    {
+      "question": "Compare the NASA final paper with recently published paper similar to it in topic.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "Which other file in the selected ZIP should I compare it with?"
+    },
+    {
+      "question": "Generate an infographic about the comparison of the local paper and the external published paper.",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf."
+    },
+    {
+      "question": "in the repository NASA in my GitHub push this infographic",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "What should I call the repository for the infographic on loreenannedeguzman’s GitHub account?"
+    },
+    {
+      "question": "Call it NASA 2.",
+      "origin": "microphone_transcript",
+      "status": "clarification",
+      "answer": "I didn’t catch what you wanted me to do. Could you rephrase the request?"
+    }
+  ],
+  "live_github_read": {
+    "repository": "loreenannedeguzman/NASA",
+    "private": true,
+    "branch": "main",
+    "index_blob_sha": "3516b8f44aa3ab8ed2f8e5a798e68d54332ac47f",
+    "method": "GET"
+  },
+  "replay_summary": {
+    "archive_members": 11,
+    "bibliography_entries_checked": 5,
+    "repository_pdf_saved": false,
+    "comparison_chart_verified": true,
+    "csv_chart_rows": 96,
+    "csv_chart_groups": 16,
+    "github_readback": "33b05666fc6a872f32af2aa2047f7d9a426183dc",
+    "github_mock_publishes": 3,
+    "github_mock_creates": 0
+  },
+  "replay_turns": [
+    {
+      "prompt": "What are the files? inside pivox-test-ai221b.zip",
+      "status": "local",
+      "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip",
+          "locator": "ZIP member directory",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 10
+    },
+    {
+      "prompt": "Read the NASA final paper abstract.",
+      "status": "answered",
+      "answer": "Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure. Although RUL models are commonly evaluated using regression metrics such as mean absolute error (MAE) and root mean squared error (RMSE), practical maintenance settings also require attention to asymmetric prognostic risk and threshold-based maintenance decisions. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. The study focuses on one held-out engine, Unit 5, while using the other development engines for training. High-frequency sensor observations are aggregated into cycle-level features to create an interpretable tabular learning problem suitable for classical regression models. Ridge Regression, Random Forest, and XGBoost are compared against a naive mean baseline using predictive accuracy, asymmetric RUL scoring, residual analysis by degradation phase, feature diagnostics, and a decision-aware maintenance cost layer. Results show that XGBoost achieves the strongest overall performance among the tested models, with MAE = 11.299, RMSE = 15.561,R 2 = 0.633, and the lowest maintenance decision cost. Diagnostic analyses show that measured and virtual sensor summaries carry most of the predictive information, while operating-condition variables alone are insufficient for accurate RUL prediction. The study provides a transparent and rigorous classical machine learning baseline for RUL estimation on N-CMAPSS while avoiding claims of leaderboard-level or deployment-ready performance.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 181
+    },
+    {
+      "prompt": "Who are the authors of the NASA final paper?",
+      "status": "answered",
+      "answer": "The authors of the NASA final paper are Xela Ubalde and Loreen de Guzman.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 6350
+    },
+    {
+      "prompt": "Find the references of the paper that can be downloaded from the internet.",
+      "status": "local",
+      "answer": "I checked 5 of the 8 references and verified 1 public PDFs.\n\n1. Damage propagation modeling for aircraft engine run-to-failure simulation — No public PDF verified.\n2. Aircraft Engine Run-to-Failure Dataset under Real Flight Conditions for Prognostics and Diagnostics — PDF verified.\n3. 2021 PHM Conference Data Challenge — Public link found, PDF unverified.\n4. Deep convolutional neural network based regression approach for estimation of remaining useful life — No public PDF verified.\n5. Remaining useful life estimation in prognostics using deep convolution neural networks — Public link found, PDF unverified.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Reference 2 · PDF verified",
+          "url": "https://mdpi-res.com/d_attachment/data/data-06-00005/article_deploy/data-06-00005.pdf"
+        },
+        {
+          "title": "Reference 3 · Public link found, PDF unverified",
+          "url": "https://data.phmsociety.org/2021-phm-conference-data-challenge/"
+        },
+        {
+          "title": "Reference 5 · Public link found, PDF unverified",
+          "url": "https://escholarship.org/content/qt5ns8r3fs/qt5ns8r3fs.pdf?t=pihyfp"
+        }
+      ],
+      "ms": 15185
+    },
+    {
+      "prompt": "Give five references of the NASA final paper.",
+      "status": "local",
+      "answer": "[1] A. Saxena, K. Goebel, D. Simon, and N. Eklund, “Damage propagation modeling for aircraft engine run-to-failure simulation,” inProceedings of the 1st International Conference on Prognostics and Health Manage- ment, 2008.\n\n[2] M. Arias Chao, C. Kulkarni, K. Goebel, and O. Fink, “Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics,” NASA Prognostics Data Repository, 2021.\n\n[3] PHM Society, “2021 PHM Conference Data Challenge,” 2021. [Online]. Available: https://data.phmsociety.org/ 2021-phm-conference-data-challenge/\n\n[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.\n\n[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [],
+      "ms": 173
+    },
+    {
+      "prompt": "Search for the fifth one in the internet. And then download it if you find it.",
+      "status": "unknown",
+      "answer": "[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018. I found a repository PDF link. The Pi couldn’t save a verified copy. You can open it in your browser, download it there, and attach it here for analysis.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the repository PDF in your browser",
+          "url": "https://escholarship.org/content/qt5ns8r3fs/qt5ns8r3fs.pdf?t=pihyfp"
+        }
+      ],
+      "ms": 10393
+    },
+    {
+      "prompt": "Try to download that repository PDF.",
+      "status": "unknown",
+      "answer": "[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018. I found a repository PDF link. The Pi couldn’t save a verified copy. You can open it in your browser, download it there, and attach it here for analysis.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open the repository PDF in your browser",
+          "url": "https://escholarship.org/content/qt5ns8r3fs/qt5ns8r3fs.pdf?t=pihyfp"
+        }
+      ],
+      "ms": 9341
+    },
+    {
+      "prompt": "Compare the NASA final paper with recently published paper similar to it in topic.",
+      "status": "answered",
+      "answer": "The local paper uses the NASA N-CMAPSS DS02-006 dataset, whereas the public paper by Tezcan and Kuscu uses the classical NASA CMAPSS FD001 simulation dataset. The local paper aggregates high-frequency observations into 128 cycle-level features using summary statistics across operating conditions, measured sensors, and virtual sensors, whereas the public paper applies a piecewise linear degradation labelling scheme capped at 125 cycles on normalised feature vectors. The local paper evaluates models including Ridge Regression, Random Forest, and XGBoost using MAE, RMSE, R2, asymmetric RUL scoring, and maintenance decision costs, finding XGBoost to perform best (MAE = 11.299, RMSE = 15.561, R2 = 0.633). The public paper evaluates Linear Regression, Random Forest, and Gradient Boosting, finding Random Forest to deliver the strongest results (RMSE = 17.09, MAE = 12.10, R2 = 0.818).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 2",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 16560
+    },
+    {
+      "prompt": "Find a paper in the internet that is similar to the NASA final paper.",
+      "status": "answered",
+      "answer": "I found a related paper in the literature index. Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset (2026).",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "Crossref bibliographic metadata",
+          "kind": "external",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://doi.org/10.3390/engproc2026150075"
+        }
+      ],
+      "ms": 2428
+    },
+    {
+      "prompt": "Generate an infographic about the comparison of the local paper and the external published paper.",
+      "status": "local",
+      "answer": "I created an infographic comparing the local and public studies, with evidence from both.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "artifacts": [
+        "Study comparison.html"
+      ],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 20663
+    },
+    {
+      "prompt": "The infographic should show a comparison between the NASA final paper and the external paper that you found from the internet.",
+      "status": "local",
+      "answer": "I created an infographic comparing the local and public studies, with evidence from both.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "kind": "document"
+        },
+        {
+          "source": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "locator": "page 1",
+          "kind": "external",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "artifacts": [
+        "Study comparison.html"
+      ],
+      "links": [
+        {
+          "title": "Predictive Maintenance via Remaining Useful Life Estimation in Jet Engine Systems: A Comparative Analysis of Machine Learning Approaches Using the NASA CMAPSS Dataset",
+          "url": "https://mdpi-res.com/d_attachment/engproc/engproc-150-00075/article_deploy/engproc-150-00075.pdf"
+        }
+      ],
+      "ms": 10748
+    },
+    {
+      "prompt": "Create an infographic based on all the results of the LOEO.",
+      "status": "local",
+      "answer": "I created the results infographic. The CSV contains 96 rows across 16 model-condition groups. Window 10 · Ridge has the lowest mean RMSE, 12.02, over 6 rows.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/results/loeo_all_results.csv",
+          "locator": "RMSE grouped by model and condition across 96 CSV rows",
+          "kind": "computed"
+        }
+      ],
+      "artifacts": [
+        "Results infographic.html"
+      ],
+      "links": [],
+      "ms": 4
+    },
+    {
+      "prompt": "in the repository NASA in my GitHub push this infographic",
+      "status": "local",
+      "answer": "I committed the infographic to loreenannedeguzman/NASA and verified results-infographic-562fe86463c3.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open results-infographic-562fe86463c3.html on GitHub",
+          "url": "https://github.com/loreenannedeguzman/NASA/blob/main/results-infographic-562fe86463c3.html"
+        }
+      ],
+      "ms": 2
+    },
+    {
+      "prompt": "Just push this new infographic. In the same repository.",
+      "status": "local",
+      "answer": "I committed the infographic to loreenannedeguzman/NASA and verified results-infographic-562fe86463c3.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open results-infographic-562fe86463c3.html on GitHub",
+          "url": "https://github.com/loreenannedeguzman/NASA/blob/main/results-infographic-562fe86463c3.html"
+        }
+      ],
+      "ms": 1
+    },
+    {
+      "prompt": "Post the infographic to our repository in my GitHub.",
+      "status": "clarification",
+      "answer": "Which repository on loreenannedeguzman’s GitHub account should receive the infographic? Give its name, or explicitly ask me to create a new private repository.",
+      "sources": [],
+      "artifacts": [],
+      "links": [],
+      "ms": 1
+    },
+    {
+      "prompt": "Call it NASA 2.",
+      "status": "local",
+      "answer": "I committed the infographic to loreenannedeguzman/NASA2 and verified results-infographic-562fe86463c3.html.",
+      "sources": [],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Open results-infographic-562fe86463c3.html on GitHub",
+          "url": "https://github.com/loreenannedeguzman/NASA2/blob/main/results-infographic-562fe86463c3.html"
+        }
+      ],
+      "ms": 1
+    }
+  ],
+  "final_bibliography_replay": [
+    {
+      "prompt": "Find the references of the paper that can be downloaded from the internet.",
+      "status": "local",
+      "answer": "I checked 8 of the 8 references and verified 1 public PDF.\n\n1. Damage propagation modeling for aircraft engine run-to-failure simulation — Public link found, PDF unverified.\n2. Aircraft Engine Run-to-Failure Dataset under Real Flight Conditions for Prognostics and Diagnostics — PDF verified.\n3. 2021 PHM Conference Data Challenge — Public link found, PDF unverified.\n4. Deep convolutional neural network based regression approach for estimation of remaining useful life — No public PDF verified.\n5. Remaining useful life estimation in prognostics using deep convolution neural networks — No public PDF verified.\n6. Long Short-Term Memory Network for Remaining Useful Life estimation — Public link found, PDF unverified.\n7. Potential, challenges and future directions for deep learning in prognostics and health management applications — Public link found, PDF unverified.\n8. Remaining useful life estimation using the NASA N- CMAPSS dataset — No public PDF verified.",
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5",
+          "kind": "document"
+        }
+      ],
+      "artifacts": [],
+      "links": [
+        {
+          "title": "Reference 1 · Public link found, PDF unverified",
+          "url": "https://doi.org/10.1109/phm.2008.4711414"
+        },
+        {
+          "title": "Reference 2 · PDF verified",
+          "url": "https://mdpi-res.com/d_attachment/data/data-06-00005/article_deploy/data-06-00005.pdf"
+        },
+        {
+          "title": "Reference 3 · Public link found, PDF unverified",
+          "url": "https://data.phmsociety.org/2021-phm-conference-data-challenge/"
+        },
+        {
+          "title": "Reference 6 · Public link found, PDF unverified",
+          "url": "https://doi.org/10.1109/icphm.2017.7998311"
+        },
+        {
+          "title": "Reference 7 · Public link found, PDF unverified",
+          "url": "https://doi.org/10.1016/j.engappai.2020.103678"
+        }
+      ],
+      "ms": 14414
+    },
+    {
+      "references_checked": 8,
+      "verified_pdfs": 1
+    }
+  ],
+  "deployed_smoke": [
+    {
+      "version": "0.10.33",
+      "settings_sources": 1,
+      "archive_members": 11,
+      "chart_rows": 96,
+      "chart_groups": 16,
+      "chart_preview": true,
+      "chart_sha256": "562fe86463c335e1aafcbedb5e0814b644c1d85445f999091ea229a7d9a064fd",
+      "slide_evidence_scope_checked": true,
+      "benchmark_adapter": true
+    },
+    {
+      "comparison_preview": true,
+      "comparison_evidence_kinds": [
+        "document",
+        "external"
+      ]
+    }
+  ],
+  "browser_health": "http://127.0.0.1:18797/health confirmed 0.10.33"
+}

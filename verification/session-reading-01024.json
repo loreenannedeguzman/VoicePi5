@@ -1,0 +1,285 @@
+{
+  "version": "0.10.24",
+  "pi_release": "6f2d14e7924d7624",
+  "health": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.24"
+  },
+  "benchmark_adapter": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.24"
+  },
+  "unit_tests_passed": 56,
+  "owner_receipts": [
+    {
+      "question": "what are the two cities and two loves discussed in magnifica humanitas",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "The two loves are the love of God and neighbor, and the exclusive love of self. The two cities are the earthly city and the heavenly city."
+    },
+    {
+      "question": "what is the song of hope",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "The song of hope is the Magnificat."
+    },
+    {
+      "question": "provide a schema for explaining the document",
+      "origin": "typed",
+      "status": "unknown",
+      "answer": "I don't know"
+    },
+    {
+      "question": "provide a schema for explaining magnifica humanitas",
+      "origin": "typed",
+      "status": "unknown",
+      "answer": "I don't know"
+    },
+    {
+      "question": "what are the two biblical images used?",
+      "origin": "typed",
+      "status": "unknown",
+      "answer": "I don't know"
+    }
+  ],
+  "original_pdf": {
+    "sha256": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+    "bytes": 1796742,
+    "passages": 47
+  },
+  "pdf_questions": [
+    {
+      "prompt": "what are the two biblical images used?",
+      "status": "answered",
+      "answer": "The two biblical images used are the construction of the Tower of Babel and the rebuilding of the walls of Jerusalem.",
+      "evidence": [
+        {
+          "locator": "page 4",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "Two biblical images\n\n      7. In order to answer these questions and discern how to navigate responsibly the era of AI, I would like to bring to mind two\n      scenes from the Bible: the construction of the Tower of Babel (cf. Gen 1119) and the rebuilding of the walls of Jerusalem (cf. Neh\n      26."
+          ]
+        }
+      ],
+      "coverage": null,
+      "elapsed_ms": 14881
+    },
+    {
+      "prompt": "provide a schema for explaining the document",
+      "status": "answered",
+      "answer": "Introduction (page 2)\n\nChapter One · A DYNAMIC APPROACH FAITHFUL TO THE GOSPEL (page 5)\nIndeed, in each era the res novae require that this teaching address historical questions in the light of revealed Truth.\n\nChapter Two · FOUNDATIONS AND PRINCIPLES OF THE SOCIAL DOCTRINE OF THE CHURCH (page 11)\nThe Social Doctrine of the Church is a living reality, in dialogue with history, cultures and sciences.\n\nChapter Three · TECHNOLOGY AND DOMINANCE. THE GRANDEUR OF HUMANITY IN LIGHT OF THE PROMISES OF AI (page 17)\nHaving recalled the principles that shine a light on Social Doctrine, I would now like to focus on certain challenges that profoundly shape our way of living today.\n\nChapter Four · SAFEGUARDING HUMANITY AT A TIME OF TRANSFORMATION. TRUTH, WORK, FREEDOM (page 23)\nWhen languages and tools change, so do everyday actions and social relationships.\n\nChapter Five · THE CULTURE OF POWER AND THE CIVILIZATION OF LOVE (page 31)\nHaving considered how AI is transforming certain aspects of life and society, in particular the serious implications for human dignity, we must now turn our attention to the yet more tragic issue of war.\n\nConclusion (page 37)\n“Let each builder choose with care how to buildˮ (1 Cor 310.",
+      "evidence": [
+        {
+          "locator": "page 2",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "INTRODUCTION"
+          ]
+        },
+        {
+          "locator": "page 5",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER ONE\nA DYNAMIC APPROACH FAITHFUL TO THE GOSPEL",
+            "Indeed, in each era the res novae require that this teaching address historical questions in the light of revealed Truth."
+          ]
+        },
+        {
+          "locator": "page 11",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER TWO\nFOUNDATIONS AND PRINCIPLES OF\nTHE SOCIAL DOCTRINE OF THE CHURCH",
+            "The Social Doctrine of the Church is a living reality, in dialogue with history, cultures and sciences."
+          ]
+        },
+        {
+          "locator": "page 17",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER THREE\nTECHNOLOGY AND DOMINANCE.\nTHE GRANDEUR OF HUMANITY\nIN LIGHT OF THE PROMISES OF AI",
+            "Having recalled the principles that shine a light on Social Doctrine, I would now like to focus on certain challenges that profoundly shape our way of living today."
+          ]
+        },
+        {
+          "locator": "page 23",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER FOUR\nSAFEGUARDING HUMANITY AT A TIME OF TRANSFORMATION.\nTRUTH, WORK, FREEDOM",
+            "When languages and tools change, so do everyday actions and social relationships."
+          ]
+        },
+        {
+          "locator": "page 31",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER FIVE\nTHE CULTURE OF POWER AND THE CIVILIZATION OF LOVE",
+            "Having considered how AI is transforming certain aspects of life and society, in particular the serious implications for human dignity, we must now turn our attention to the yet more tragic issue of war."
+          ]
+        },
+        {
+          "locator": "page 37",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CONCLUSION",
+            "“Let each builder choose with care how to buildˮ (1 Cor 310."
+          ]
+        }
+      ],
+      "coverage": {
+        "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+        "pages": 47,
+        "readable_pages": 47,
+        "pages_in_evidence": 47,
+        "format": "outline",
+        "method": "printed_headings"
+      },
+      "elapsed_ms": 12626
+    },
+    {
+      "prompt": "provide a schema for explaining magnifica humanitas",
+      "status": "answered",
+      "answer": "Introduction (page 2)\n\nChapter One · A DYNAMIC APPROACH FAITHFUL TO THE GOSPEL (page 5)\nIndeed, in each era the res novae require that this teaching address historical questions in the light of revealed Truth.\n\nChapter Two · FOUNDATIONS AND PRINCIPLES OF THE SOCIAL DOCTRINE OF THE CHURCH (page 11)\nThe Social Doctrine of the Church is a living reality, in dialogue with history, cultures and sciences.\n\nChapter Three · TECHNOLOGY AND DOMINANCE. THE GRANDEUR OF HUMANITY IN LIGHT OF THE PROMISES OF AI (page 17)\nHaving recalled the principles that shine a light on Social Doctrine, I would now like to focus on certain challenges that profoundly shape our way of living today.\n\nChapter Four · SAFEGUARDING HUMANITY AT A TIME OF TRANSFORMATION. TRUTH, WORK, FREEDOM (page 23)\nWhen languages and tools change, so do everyday actions and social relationships.\n\nChapter Five · THE CULTURE OF POWER AND THE CIVILIZATION OF LOVE (page 31)\nHaving considered how AI is transforming certain aspects of life and society, in particular the serious implications for human dignity, we must now turn our attention to the yet more tragic issue of war.\n\nConclusion (page 37)\n“Let each builder choose with care how to buildˮ (1 Cor 310.",
+      "evidence": [
+        {
+          "locator": "page 2",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "INTRODUCTION"
+          ]
+        },
+        {
+          "locator": "page 5",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER ONE\nA DYNAMIC APPROACH FAITHFUL TO THE GOSPEL",
+            "Indeed, in each era the res novae require that this teaching address historical questions in the light of revealed Truth."
+          ]
+        },
+        {
+          "locator": "page 11",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER TWO\nFOUNDATIONS AND PRINCIPLES OF\nTHE SOCIAL DOCTRINE OF THE CHURCH",
+            "The Social Doctrine of the Church is a living reality, in dialogue with history, cultures and sciences."
+          ]
+        },
+        {
+          "locator": "page 17",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER THREE\nTECHNOLOGY AND DOMINANCE.\nTHE GRANDEUR OF HUMANITY\nIN LIGHT OF THE PROMISES OF AI",
+            "Having recalled the principles that shine a light on Social Doctrine, I would now like to focus on certain challenges that profoundly shape our way of living today."
+          ]
+        },
+        {
+          "locator": "page 23",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER FOUR\nSAFEGUARDING HUMANITY AT A TIME OF TRANSFORMATION.\nTRUTH, WORK, FREEDOM",
+            "When languages and tools change, so do everyday actions and social relationships."
+          ]
+        },
+        {
+          "locator": "page 31",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CHAPTER FIVE\nTHE CULTURE OF POWER AND THE CIVILIZATION OF LOVE",
+            "Having considered how AI is transforming certain aspects of life and society, in particular the serious implications for human dignity, we must now turn our attention to the yet more tragic issue of war."
+          ]
+        },
+        {
+          "locator": "page 37",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "CONCLUSION",
+            "“Let each builder choose with care how to buildˮ (1 Cor 310."
+          ]
+        }
+      ],
+      "coverage": {
+        "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+        "pages": 47,
+        "readable_pages": 47,
+        "pages_in_evidence": 47,
+        "format": "outline",
+        "method": "printed_headings"
+      },
+      "elapsed_ms": 12666
+    },
+    {
+      "prompt": "what are the two cities and two loves discussed in magnifica humanitas",
+      "status": "answered",
+      "answer": "The two cities are the earthly city and the heavenly city, and the two loves are the love of God and neighbor and the exclusive love of self.",
+      "evidence": [
+        {
+          "locator": "page 23",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "Two loves have built two cities: the earthly city, the love of self even to the contempt of God; the heavenly city, the love of God even to the contempt of self."
+          ]
+        }
+      ],
+      "coverage": null,
+      "elapsed_ms": 23390
+    },
+    {
+      "prompt": "what is the song of hope",
+      "status": "answered",
+      "answer": "The song of hope is the Magnificat, Mary's hymn of praise and joy.",
+      "evidence": [
+        {
+          "locator": "page 39",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "The song of hope: the Magnificat"
+          ]
+        },
+        {
+          "locator": "page 40",
+          "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf",
+          "digest": "8b24a42fdcc29be2d8abd785db61a7799a928de9dce63862f43ed57a5a5ad8d5",
+          "quotes": [
+            "Mary bursts into a hymn of praise and joy. Her soul magnifies the Lord, and her spirit rejoices in God her Savior"
+          ]
+        }
+      ],
+      "coverage": null,
+      "elapsed_ms": 7214
+    }
+  ],
+  "microphone_simulation": {
+    "reconnected": true,
+    "same_audio": true,
+    "same_collection": true,
+    "greeted_once": true,
+    "stale_close_ignored": true,
+    "goodbye_stopped": true,
+    "session_reopened_after_goodbye": false
+  },
+  "physical_microphone_replay": false,
+  "pi_receipts": {
+    "owner_audit": "1258",
+    "pdf_test": "1294",
+    "unit_tests": "1293",
+    "activation": "1295"
+  }
+}

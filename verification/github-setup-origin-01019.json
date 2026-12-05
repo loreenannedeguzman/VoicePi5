@@ -1,0 +1,45 @@
+{
+  "version": "0.10.19",
+  "pi_release": "3e7b8dd61afed2b0",
+  "pi_unit_tests": 51,
+  "origin_checks": {
+    "embedded_setup": 200,
+    "top_level_setup": 200,
+    "framing_denied_by_policy": true,
+    "cross_origin_read_permission": false,
+    "cross_site_token_post": 403,
+    "cross_site_api": 403,
+    "connected": false
+  },
+  "owner_tab": {
+    "browser": "ChatGPT in-app browser",
+    "initial_error": "Origin is outside VoicePi",
+    "fresh_page_ready": true,
+    "local_invalid_form_reached_validation": true,
+    "empty_form_left_open": true,
+    "authorization_pending": true
+  },
+  "account_validation": {
+    "connected": true,
+    "login": "loreenannedeguzman",
+    "identity_verified": true,
+    "verification_method": "Authenticated read of GitHub /user"
+  },
+  "live_publish_probe": {
+    "identity_verified": true,
+    "login": "loreenannedeguzman",
+    "saved_website_verified": true,
+    "attempt": {
+      "status": "blocked",
+      "commit_receipt": false
+    },
+    "target": "loreenannedeguzman/menu",
+    "authenticated_http": 404,
+    "public_http": 404,
+    "known_repo_http": 404,
+    "owned_repositories_visible": 2,
+    "visible_owned_listing_completed": true,
+    "exact_match_in_owned_listing": false,
+    "similar_names": []
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "version": "0.10.26",
+  "pi_release": "102039041ac479ef",
+  "unit_tests_passed": 58,
+  "health": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.26"
+  },
+  "benchmark_adapter": {
+    "ok": true,
+    "name": "VoicePi",
+    "version": "0.10.26"
+  },
+  "owner_trial_audit": [
+    {
+      "prompt": "What are the files inside P-Box Test AI 221?",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "prompt": "Extract the files inside. Pbox test AI 221 zip.",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "prompt": "Explain to me fully the mermaid diagram.",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "prompt": "What are the files inside? Five box test AI 221. Version 2 zip.",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "prompt": "What are the files inside? V-Box test AI 221 version 1 zip.",
+      "status": "local",
+      "origin": "microphone_transcript",
+      "sources": [
+        [
+          "PiVoxTEST-AI221-v1.zip",
+          "ZIP member directory"
+        ]
+      ],
+      "artifacts": 0
+    },
+    {
+      "prompt": "Explain to me the NASA grid graphical abstract.",
+      "status": "answered",
+      "origin": "microphone_transcript",
+      "sources": [
+        [
+          "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 1"
+        ]
+      ],
+      "artifacts": 0
+    },
+    {
+      "prompt": "Open the NASA graphical abstract PowerPoint.",
+      "status": "answered",
+      "origin": "microphone_transcript",
+      "sources": [
+        [
+          "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 3"
+        ]
+      ],
+      "artifacts": 0
+    },
+    {
+      "prompt": "Open the NASA graphical abstract PowerPoint.",
+      "status": "answered",
+      "origin": "microphone_transcript",
+      "sources": [
+        [
+          "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 1"
+        ],
+        [
+          "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 3"
+        ],
+        [
+          "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "slide 9"
+        ]
+      ],
+      "artifacts": 0
+    },
+    {
+      "prompt": "Open the PowerPoint.",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "prompt": "Generate an infographic based on the NASA final paper.",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "prompt": "What are the results of the study on NASA?",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "prompt": "What are the contents of the index ND?",
+      "status": "local",
+      "origin": "microphone_transcript",
+      "sources": [
+        [
+          "PiVoxTEST-AI221-v1.zip",
+          "ZIP member directory"
+        ]
+      ],
+      "artifacts": 0
+    },
+    {
+      "prompt": "What are the results of the NASA? study",
+      "status": "answered",
+      "origin": "microphone_transcript",
+      "sources": [
+        [
+          "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "page 5"
+        ]
+      ],
+      "artifacts": 0
+    },
+    {
+      "prompt": "Show the table of all results.",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "prompt": "How big is the CMAP dataset?",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "prompt": "Give five references used. In the NASA final paper.",
+      "status": "unknown",
+      "origin": "microphone_transcript",
+      "sources": [],
+      "artifacts": 0
+    },
+    {
+      "store": "data/uploads",
+      "name": "PiVoxTEST-AI221-v1.zip",
+      "sha": "b55090557c0d27567eb09d8c715a1958c77a03f908a824cc20b7dde076f61cb2",
+      "archive_bytes": null
+    },
+    {
+      "store": "data/uploads",
+      "name": "mermaid-diagram2",
+      "sha": "f0d2d39000919f4c2d9229131b4db9d5c0ee2fee847554deef81d5d354c7b303",
+      "archive_bytes": null
+    },
+    {
+      "local_name": "PiVox-WhatsApp-test.txt",
+      "size": 41,
+      "location": "Downloads"
+    },
+    {
+      "local_name": "PiVox-public-python-reference-20261121.rst",
+      "size": 8920,
+      "location": "Downloads"
+    },
+    {
+      "available": 65382064128
+    }
+  ],
+  "replay": [
+    {
+      "prompt": "Open the NASA graphical abstract PowerPoint.",
+      "status": "local",
+      "answer": "I opened NASA Graphical Abstract. Browse the slide text or download the original presentation.",
+      "elapsed_ms": 138,
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 1"
+        }
+      ],
+      "artifacts": [
+        "NASA Graphical Abstract.pptx"
+      ]
+    },
+    {
+      "presentation_original_matches": true,
+      "slides": 11
+    },
+    {
+      "prompt": "Open the PowerPoint.",
+      "status": "local",
+      "answer": "I opened NASA Graphical Abstract. Browse the slide text or download the original presentation.",
+      "elapsed_ms": 132,
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 1"
+        }
+      ],
+      "artifacts": [
+        "NASA Graphical Abstract.pptx"
+      ]
+    },
+    {
+      "prompt": "What are the contents of the index ND?",
+      "status": "local",
+      "answer": "# AI 221 turbofan remaining useful life references\n| Folder | Material |\n| --- | --- |\n| `papers/` | AI 221 project proposal and final case-study paper. |\n| `slides/` | Project presentation with speaker notes. |\n| `results/` | Leave-one-engine-out results by held-out unit, summary statistics, and a significance-test export. |\n| `data/` | C-MAPSS dataset readme and two remaining useful life label vectors. |\nThe proposal and final paper are separate versions of the project scope. The exported result tables are a separate set of experiments. Name the source and experiment when reporting a number. The C-MAPSS readme and label vectors describe benchmark data. The final case study uses N-CMAPSS.",
+      "elapsed_ms": 12,
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/INDEX.md",
+          "locator": "lines 1–10"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "prompt": "Show the table of all results.",
+      "status": "local",
+      "answer": "loeo_all_results.csv contains 96 results rows.",
+      "elapsed_ms": 12,
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/results/loeo_all_results.csv",
+          "locator": "CSV row 2"
+        }
+      ],
+      "artifacts": [
+        "loeo_all_results.csv"
+      ]
+    },
+    {
+      "results_rows": 96
+    },
+    {
+      "prompt": "Give five references used. In the NASA final paper.",
+      "status": "local",
+      "answer": "[1] A. Saxena, K. Goebel, D. Simon, and N. Eklund, “Damage propagation modeling for aircraft engine run-to-failure simulation,” inProceedings of the 1st International Conference on Prognostics and Health Manage- ment, 2008.\n\n[2] M. Arias Chao, C. Kulkarni, K. Goebel, and O. Fink, “Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics,” NASA Prognostics Data Repository, 2021.\n\n[3] PHM Society, “2021 PHM Conference Data Challenge,” 2021. [Online]. Available: https://data.phmsociety.org/ 2021-phm-conference-data-challenge/\n\n[4] G. S. Babu, P. Zhao, and X.-L. Li, “Deep convolutional neural network based regression approach for estimation of remaining useful life,” in Database Systems for Advanced Applications, 2016.\n\n[5] X. Li, Q. Ding, and J.-Q. Sun, “Remaining useful life estimation in prognostics using deep convolution neural networks,”Reliability Engineering & System Safety, vol. 172, pp. 1–11, 2018.",
+      "elapsed_ms": 184,
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 5"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "prompt": "Generate an infographic based on the NASA final paper.",
+      "status": "local",
+      "answer": "I created an infographic with cited findings from NASA_FINAL_PAPER.pdf.",
+      "elapsed_ms": 184,
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1"
+        }
+      ],
+      "artifacts": [
+        "Study findings.html"
+      ]
+    },
+    {
+      "prompt": "How big is the CMAP dataset?",
+      "status": "local",
+      "answer": "I found only supporting material for the dataset in PiVoxTEST-AI221-v1.zip. The raw dataset size is unavailable in this ZIP.",
+      "elapsed_ms": 11,
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip",
+          "locator": "ZIP member directory"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "prompt": "What are the results of the study on NASA?",
+      "status": "answered",
+      "answer": "XGBoost achieves the strongest overall performance among tested models on NASA N-CMAPSS DS02-006 held-out Unit 5. Measured and virtual sensor summaries carry most of the predictive information for RUL. The study avoids claims of leaderboard-level or deployment-ready performance. The study should be interpreted as a rigorous one-engine case study with cross-engine training support. A secondary decision-aware layer converts continuous RUL predictions into maintenance alerts using a threshold of 20 cycles. XGBoost model residual errors become smaller near failure.",
+      "elapsed_ms": 6571,
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 2"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 3"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "prompt": "Explain to me the NASA grid graphical abstract.",
+      "status": "answered",
+      "answer": "The case study focuses on Unit 5, which contains 89 cycles and more than one million raw observations. A cross-engine setup was used where development engines trained the model and Unit 5 was held out for testing. A decision-aware evaluation layer used a 20-cycle threshold to assign higher costs to false negatives. XGBoost achieved the lowest cost with 20 true positives, 3 false positives, 1 false negative, and a total cost of 13. Feature importance is interpreted as model explanation rather than direct physical proof of causality.",
+      "elapsed_ms": 8036,
+      "sources": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 3"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 8"
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 9"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "prompt": "What are the files inside? Five box test AI 221. Version 2 zip.",
+      "status": "clarification",
+      "answer": "Which ZIP version 2 should I use? Select that upload or give me its download link.",
+      "elapsed_ms": 3,
+      "sources": [],
+      "artifacts": []
+    },
+    {
+      "prompt": "Explain to me fully the mermaid diagram.",
+      "status": "unknown",
+      "answer": "I don't know",
+      "elapsed_ms": 16117,
+      "sources": [],
+      "artifacts": []
+    },
+    {
+      "streamed_upload_http": 201,
+      "bytes": 51380633,
+      "sources": 2
+    },
+    {
+      "prompt": "How big is the dataset?",
+      "status": "local",
+      "answer": "raw.h5 is 51,380,224 bytes uncompressed (0.05 GB).",
+      "elapsed_ms": 2,
+      "sources": [
+        {
+          "source": "Research-v2.zip",
+          "locator": "ZIP member directory"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "prompt": "Find Research-v2.zip in the local folder.",
+      "status": "local",
+      "answer": "I found Research-v2.zip and selected it for follow-up questions.",
+      "elapsed_ms": 212,
+      "sources": [],
+      "artifacts": []
+    },
+    {
+      "code_status": "completed",
+      "code_answer": "check.py · exit status 0\nOriginal member used in isolated execution.\n",
+      "code_error": ""
+    }
+  ],
+  "final_diagram_replay": {
+    "status": "local",
+    "answer": "Here are the observations I recovered from the diagram’s image.\n\nThe top-left section starts with the Gemini voice bridge processing PCM input and transcript records into a local session control component.\n\nAn HTTP adapter connects to a local SQLite document source and enables tool implementations for source search, read, and execution.\n\nThe center features a source routing component by Voicepi that handles reference discovery and file downloads.",
+    "elapsed_ms": 18219,
+    "evidence": [
+      {
+        "evidence_id": "E1",
+        "source": "mermaid-diagram2",
+        "locator": "original image inspection · position 1 · E1",
+        "kind": "document",
+        "digest": "f0d2d39000919f4c2d9229131b4db9d5c0ee2fee847554deef81d5d354c7b303",
+        "quotes": [
+          "The top-left section starts with the Gemini voice bridge processing PCM input and transcript records into a local session control component."
+        ]
+      },
+      {
+        "evidence_id": "E2",
+        "source": "mermaid-diagram2",
+        "locator": "original image inspection · position 1 · E2",
+        "kind": "document",
+        "digest": "f0d2d39000919f4c2d9229131b4db9d5c0ee2fee847554deef81d5d354c7b303",
+        "quotes": [
+          "An HTTP adapter connects to a local SQLite document source and enables tool implementations for source search, read, and execution."
+        ]
+      },
+      {
+        "evidence_id": "E3",
+        "source": "mermaid-diagram2",
+        "locator": "original image inspection · position 1 · E3",
+        "kind": "document",
+        "digest": "f0d2d39000919f4c2d9229131b4db9d5c0ee2fee847554deef81d5d354c7b303",
+        "quotes": [
+          "The center features a source routing component by Voicepi that handles reference discovery and file downloads."
+        ]
+      }
+    ]
+  },
+  "original_v2_upload": {
+    "name": "PiVoxTEST-AI221-v2.zip",
+    "archive_bytes": 1387418733,
+    "sha256": "8b2b2debaf505d1fe9e858882cfb9e3f581ba5d42b56287271d232aca5eb30ce",
+    "readable_sources": 10,
+    "checks": [
+      {
+        "status": "local",
+        "answer": "PiVoxTEST-AI221-v2.zip contains 11 files.",
+        "evidence": [
+          {
+            "evidence_id": "E1",
+            "source": "PiVoxTEST-AI221-v2.zip",
+            "locator": "ZIP member directory",
+            "kind": "document",
+            "digest": "8b2b2debaf505d1fe9e858882cfb9e3f581ba5d42b56287271d232aca5eb30ce",
+            "quotes": [
+              "PiVoxTEST-AI221/INDEX.md\nPiVoxTEST-AI221/data/CMAPSS dataset readme.txt\nPiVoxTEST-AI221/data/RUL_FD001.txt\nPiVoxTEST-AI221/data/RUL_FD004.txt\nPiVoxTEST-AI221/papers/AI221 Proposal.pdf\nPiVoxTEST-AI221/papers/NASA_FINAL_PA"
+            ]
+          }
+        ],
+        "elapsed_ms": 2,
+        "prompt": "What are the files inside version 2 ZIP?",
+        "member_count": 11,
+        "total_bytes": 1387418733
+      },
+      {
+        "status": "local",
+        "answer": "N-CMAPSS_DS02-006.h5 is 2,450,472,504 bytes uncompressed (2.45 GB).",
+        "evidence": [
+          {
+            "evidence_id": "E1",
+            "source": "PiVoxTEST-AI221-v2.zip",
+            "locator": "ZIP member directory",
+            "kind": "document",
+            "digest": "8b2b2debaf505d1fe9e858882cfb9e3f581ba5d42b56287271d232aca5eb30ce",
+            "archive_member": "PiVoxTEST-AI221/data/N-CMAPSS/N-CMAPSS_DS02-006.h5",
+            "quotes": [
+              "PiVoxTEST-AI221/data/N-CMAPSS/N-CMAPSS_DS02-006.h5 · 2450472504 uncompressed bytes"
+            ]
+          }
+        ],
+        "elapsed_ms": 1,
+        "prompt": "How big is the N-CMAPSS dataset?"
+      },
+      {
+        "status": "answered",
+        "answer": "Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure. Although RUL models are commonly evaluated using regression metrics such as mean absolute error (MAE) and root mean squared error (RMSE), practical maintenance settings also require attention to asymmetric prognostic risk and threshold-based maintenance decisions. This paper presents a classical machine learning case study for RUL prediction using the NASA N-CMAPSS DS02-006 dataset. The study focuses on one held-out engine, Unit 5, while using the other development engines for training. High-frequency sensor observations are aggregated into cycle-level features to create an interpretable tabular learning problem suitable for classical regression models. Ridge Regression, Random Forest, and XGBoost are compared against a naive mean baseline using predictive accuracy, asymmetric RUL scoring, residual analysis by degradation phase, feature diagnostics, and a decision-aware maintenance cost layer. Results show that XGBoost achieves the strongest overall performance among the tested models, with MAE = 11.299, RMSE = 15.561,R 2 = 0.633, and the lowest maintenance decision cost. Diagnostic analyses show that measured and virtual sensor summaries carry most of the predictive information, while operating-condition variables alone are insufficient for accurate RUL prediction. The study provides a transparent and rigorous classical machine learning baseline for RUL estimation on N-CMAPSS while avoiding claims of leaderboard-level or deployment-ready performance.",
+        "evidence": [
+          {
+            "evidence_id": "E1",
+            "source": "PiVoxTEST-AI221-v2.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "locator": "page 1",
+            "kind": "document",
+            "digest": "862eddea596e6475932c38559a4af099f6b9ec3d997304dc989bddd80fd921e6",
+            "archive_member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+            "quotes": [
+              "Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure. Although RUL models are commonly evaluated using"
+            ]
+          }
+        ],
+        "elapsed_ms": 175,
+        "prompt": "Read the abstract of the final paper."
+      }
+    ]
+  },
+  "deployed_v1_actions": {
+    "source": "existing PiVoxTEST-AI221-v1.zip",
+    "slide_count": 11,
+    "original_deck_verified": true,
+    "results_rows": 96,
+    "index_member": "PiVoxTEST-AI221/INDEX.md",
+    "references": 5,
+    "reference_page": "page 5"
+  },
+  "deployed_version_selection": {
+    "selection_before": "PiVoxTEST-AI221-v1.zip",
+    "selection_after": "PiVoxTEST-AI221-v2.zip",
+    "members": 11,
+    "origin": "typed replay of microphone transcript"
+  },
+  "pi_receipts": {
+    "owner_trial": "1323",
+    "archive_actions": "1358",
+    "tests": "1383",
+    "diagram": "1384",
+    "activation": "1385"
+  }
+}

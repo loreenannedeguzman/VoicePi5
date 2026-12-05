@@ -1,0 +1,670 @@
+{
+  "date": "2026-12-02",
+  "version": "0.9.9",
+  "pi_release": "4d0b233fdaf48569",
+  "prequota_pi_release": "6d4610e0ad857be6",
+  "provider_free_tests": {
+    "windows": 35,
+    "raspberry_pi": 35
+  },
+  "original_prompt_replay_before_quota": {
+    "stage": "complete",
+    "checks": {
+      "misheard_archive_list": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "PiVoxTEST-AI221-v2.zip"
+        ],
+        "answer_chars": 65,
+        "elapsed_seconds": 0.61
+      },
+      "named_archive_list": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "PiVoxTEST-AI221-v2.zip"
+        ],
+        "answer_chars": 65,
+        "elapsed_seconds": 0.6,
+        "visible_members": 11
+      },
+      "misheard_pdf_summary": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+        ],
+        "answer_chars": 684,
+        "elapsed_seconds": 21.33,
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47
+        }
+      },
+      "find_downloaded_pdf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 206,
+        "elapsed_seconds": 0.6
+      },
+      "downloads_without_credentials": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 354,
+        "elapsed_seconds": 0.0,
+        "visible_files": 7
+      },
+      "encyclical_open": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 92,
+        "elapsed_seconds": 0.6
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 93,
+        "elapsed_seconds": 0.61
+      },
+      "paragraph_38": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+        ],
+        "answer_chars": 184,
+        "elapsed_seconds": 3.06,
+        "locator": "paragraph 38 · page 10"
+      },
+      "unclear_utterance": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 72,
+        "elapsed_seconds": 1.81
+      },
+      "open_powerpoint": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx"
+        ],
+        "answer_chars": 120,
+        "elapsed_seconds": 0.6
+      },
+      "powerpoint_download": {
+        "passed": true,
+        "bytes": 391553,
+        "slides_with_text": 7
+      },
+      "qualified_pdf_summary": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+        ],
+        "answer_chars": 798,
+        "elapsed_seconds": 27.26,
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47
+        }
+      },
+      "first_search_fragment": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 31,
+        "elapsed_seconds": 0.0
+      },
+      "completed_split_search": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [
+          "Vatican doctrinal documents index"
+        ],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.6,
+        "public_links": [
+          "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ]
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0.0
+      }
+    }
+  },
+  "latest_trial": {
+    "stage": "complete",
+    "checks": {
+      "misheard_archive_list": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "PiVoxTEST-AI221-v2.zip"
+        ],
+        "answer_chars": 65,
+        "elapsed_seconds": 0.61
+      },
+      "named_archive_list": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "PiVoxTEST-AI221-v2.zip"
+        ],
+        "answer_chars": 65,
+        "elapsed_seconds": 0.61,
+        "visible_members": 11
+      },
+      "misheard_pdf_summary": {
+        "passed": false,
+        "status": "failed",
+        "citations": [],
+        "answer_chars": 0,
+        "elapsed_seconds": 109.96,
+        "error": "Hermes exceeded the answer deadline",
+        "coverage": null
+      },
+      "find_downloaded_pdf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 206,
+        "elapsed_seconds": 0.61
+      },
+      "downloads_without_credentials": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 354,
+        "elapsed_seconds": 0.0,
+        "visible_files": 7
+      },
+      "encyclical_open": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 92,
+        "elapsed_seconds": 0.6
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 93,
+        "elapsed_seconds": 0.6
+      },
+      "paragraph_38": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+        ],
+        "answer_chars": 184,
+        "elapsed_seconds": 3.69,
+        "locator": "paragraph 38 · page 10"
+      },
+      "unclear_utterance": {
+        "passed": false,
+        "status": "failed",
+        "citations": [],
+        "answer_chars": 0,
+        "elapsed_seconds": 85.45,
+        "error": "Hermes exceeded the answer deadline"
+      },
+      "open_powerpoint": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx"
+        ],
+        "answer_chars": 120,
+        "elapsed_seconds": 0.6
+      },
+      "powerpoint_download": {
+        "passed": true,
+        "bytes": 391553,
+        "slides_with_text": 7
+      },
+      "qualified_pdf_summary": {
+        "passed": false,
+        "status": "failed",
+        "citations": [],
+        "answer_chars": 0,
+        "elapsed_seconds": 98.36,
+        "error": "Hermes exceeded the answer deadline",
+        "coverage": null
+      },
+      "first_search_fragment": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 31,
+        "elapsed_seconds": 0.0
+      },
+      "completed_split_search": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [
+          "Vatican doctrinal documents index"
+        ],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.6,
+        "public_links": [
+          "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ]
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0.0
+      }
+    }
+  },
+  "core_regressions": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 7,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.85,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.84,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.88,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.14,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.87,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "fresh_conversation_archive": {
+        "passed": false,
+        "status": null,
+        "elapsed_seconds": 85.91,
+        "stages": [
+          "accepted",
+          "started",
+          "failed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "Hermes exceeded the answer deadline",
+        "diagnostic_answer": ""
+      },
+      "whole_pdf": {
+        "passed": false,
+        "status": null,
+        "elapsed_seconds": 110.3,
+        "stages": [
+          "accepted",
+          "reading_document",
+          "started",
+          "failed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "Hermes exceeded the answer deadline",
+        "diagnostic_answer": ""
+      },
+      "contextual_web_search": {
+        "passed": false,
+        "status": null,
+        "elapsed_seconds": 87.48,
+        "stages": [
+          "reading_web",
+          "started",
+          "failed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "Hermes exceeded the answer deadline",
+        "diagnostic_answer": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  },
+  "previous_owner_checks": {
+    "stage": "complete",
+    "checks": {
+      "spoken_numbered_title": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "doctest1"
+        ],
+        "answer_chars": 6245,
+        "elapsed_seconds": 0.61
+      },
+      "filename_typo": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "doctest1"
+        ],
+        "answer_chars": 6245,
+        "elapsed_seconds": 0.67
+      },
+      "comma_comparison": {
+        "passed": false,
+        "status": "failed",
+        "citations": [],
+        "answer_chars": 0,
+        "elapsed_seconds": 87.15,
+        "error": "Hermes exceeded the answer deadline",
+        "excerpt_fallback": false
+      },
+      "checklist_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.6
+      },
+      "grounded_followup": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 69,
+        "elapsed_seconds": 0.0
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0.0
+      }
+    }
+  },
+  "browser_presentation_and_archive": {
+    "browser": "Chromium on Pi",
+    "archive_all_members_visible": true,
+    "powerpoint_options": 7,
+    "slide_text_navigation": true,
+    "original_download_valid": true
+  },
+  "browser_music_and_pdf": {
+    "browser": "Chromium on Pi with muted audio",
+    "music_playing_while_reading": true,
+    "volume_after_command": 0.45,
+    "volume_during_speech": 0.16,
+    "restored_volume": 0.45,
+    "browser_pdf_inline_http": 200,
+    "pdf_page_fragment": 2,
+    "requested_sentence_cited": true
+  },
+  "provider_probes": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "probes": [
+        {
+          "api": "gemini-3.5-flash-lite:generateContent",
+          "http": 429,
+          "daily": true
+        },
+        {
+          "api": "interactions",
+          "http": 429,
+          "daily": true
+        }
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "probes": [
+        {
+          "api": "gemini-3.5-flash:generateContent",
+          "error": "TimeoutError"
+        },
+        {
+          "api": "interactions",
+          "http": 503,
+          "daily": false
+        }
+      ]
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "probes": [
+        {
+          "api": "gemini-3.6-flash:generateContent",
+          "error": "TimeoutError"
+        },
+        {
+          "api": "interactions",
+          "error": "TimeoutError"
+        }
+      ]
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "probes": [
+        {
+          "api": "gemini-3.8-flash:generateContent",
+          "http": 503,
+          "daily": false
+        },
+        {
+          "api": "interactions",
+          "http": 503,
+          "daily": false
+        }
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "probes": [
+        {
+          "api": "gemini-3.1-flash-lite:generateContent",
+          "http": 503,
+          "daily": false
+        },
+        {
+          "api": "interactions",
+          "error": "TimeoutError"
+        }
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite-preview",
+      "probes": [
+        {
+          "api": "gemini-3.1-flash-lite-preview:generateContent",
+          "http": 503,
+          "daily": false
+        },
+        {
+          "api": "interactions",
+          "error": "TimeoutError"
+        }
+      ]
+    }
+  ],
+  "gateway_restart": [
+    {
+      "same_configured_key": true
+    },
+    {
+      "gateway_probe": false,
+      "seconds": 19.01,
+      "error": "Hermes exceeded the answer deadline"
+    }
+  ],
+  "physical_audio_verified": false
+}

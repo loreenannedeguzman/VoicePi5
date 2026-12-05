@@ -1,0 +1,116 @@
+{
+  "version": "0.10.46",
+  "release": "3b0452a24ac5be1a",
+  "owner_live_01045": {
+    "summary_wav_bytes": 1884318
+  },
+  "overview": {
+    "semester_units": [
+      20,
+      20,
+      20,
+      20,
+      21,
+      18,
+      18,
+      15
+    ],
+    "speech_text": "In year 1, you learn to write programs and build the mathematical foundations for reasoning and modeling. In year 2, you use probability to reason about uncertainty, train and evaluate machine-learning models, begin training neural networks, and build the pipelines that supply those models with data. In year 3, you apply AI to language, images and video, generative models, and robotics, consider the risks and responsibilities of deploying AI, and design and prototype your capstone system. In year 4, you evaluate how reliable and explainable AI systems are, evaluate and defend your capstone, and apply your skills in an industry internship.",
+    "sources": [
+      "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+      "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf"
+    ]
+  },
+  "progression": {
+    "sources": [
+      "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+      "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf"
+    ],
+    "answer": "How the student progresses\nIn year 1, you learn to write programs and build the mathematical foundations for reasoning and modeling. In year 2, you use probability to reason about uncertainty, train and evaluate machine-learning models, begin training neural networks, and build the pipelines that supply those models with data. In year 3, you apply AI to language, images and video, generative models, and robotics, consider the risks and responsibilities of deploying AI, and design and prototype your capstone system. In year 4, you evaluate how reliable and explainable AI systems are, evaluate and defend your capstone, and apply your skills in an industry internship.\n\nKey courses by year\nYear 1: AI 101 — Foundations of Applied Intelligence, CS 101 — Introduction to Computing and Programming, MT 111 — Discrete Mathematics, AI 102 — Linear Algebra for Intelligence Systems, and CS 102 — Object-Oriented Programming.\nYear 2: AI 201 — Probability and Statistics for Intelligence, AI 202 — Principles of Machine Learning, CS 201 — Data Structures and Algorithms, AI 203 — Deep Learning Fundamentals, and AI 204 — Data Engineering for AI.\nYear 3: AI 301 — Natural Language Processing, AI 302 — Computer Vision, AI 305 — Large Language Models and Generative AI, AI 306 — Robotics and Embodied Intelligence, and CAP 301 — Capstone Project I.\nYear 4: AI 401 — Trustworthy and Explainable AI, AI 402 — Multi-Agent Systems, CAP 401 — Capstone Project II, AI 406 — Advanced Topics in Applied Intelligence, and AI 405 — Internship and Practicum in Applied Intelligence.\n\nCS 101 — Introduction to Computing and Programming prepares students for CS 202 — Computer Organization and Architecture. Programming and algorithms let you implement, test, and debug models and data pipelines.\n\nMT 111 — Discrete Mathematics prepares students for AI 205 — Symbolic Logic and Knowledge Representation. Logic and discrete structures support algorithms and symbolic reasoning.\n\nAI 102 — Linear Algebra for Intelligence Systems prepares students for AI 201 — Probability and Statistics for Intelligence and AI 202 — Principles of Machine Learning. Vectors and matrices represent data, model inputs, and weights.\n\nCS 102 — Object-Oriented Programming prepares students for CS 201 — Data Structures and Algorithms. Programming and algorithms let you implement, test, and debug models and data pipelines.\n\nMT 112 — Calculus for Intelligence Systems prepares students for MT 211 — Multivariate Calculus. Rates of change and optimization help explain how models learn by reducing a loss."
+  },
+  "dependency_status": "answered",
+  "standalone": {
+    "filename": "AI 202 draft syllabus.pdf",
+    "sha256": "4c75f6b0f18fdf06149d7ff5ce5c17f29fb6081f974d5803266c8445d53a549b",
+    "pages": 3,
+    "bytes": 9564,
+    "status": "answered",
+    "preprints": [
+      {
+        "title": "Unimodal, Calibrated, and Order-Aware: A Deep Architecture for Reliable Ordinal Regression (2026-12-03)",
+        "url": "https://arxiv.org/abs/2612.05653v1"
+      },
+      {
+        "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets (2026-12-03)",
+        "url": "https://arxiv.org/abs/2612.05866v1"
+      },
+      {
+        "title": "Deep Newton Unfolding Guided Low-Rank Representation for Subspace Clustering (2026-12-03)",
+        "url": "https://arxiv.org/abs/2612.05296v1"
+      },
+      {
+        "title": "Global Design Flood Curves with Uncertainty from a Density Neural Network Trained on Flood Records (2026-12-02)",
+        "url": "https://arxiv.org/abs/2612.04563v1"
+      }
+    ],
+    "answer": "I created a PDF draft syllabus for AI 202 — Principles of Machine Learning from the catalog. It includes a teaching schedule, exercises, and proposed assessments. I searched arXiv and incorporated 4 recent preprints into the reading exercises."
+  },
+  "followup_pdf": {
+    "status": "answered",
+    "retained_sources_and_text": true
+  },
+  "combined": {
+    "filename": "AI 202 draft syllabus.pdf",
+    "sha256": "0ee6444d198182e3371e727ef4d6b5c73e3edf566d5d37d22f385f4d5d1f3f96",
+    "pages": 4,
+    "bytes": 9868,
+    "status": "local",
+    "preprints": [
+      {
+        "title": "Unimodal, Calibrated, and Order-Aware: A Deep Architecture for Reliable Ordinal Regression (2026-12-03)",
+        "url": "https://arxiv.org/abs/2612.05653v1"
+      },
+      {
+        "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets (2026-12-03)",
+        "url": "https://arxiv.org/abs/2612.05866v1"
+      },
+      {
+        "title": "Deep Newton Unfolding Guided Low-Rank Representation for Subspace Clustering (2026-12-03)",
+        "url": "https://arxiv.org/abs/2612.05296v1"
+      },
+      {
+        "title": "Global Design Flood Curves with Uncertainty from a Density Neural Network Trained on Flood Records (2026-12-02)",
+        "url": "https://arxiv.org/abs/2612.04563v1"
+      }
+    ],
+    "answer": "I prepared a draft syllabus for AI 202 — Principles of Machine Learning. The draft covers Foundations of Supervised and Unsupervised Learning; Advanced Regression and Ordinal Modeling; Trees, Ensembles, and Boosting; Subspace Clustering and Deep Unfolding; Comprehensive Model Evaluation; Practical Scikit-Learn Pipeline Implementation. It includes learning outcomes, lesson examples, exercises, and a proposed assessment plan. Public readings are linked below. The PDF is ready to download. I searched arXiv and incorporated 4 recent preprints into the reading exercises. I created the private repository test-owner/Applied-Intelligence. I committed the AI 202 draft syllabus.pdf to test-owner/Applied-Intelligence and verified AI 202 draft syllabus.pdf.",
+    "github_simulation": {
+      "private": true,
+      "repository_name": "Applied-Intelligence",
+      "readback_verified": true,
+      "exact_pdf_bytes": true
+    },
+    "rendered_pages_reviewed": 4
+  },
+  "arxiv_unavailable": {
+    "status": "blocked",
+    "pdf_retained": true,
+    "github_attempted": false
+  },
+  "date_manila": "2026-12-05",
+  "regression_tests": 70,
+  "services": {
+    "hermes": true,
+    "gemini_configured": true,
+    "ocr": true,
+    "semantic_configured": true,
+    "mail_configured": true
+  },
+  "browser_health": "http://127.0.0.1:18797/health",
+  "scope": {
+    "documents": "Exact prompts and selected archive copied from owner test",
+    "arxiv": "Live arXiv retrieval and clickable PDF citations",
+    "github": "Simulated private creation and readback with exact bytes",
+    "spoken_summary": "Owner browser reported playback finished and Pi recorded delivery of WAV"
+  }
+}

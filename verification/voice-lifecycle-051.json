@@ -1,0 +1,57 @@
+{
+  "version": "0.5.1",
+  "pi_release": "c31ae4a9a9de1d46",
+  "unit_tests": {
+    "windows": 21,
+    "raspberry_pi": 21
+  },
+  "hosted_voice": {
+    "greeting": "Hi, what’s on your mind today?",
+    "input": "synthesized Flite PCM",
+    "speech_service": "Gemini Live",
+    "transcript": "Goodbye.",
+    "voice_websocket_close_code": 1000,
+    "farewell_status": "farewell",
+    "greeting_speech": {
+      "wav_seconds": 1.98
+    },
+    "gmail_status": "blocked"
+  },
+  "browser_fixture": {
+    "browser": "Chromium on Pi with fake microphone",
+    "displayed_greeting": "Hi, what’s on your mind today?",
+    "fallback_cues_dispatched": [
+      "Hi, what’s on your mind today?",
+      "Goodbye."
+    ],
+    "gemini_tts_fixture_status": 429,
+    "microphone_track_released": true,
+    "websocket_closed_by_browser": true,
+    "stopped_page_retains_conversation": true
+  },
+  "job_cancellation": {
+    "prior_job_status": "cancelled",
+    "farewell_job_status": "completed",
+    "farewell_hermes_calls": 0
+  },
+  "ordinary_spoken_question": {
+    "synthetic_audio_source": "Flite",
+    "voice_provider": "Gemini Live",
+    "status": "answered",
+    "answer": "The published load total in the executive summary PDF is 180 units.",
+    "evidence_locator": "page 1",
+    "transcript": "What is the published total in the executive summary PDF?",
+    "elapsed_ms": 5547
+  },
+  "speech_availability": "Gemini speech returned HTTP 429 during preliminary attempts. A later request returned the greeting WAV. The ordinary spoken question used a local synthesized input and validated the cited text response.",
+  "user_trial_screenshot": {
+    "date": "2026-12-02",
+    "displayed_greeting": "Hi, what’s on your mind today?",
+    "gmail_activity_status": "Needs setup or access",
+    "gmail_reply": "Gmail isn’t connected on this Pi. You can upload the ZIP in Settings, or enable public sources and paste a public GitHub link.",
+    "displayed_farewell": "Goodbye.",
+    "final_state": "Stopped",
+    "conversation_remained_open": true
+  },
+  "physical_microphone_and_speaker": "Unverified by the user trial screenshot."
+}

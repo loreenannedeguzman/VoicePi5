@@ -1,0 +1,381 @@
+{
+  "version": "0.10.24",
+  "pdf": {
+    "name": "antiqua et nova.pdf",
+    "sha256": "9ebffdf31517727a126ffc60d389dfeab8c1e36340b23c0b976f8fc4d916c872",
+    "bytes": 987262,
+    "sources": [
+      {
+        "source": "antiqua et nova.pdf",
+        "kind": "document",
+        "passages": 35
+      }
+    ],
+    "issues": []
+  },
+  "pdf_trial": [
+    {
+      "prompt": "how does the document define artificial intelligence",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "The document cites John McCarthy's definition of artificial intelligence as making a machine behave in ways that would be called intelligent if a human were so behaving. The document notes that intelligence in AI is understood functionally, presuming that human mind activities can be broken down into digitized steps that machines can replicate.",
+      "evidence": [
+        {
+          "source": "antiqua et nova.pdf",
+          "locator": "page 2",
+          "digest": "9ebffdf31517727a126ffc60d389dfeab8c1e36340b23c0b976f8fc4d916c872"
+        },
+        {
+          "source": "antiqua et nova.pdf",
+          "locator": "page 3",
+          "digest": "9ebffdf31517727a126ffc60d389dfeab8c1e36340b23c0b976f8fc4d916c872"
+        }
+      ]
+    },
+    {
+      "prompt": "what dicastery emitted the document",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "The document was emitted by the Dicastery for the Doctrine of the Faith and the Dicastery for Culture and Education.",
+      "evidence": [
+        {
+          "source": "antiqua et nova.pdf",
+          "locator": "page 1",
+          "digest": "9ebffdf31517727a126ffc60d389dfeab8c1e36340b23c0b976f8fc4d916c872"
+        },
+        {
+          "source": "antiqua et nova.pdf",
+          "locator": "page 19",
+          "digest": "9ebffdf31517727a126ffc60d389dfeab8c1e36340b23c0b976f8fc4d916c872"
+        }
+      ]
+    },
+    {
+      "prompt": "who are the signatories of the document",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "The signatories of the document are Víctor Manuel Cardinal Fernández (Prefect), José Cardinal Tolentino de Mendonça (Prefect), Monsignor Armando Matteo (Secretary, Doctrinal Section), and Most Reverend Paul Tighe (Secretary, Culture Section).",
+      "evidence": [
+        {
+          "source": "antiqua et nova.pdf",
+          "locator": "page 19",
+          "digest": "9ebffdf31517727a126ffc60d389dfeab8c1e36340b23c0b976f8fc4d916c872"
+        }
+      ]
+    },
+    {
+      "prompt": "when and where was it given?",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "The document was given in Rome, at the offices of the Dicastery for the Doctrine of the Faith and the Dicastery for Culture and Education, on 28 January 2025.",
+      "evidence": [
+        {
+          "source": "antiqua et nova.pdf",
+          "locator": "page 19",
+          "digest": "9ebffdf31517727a126ffc60d389dfeab8c1e36340b23c0b976f8fc4d916c872"
+        }
+      ]
+    },
+    {
+      "prompt": "by what is a person's perfection measured?",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "A person's perfection is measured by the depth of their charity rather than the information or knowledge they possess.",
+      "evidence": [
+        {
+          "source": "antiqua et nova.pdf",
+          "locator": "page 19",
+          "digest": "9ebffdf31517727a126ffc60d389dfeab8c1e36340b23c0b976f8fc4d916c872"
+        }
+      ]
+    }
+  ],
+  "official_document": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html",
+  "archive": {
+    "name": "PiVoxTEST-AI221-v1.zip",
+    "sha256": "b55090557c0d27567eb09d8c715a1958c77a03f908a824cc20b7dde076f61cb2",
+    "bytes": 9284093,
+    "sources": [
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/INDEX.md",
+        "kind": "document",
+        "passages": 1
+      },
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+        "kind": "document",
+        "passages": 2
+      },
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/data/RUL_FD001.txt",
+        "kind": "document",
+        "passages": 3
+      },
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/data/RUL_FD004.txt",
+        "kind": "document",
+        "passages": 8
+      },
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+        "kind": "document",
+        "passages": 2
+      },
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "kind": "document",
+        "passages": 5
+      },
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/results/loeo_all_results.csv",
+        "kind": "document",
+        "passages": 8
+      },
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+        "kind": "document",
+        "passages": 1
+      },
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+        "kind": "document",
+        "passages": 2
+      },
+      {
+        "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+        "kind": "document",
+        "passages": 11
+      }
+    ],
+    "issues": [],
+    "members": [
+      {
+        "name": "PiVoxTEST-AI221/INDEX.md",
+        "bytes": 701
+      },
+      {
+        "name": "PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+        "bytes": 2442
+      },
+      {
+        "name": "PiVoxTEST-AI221/data/RUL_FD001.txt",
+        "bytes": 429
+      },
+      {
+        "name": "PiVoxTEST-AI221/data/RUL_FD004.txt",
+        "bytes": 1084
+      },
+      {
+        "name": "PiVoxTEST-AI221/papers/AI221 Proposal.pdf",
+        "bytes": 78066
+      },
+      {
+        "name": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+        "bytes": 449142
+      },
+      {
+        "name": "PiVoxTEST-AI221/results/loeo_all_results.csv",
+        "bytes": 11004
+      },
+      {
+        "name": "PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+        "bytes": 247
+      },
+      {
+        "name": "PiVoxTEST-AI221/results/loeo_summary_mean_std.csv",
+        "bytes": 3636
+      },
+      {
+        "name": "PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+        "bytes": 8891953
+      }
+    ],
+    "paper": {
+      "member": "PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+      "sha256": "862eddea596e6475932c38559a4af099f6b9ec3d997304dc989bddd80fd921e6",
+      "abstract_on": [
+        "page 1"
+      ],
+      "title": "Classical Machine Learning"
+    },
+    "lookup": {
+      "Read the abstract of the final paper.": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/INDEX.md",
+          "locator": "lines 1–10",
+          "score": 0.852
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "score": 0.7217
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 4",
+          "score": 0.6851
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 3",
+          "score": 0.5961
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 2",
+          "score": 0.5172
+        }
+      ],
+      "What are the files inside P-Box Test AI 221?": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/INDEX.md",
+          "locator": "lines 1–10",
+          "score": 0.8357
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+          "locator": "lines 1–34",
+          "score": 0.6858
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "score": 0.6705
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/results/loeo_significance_tests.csv",
+          "locator": "rows 2–5",
+          "score": 0.6522
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 1",
+          "score": 0.5513
+        }
+      ],
+      "Extract the files inside. Pbox test AI 221 zip.": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/INDEX.md",
+          "locator": "lines 1–10",
+          "score": 0.8252
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/data/CMAPSS dataset readme.txt",
+          "locator": "lines 1–34",
+          "score": 0.7034
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 1",
+          "score": 0.6636
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 2",
+          "score": 0.5829
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 1",
+          "score": 0.5444
+        }
+      ],
+      "What are the main findings of NASA FINAL PAPER?": [
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 2",
+          "score": 0.7938
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/papers/NASA_FINAL_PAPER.pdf",
+          "locator": "page 4",
+          "score": 0.7487
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 1",
+          "score": 0.7294
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/slides/NASA Graphical Abstract.pptx",
+          "locator": "slide 10",
+          "score": 0.6702
+        },
+        {
+          "source": "PiVoxTEST-AI221-v1.zip/PiVoxTEST-AI221/INDEX.md",
+          "locator": "lines 1–10",
+          "score": 0.6681
+        }
+      ]
+    },
+    "standalone_members_dir": false
+  },
+  "zip_trial": [
+    {
+      "prompt": "Read the abstract of the final paper.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "evidence": []
+    },
+    {
+      "prompt": "What are the files inside P-Box Test AI 221?",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "evidence": []
+    },
+    {
+      "prompt": "Extract the files inside. Pbox test AI 221 zip.",
+      "origin": "microphone_transcript",
+      "status": "unknown",
+      "answer": "I don't know",
+      "evidence": []
+    }
+  ],
+  "same_zip_api_replay": [
+    {
+      "prompt": "Summarize the abstract of NASA_FINAL_PAPER.pdf from the selected ZIP. Cite the page.",
+      "status": "unknown",
+      "answer": "I don't know",
+      "elapsed_ms": 3192,
+      "evidence": []
+    },
+    {
+      "prompt": "Compare the objective in AI221 Proposal.pdf with the results reported in NASA_FINAL_PAPER.pdf. Cite the relevant page from both PDFs.",
+      "status": "unknown",
+      "answer": "I don't know",
+      "elapsed_ms": 9698,
+      "evidence": []
+    }
+  ],
+  "standalone_member_api_replay": {
+    "prompt": "What does the abstract say about the models evaluated and the main result?",
+    "source": "NASA_FINAL_PAPER.pdf",
+    "sha256": "862eddea596e6475932c38559a4af099f6b9ec3d997304dc989bddd80fd921e6",
+    "status": "answered",
+    "answer": "The abstract discusses remaining useful life prediction using classical machine learning on the NASA N-CMAPSS dataset. The models evaluated in the abstract are Ridge Regression, Random Forest, and XGBoost compared against a naive mean baseline. The main result reported is that XGBoost achieves the strongest overall performance among the tested models with MAE = 11.299, RMSE = 15.561, R^2 = 0.633, and the lowest maintenance decision cost.",
+    "evidence": [
+      {
+        "evidence_id": "E1",
+        "source": "NASA_FINAL_PAPER.pdf",
+        "locator": "page 1",
+        "kind": "document",
+        "digest": "862eddea596e6475932c38559a4af099f6b9ec3d997304dc989bddd80fd921e6",
+        "id": "p1",
+        "quotes": [
+          "Remaining Useful Life (RUL) prediction is a central task in predictive maintenance, where models estimate how many operating cycles remain before a system reaches failure.",
+          "Ridge Regression, Random Forest, and XGBoost are compared against a naive mean baseline using predictive accuracy, asymmetric RUL scoring, residual analysis by degradation phase, feature diagnostics, and a decision-aware maintenance cost layer.",
+          "Results show that XGBoost achieves the strongest overall performance among the tested models, with MAE = 11.299, RMSE = 15.561,R 2 = 0.633, and the lowest maintenance decision cost."
+        ]
+      }
+    ],
+    "elapsed_ms": 8107,
+    "pages": 5
+  },
+  "pi_receipts": {
+    "original_trial_and_archive_audit": "1296",
+    "zip_replay": "1297",
+    "standalone_pdf": "1298"
+  }
+}

@@ -1,0 +1,54 @@
+:root { color-scheme: light; font-family: 'Segoe UI', system-ui, sans-serif; color: #182f35; background: #f5f7f7; line-height: 1.5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.top { background: #13343a; padding: .9rem max(1rem, calc((100vw - 86rem) / 2)); }
+.top a { color: white; font-weight: 650; letter-spacing: .03em; text-decoration: none; }
+main { max-width: 88rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); }
+.head { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-start; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.04em; margin: 0 0 .25rem; }
+h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+p { margin: .35rem 0; }
+.secondary { color: #53676a; font-size: .86rem; }
+.refresh { margin-top: .35rem; }
+button, input, select { border: 1px solid #aababb; border-radius: .45rem; padding: .52rem .72rem; background: white; color: inherit; font: inherit; }
+button { cursor: pointer; font-weight: 600; }
+.refresh button { background: #145c57; color: white; border-color: #145c57; }
+button:disabled { opacity: .56; cursor: default; }
+:focus-visible { outline: 3px solid #cc790a; outline-offset: 2px; }
+#status { min-height: 1.35rem; color: #4b6264; font-size: .88rem; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; margin: .75rem 0 1.25rem; }
+.metric, .card { background: #fff; border: 1px solid #dbe4e4; border-radius: .7rem; padding: 1rem; }
+.metric strong { display: block; color: #145c57; font-weight: 700; font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+.metric span { display: block; }
+.card { margin-bottom: 1rem; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .65rem; margin-bottom: .8rem; }
+.filters label { font-size: .84rem; font-weight: 600; }
+.filters input, .filters select { margin-top: .25rem; width: 100%; min-width: 0; }
+.table-wrap { overflow: auto; margin-top: .6rem; border: 1px solid #dbe4e4; border-radius: .45rem; }
+table { width: 100%; min-width: 53rem; border-collapse: collapse; text-align: left; }
+th, td { padding: .65rem .8rem; vertical-align: top; border-bottom: 1px solid #e6ecec; }
+th { background: #eaf2f1; font-size: .85rem; }
+td { font-size: .9rem; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+.detail { display: block; color: #53676a; font-size: .79rem; }
+a { color: #0e625c; }
+.pagination { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: .8rem; }
+.category-line { display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr minmax(6rem, auto); gap: .5rem; align-items: center; max-width: 54rem; padding: .3rem 0; }
+meter { width: 100%; accent-color: #197971; }
+summary { cursor: pointer; font-weight: 650; }
+#schemas h3 { margin-bottom: .2rem; }
+#schemas ul { margin-top: .2rem; padding-left: 1.2rem; }
+@media (max-width: 650px) { .pagination { flex-wrap: wrap; } .category-line { grid-template-columns: minmax(6rem, 1fr) 1fr auto; } }
+.geography, .branch-characteristics { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .65rem; margin: .85rem 0; }
+.geography section, .branch-characteristics section { border: 1px solid #dbe4e4; padding: .75rem; border-radius: .45rem; }
+.geography h3, .branch-characteristics h3 { margin: 0 0 .35rem; font-size: .96rem; }
+.geography .category-line { grid-template-columns: minmax(7.5rem, 1fr) minmax(2rem, 1fr) auto; }
+.branch-characteristics ul, #expansion-evidence ul { margin: .3rem 0; padding-left: 1.25rem; }
+.scenario-inputs { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+#operating-costs article + article { border-top: 1px solid #dbe4e4; padding-top: .6rem; margin-top: .6rem; }
+.operations nav { display: flex; flex-wrap: wrap; gap: .9rem; }
+.operations h3 { font-size: .98rem; margin-bottom: .35rem; }
+.operations .branch-operations { max-height: 29rem; }
+.operations .branch-operations th { position: sticky; top: 0; }
+.operations-summaries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1rem; }
+.operations-summaries table { min-width: 27rem; }

@@ -1,0 +1,514 @@
+{
+  "version": "0.10.17",
+  "pi_release": "a631a1b110bfcdc4",
+  "pi_unit_tests": 49,
+  "owner_report": {
+    "origin": "owner’s microphone trial transcript",
+    "error": "Hermes run state was failed",
+    "elapsed_seconds": 50.7
+  },
+  "inbox_check": {
+    "gmail_intent": true,
+    "subject": "MENU",
+    "candidates": 1,
+    "exact_matches": 1,
+    "sha256": "a602a05a9bc172fa5cb4d29f7204365ed3ee1915cf8d5aaec0d228e7b6cc08b5",
+    "body_chars": 2,
+    "attachments": [
+      {
+        "name": "1L Cycle-Menu 2026.xlsx",
+        "bytes": 4522439,
+        "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ]
+  },
+  "workbook_check": {
+    "source_sha256": "8e0f0926654213091f34b08c17be8ec9c5483b6b3e0c9264185eb3a311775b3a",
+    "sections": {
+      "January 2026": {
+        "days": 31,
+        "items": 248
+      },
+      "February 2026": {
+        "days": 29,
+        "items": 231
+      },
+      "March 2026": {
+        "days": 32,
+        "items": 250
+      },
+      "April 2026": {
+        "days": 33,
+        "items": 263
+      },
+      "May 2026": {
+        "days": 35,
+        "items": 260
+      },
+      "June 2026": {
+        "days": 30,
+        "items": 252
+      },
+      "July 2026": {
+        "days": 31,
+        "items": 238
+      },
+      "August 2026": {
+        "days": 31,
+        "items": 240
+      },
+      "September 2026": {
+        "days": 29,
+        "items": 229
+      },
+      "October 2026": {
+        "days": 32,
+        "items": 243
+      },
+      "November 2026": {
+        "days": 29,
+        "items": 227
+      },
+      "December 2026": {
+        "days": 42,
+        "items": 317
+      }
+    },
+    "bytes": 228102,
+    "scope": "identified menu schedules"
+  },
+  "browser_replay": {
+    "stage": "complete",
+    "browser": "Chromium on Pi",
+    "input": "typed replay of the spoken prompt",
+    "seconds": 8.31,
+    "source": {
+      "subject": "MENU",
+      "message_sha256": "a602a05a9bc172fa5cb4d29f7204365ed3ee1915cf8d5aaec0d228e7b6cc08b5",
+      "source": "1L Cycle-Menu 2026.xlsx",
+      "source_sha256": "8e0f0926654213091f34b08c17be8ec9c5483b6b3e0c9264185eb3a311775b3a",
+      "sections": 12,
+      "days": 384,
+      "menu_entries": 2998
+    },
+    "rendered": {
+      "title": "One L Cycle menu",
+      "sections": 12,
+      "cards": 384,
+      "items": 2998,
+      "style": "grid",
+      "captured": 616,
+      "width": 616,
+      "links": 12
+    },
+    "narrow_layout": {
+      "viewport": 255,
+      "content": 255
+    },
+    "download": {
+      "name": "Menu website.html",
+      "bytes": 228102,
+      "sha256": "235a4124bd5c8ce9bc3de6fa2bcd074bce4f08ab5bbcabb70566d88bc8c062d4",
+      "verified": true
+    },
+    "preview_received": true,
+    "month_navigation": true,
+    "other_conversation_denied": true,
+    "invalid_preview_key_denied": true,
+    "unrelated_workbook_tabs_excluded": true
+  },
+  "owner_regressions": {
+    "stage": "complete",
+    "checks": {
+      "pdf_summary": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+        ],
+        "answer_chars": 620,
+        "elapsed_seconds": 0.61,
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "evidence_pages": [
+          "page 3",
+          "page 4",
+          "page 19",
+          "page 21",
+          "page 32",
+          "page 33"
+        ]
+      },
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 354,
+        "elapsed_seconds": 0.0
+      },
+      "open_pdf": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 92,
+        "elapsed_seconds": 0.65
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "citations": [],
+        "answer_chars": 93,
+        "elapsed_seconds": 0.65
+      },
+      "paragraph_38": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+        ],
+        "answer_chars": 184,
+        "elapsed_seconds": 3.75
+      },
+      "spoken_presentation": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "Family School Formation Program Launch_90c92def-1c55-4783-a62c-c78005c5fd11.pptx"
+        ],
+        "answer_chars": 120,
+        "elapsed_seconds": 0.6,
+        "download_verified": true
+      },
+      "search_official": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [
+          "Vatican doctrinal documents index"
+        ],
+        "answer_chars": 186,
+        "elapsed_seconds": 0.6
+      },
+      "open_suggested_declaration": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ],
+        "answer_chars": 71,
+        "elapsed_seconds": 0.6,
+        "citation_urls": [
+          "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20240402_dignitas-infinita_en.html"
+        ]
+      },
+      "unrelated_conversation": {
+        "passed": true,
+        "status": "clarification",
+        "citations": [],
+        "answer_chars": 72,
+        "elapsed_seconds": 0.0
+      },
+      "farewell": {
+        "passed": true,
+        "status": "farewell",
+        "citations": [],
+        "answer_chars": 8,
+        "elapsed_seconds": 0.0
+      },
+      "checklist_read": {
+        "passed": true,
+        "status": "local",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 1623,
+        "elapsed_seconds": 0.6
+      },
+      "checklist_followup": {
+        "passed": true,
+        "status": "answered",
+        "citations": [
+          "beach_checklist.txt"
+        ],
+        "answer_chars": 69,
+        "elapsed_seconds": 0.0
+      }
+    }
+  },
+  "core_regressions": {
+    "stage": "complete",
+    "checks": {
+      "downloads": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.01,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Downloads",
+          "file_count": 7,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "documents": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Documents",
+          "file_count": 53,
+          "folder_count": 1,
+          "truncated": false
+        }
+      },
+      "workspace": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.0,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": "",
+        "inventory": {
+          "folder": "Workspace",
+          "file_count": 0,
+          "folder_count": 0,
+          "truncated": false
+        }
+      },
+      "spoken_title_variant": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.81,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 1,
+        "language": null,
+        "error": ""
+      },
+      "music_play": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.85,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "page_ten": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.8,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "music_other": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.84,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "spanish_text": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.09,
+        "stages": [
+          "completed"
+        ],
+        "citations": [],
+        "coverage": null,
+        "pdf_page": null,
+        "language": "es",
+        "error": ""
+      },
+      "first_complete_sentence": {
+        "passed": true,
+        "status": "local",
+        "elapsed_seconds": 0.82,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 10",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": 10,
+        "language": null,
+        "error": ""
+      },
+      "whole_pdf": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.85,
+        "stages": [
+          "accepted",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "page 3",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 4",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 19",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 21",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 32",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          },
+          {
+            "locator": "page 33",
+            "source": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026).pdf"
+          }
+        ],
+        "coverage": {
+          "document": "Encyclical Letter of His Holiness Leo XIV Magnifica Humanitas (15 May 2026)",
+          "pages": 47,
+          "readable_pages": 47,
+          "pages_in_evidence": 47,
+          "method": "verified_cache"
+        },
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "contextual_web_search": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.85,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      },
+      "explicit_website": {
+        "passed": true,
+        "status": "answered",
+        "elapsed_seconds": 0.87,
+        "stages": [
+          "reading_web",
+          "completed"
+        ],
+        "citations": [
+          {
+            "locator": "web page opening",
+            "source": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+            "url": "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
+          }
+        ],
+        "coverage": null,
+        "pdf_page": null,
+        "language": null,
+        "error": ""
+      }
+    }
+  },
+  "owner_live_retest": {
+    "origin": "microphone_transcript",
+    "website": {
+      "subject": "MENU",
+      "message_sha256": "a602a05a9bc172fa5cb4d29f7204365ed3ee1915cf8d5aaec0d228e7b6cc08b5",
+      "source": "1L Cycle-Menu 2026.xlsx",
+      "source_sha256": "8e0f0926654213091f34b08c17be8ec9c5483b6b3e0c9264185eb3a311775b3a",
+      "sections": 12,
+      "days": 384,
+      "menu_entries": 2998
+    },
+    "file": {
+      "name": "Menu website.html",
+      "bytes": 228096,
+      "sha256": "bcd088fd51e80d4bd063e3be1fdfd813ac577e59eda2f5ab5d824bb5a9fb3c24",
+      "readback_verified": true
+    },
+    "github": {
+      "requests": [
+        {
+          "status": "unknown",
+          "artifacts": 0
+        },
+        {
+          "status": "unknown",
+          "artifacts": 0
+        }
+      ],
+      "exposed_github_tools": [
+        "inspect_github"
+      ],
+      "write_action_available": false
+    },
+    "farewell_verified": true,
+    "elapsed_seconds": 5.5,
+    "timing_source": "Owner browser activity"
+  }
+}

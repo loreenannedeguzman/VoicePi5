@@ -1,0 +1,447 @@
+{
+  "version": "0.10.45",
+  "pi_release": "0736a8f204b0481f",
+  "unit_tests_passed": 69,
+  "replayed_prompts": 7,
+  "live_01044_receipts": [
+    {
+      "id": "kuCApneb1KMMFvNsImhtN00xoa1OP0bY",
+      "origin": "typed",
+      "status": "answered",
+      "speech_text": "In year 1, you study Foundations of Applied Intelligence, Introduction to Computing and Programming, Linear Algebra for Intelligence Systems and Object-Oriented Programming. In year 2, you study Probability and Statistics for Intelligence, Principles of Machine Learning, Deep Learning Fundamentals and Data Engineering for AI. In year 3, you study Natural Language Processing, Computer Vision, Large Language Models and Generative AI and Capstone Project I. In year 4, you study Trustworthy and Explainable AI, Capstone Project II, Advanced Topics in Applied Intelligence and Internship and Practicum in Applied Intelligence.",
+      "prompt": "I'd like you to examine the BS Applied Intelligence curriculum. Explain how the entire four-year program ",
+      "inventory": false,
+      "sources": [
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 1",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf @ page 1",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf @ page 2",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 3",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 4",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 5",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 6",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 7"
+      ]
+    },
+    {
+      "id": "P-FjyGo7rTy3VVWsvwFK-1bO-jIYZ-kE",
+      "origin": "typed",
+      "status": "answered",
+      "speech_text": null,
+      "prompt": "I want to understand how a student progresses from basic programming and mathematics to advanced artifici",
+      "inventory": false,
+      "sources": [
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 3",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 7",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 4",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 5"
+      ]
+    },
+    {
+      "id": "ttmQ-yQIXmknzdH-A6Ew3gaWDWc6GqdI",
+      "origin": "typed",
+      "status": "answered",
+      "speech_text": null,
+      "prompt": "Using the BS Applied Intelligence curriculum and the university's organizational structure:\n\nIdentify the",
+      "inventory": false,
+      "sources": [
+        "ME4 Documents.zip/UAI_Org_Chart.pdf @ page 1",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 5",
+        "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf @ page 4"
+      ]
+    },
+    {
+      "id": "DfQjackkLLGFGv5gITpWKonjf-Bjqr2O",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "speech_text": null,
+      "prompt": "What are the files in my document folder?",
+      "inventory": false,
+      "sources": [
+        "ME4 Documents.zip @ ZIP member directory"
+      ]
+    }
+  ],
+  "live_audio_01044": "Narration text was recorded. Playback is not established by the historical receipts.",
+  "checks": {
+    "ok": true,
+    "flowchart_checked": true,
+    "eligibility_answered": true,
+    "singular_and_plural_folder_routing": true,
+    "summary_text_improved": true,
+    "source_receipts_replayed": 4
+  },
+  "deployed_browser_api": {
+    "version": "0.10.45",
+    "semester_rows": 8,
+    "synoptic_audio_delivered": true,
+    "wav_duration_seconds": 39.26,
+    "folder_singular": true,
+    "archive_inventory": true,
+    "grouped_cross_school_links": true,
+    "benchmark_adapter": true
+  },
+  "limitations": "The browser API returned a valid summary WAV. The replay did not exercise physical microphone capture or speaker playback.",
+  "replay": [
+    {
+      "prompt": "What are the files in ME4 documents?",
+      "origin": "typed",
+      "status": "local",
+      "answer": "ME4 Documents.zip contains 6 files.",
+      "table": null,
+      "speech_text": null,
+      "inventory": {
+        "file_count": null,
+        "folder_count": null
+      },
+      "sources": [
+        {
+          "source": "ME4 Documents.zip",
+          "locator": "ZIP member directory"
+        }
+      ],
+      "ms": 19
+    },
+    {
+      "prompt": "I'd like you to examine the BS Applied Intelligence curriculum. Explain how the entire four-year program is structured. Start with the total number of units and courses, then walk me through the eight semesters, identifying the major AI subjects, mathematics subjects, computing subjects, and the capstone and internship requirements.\n\nAfter that, explain how the program progresses from foundational subjects to advanced AI subjects.\n\nWhich subjects would you consider the most important foundations for studying machine learning? Explain your reasoning using the curriculum.\n\nHow many units are allocated to the major Applied Intelligence courses, and what percentage of the entire program does that represent?\n\nFinally, summarize the curriculum in a way that would help an incoming student understand what they will learn throughout the four years. Read your summary aloud.",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "Bachelor of Science in Applied Intelligence (BSAI) has 152 units and 51 courses across 8 semesters. This is a hypothetical sample curriculum. The curriculum tables and flowchart agree on the unit loads for 8 semesters.\n\nCapstone and internship requirements\nCAP 301 — Capstone Project I (3 units). Entry requirement: AI 304. Team-based proposal, requirements, design, and prototype of an applied intelligence system.\nCAP 401 — Capstone Project II (3 units). Entry requirement: CAP 301. Implementation, evaluation, defense, and documentation of the capstone intelligent system.\nAI 405 — Internship and Practicum in Applied Intelligence (6 units). Entry requirement: at least 120 units earned. Supervised industry internship of at least 240 hours with a reflective portfolio and final report.\n\nFoundations and why they matter\nAI 202 — Principles of Machine Learning lists AI 101, AI 102 as its direct prerequisites.\nAI 102 — Linear Algebra for Intelligence Systems. Vectors and matrices represent data, model inputs, and weights. The catalog lists it as a prerequisite for AI 201 and AI 202.\nAI 101 — Foundations of Applied Intelligence. History and scopes of AI; intelligent agents; search; survey of applied AI across industries; ethics of intelligent systems. The catalog lists it as a prerequisite for AI 202.\nMT 112 — Calculus for Intelligence Systems. Rates of change and optimization help explain how models learn by reducing a loss. The catalog lists it as a prerequisite for MT 211.\nAI 201 — Probability and Statistics for Intelligence. Probability and statistics help you reason about uncertainty and evaluate results from samples. It is scheduled alongside AI 202 in the curriculum.\nMT 211 — Multivariate Calculus. Rates of change and optimization help explain how models learn by reducing a loss. It is scheduled alongside AI 202 in the curriculum.\nCS 101 — Introduction to Computing and Programming. Programming and algorithms let you implement, test, and debug models and data pipelines. The catalog lists it as a prerequisite for CS 102 and CS 202.\nMT 111 — Discrete Mathematics. Logic and discrete structures support algorithms and symbolic reasoning. The catalog lists it as a prerequisite for AI 102, MT 112, and AI 205.\nCS 102 — Object-Oriented Programming. Programming and algorithms let you implement, test, and debug models and data pipelines. The catalog lists it as a prerequisite for CS 201.\n\nHow AI study advances\nAI 202 — Principles of Machine Learning. You learn to choose and evaluate models for prediction or finding patterns.\nAI 203 — Deep Learning Fundamentals. The focus shifts to training layered neural networks and understanding how backpropagation updates them.\nAI 305 — Large Language Models and Generative AI. The focus shifts to adapting and evaluating generative models, including systems that retrieve context before generating an answer.\n\nPrerequisite pathways\nAI 202 — Principles of Machine Learning → AI 307 — AI Ethics, Safety and Governance\nAI 202 — Principles of Machine Learning → AI 203 — Deep Learning Fundamentals → AI 302 — Computer Vision\nAI 202 — Principles of Machine Learning → AI 203 — Deep Learning Fundamentals → AI 308 — Applied Intelligence Elective I\nAI 202 — Principles of Machine Learning → AI 303 — Reinforcement Learning → AI 306 — Robotics and Embodied Intelligence\nAI 202 — Principles of Machine Learning → AI 203 — Deep Learning Fundamentals → AI 301 — Natural Language Processing → AI 305 — Large Language Models and Generative AI\n\nApplied Intelligence Core accounts for 72 of 152 units, or 47.4% of the program, across 23 courses.\n\nSummary for an incoming student\nIn year 1, you learn to write programs and build the mathematical foundations for reasoning and modeling. In year 2, you use probability to reason about uncertainty, train and evaluate machine-learning models, begin training neural networks, and build the pipelines that supply those models with data. In year 3, you apply AI to language, images and video, generative models, and robotics, consider the risks and responsibilities of deploying AI, and design and prototype your capstone system. In year 4, you evaluate how reliable and explainable AI systems are, evaluate and defend your capstone, and apply your skills in an industry internship.",
+      "table": {
+        "columns": [
+          "Semester",
+          "Units",
+          "Courses by area"
+        ],
+        "rows": [
+          [
+            "First Year — First Semester",
+            20,
+            "Applied Intelligence Core — AI 101 — Foundations of Applied Intelligence\nComputing & Systems — CS 101 — Introduction to Computing and Programming\nMathematics — MT 111 — Discrete Mathematics\nOther requirements — GE 101 — Understanding the Self · GE 102 — Readings in Philippine History · PE 101 — Movement Competency Training · NT 101 — National Service Training Program 1"
+          ],
+          [
+            "First Year — Second Semester",
+            20,
+            "Applied Intelligence Core — AI 102 — Linear Algebra for Intelligence Systems\nComputing & Systems — CS 102 — Object-Oriented Programming\nMathematics — MT 112 — Calculus for Intelligence Systems\nOther requirements — GE 103 — Purposive Communication · GE 104 — Science, Technology and Society · PE 102 — Exercise-Based Fitness Activities · NT 102 — National Service Training Program 2"
+          ],
+          [
+            "Second Year — First Semester",
+            20,
+            "Computing & Systems — CS 201 — Data Structures and Algorithms · CS 202 — Computer Organization and Architecture\nApplied Intelligence Core — AI 201 — Probability and Statistics for Intelligence · AI 202 — Principles of Machine Learning\nMathematics — MT 211 — Multivariate Calculus\nOther requirements — GE 105 — Ethics · PE 103 — Team and Individual Sports"
+          ],
+          [
+            "Second Year — Second Semester",
+            20,
+            "Applied Intelligence Core — AI 203 — Deep Learning Fundamentals · AI 204 — Data Engineering for AI · AI 205 — Symbolic Logic and Knowledge Representation\nComputing & Systems — CS 203 — Database Systems · CS 204 — Operating Systems and Concurrency\nOther requirements — GE 106 — Art Appreciation · PE 104 — Outdoor and Adventure Activities"
+          ],
+          [
+            "Third Year — First Semester",
+            21,
+            "Applied Intelligence Core — AI 301 — Natural Language Processing · AI 302 — Computer Vision · AI 303 — Reinforcement Learning · AI 304 — AI Systems Deployment and MLOps\nData Science — DS 301 — Big Data Analytics\nMathematics — MT 311 — Optimization Methods\nOther requirements — GE 107 — The Contemporary World"
+          ],
+          [
+            "Third Year — Second Semester",
+            18,
+            "Applied Intelligence Core — AI 305 — Large Language Models and Generative AI · AI 306 — Robotics and Embodied Intelligence · AI 307 — AI Ethics, Safety and Governance · AI 308 — Applied Intelligence Elective I\nCapstone and internship — CAP 301 — Capstone Project I\nOther requirements — GE 108 — Communication for the Professions"
+          ],
+          [
+            "Fourth Year — First Semester",
+            18,
+            "Applied Intelligence Core — AI 401 — Trustworthy and Explainable AI · AI 402 — Multi-Agent Systems · AI 403 — Applied Intelligence Elective II · AI 404 — AI Product Management and Entrepreneurship\nCapstone and internship — CAP 401 — Capstone Project II\nOther requirements — GE 109 — Great Works and Modern Thought"
+          ],
+          [
+            "Fourth Year — Second Semester",
+            15,
+            "Capstone and internship — AI 405 — Internship and Practicum in Applied Intelligence\nApplied Intelligence Core — AI 406 — Advanced Topics in Applied Intelligence · AI 407 — Research Methods and Scientific Writing · AI 408 — Applied Intelligence Elective III"
+          ]
+        ],
+        "total": 8
+      },
+      "speech_text": "In year 1, you learn to write programs and build the mathematical foundations for reasoning and modeling. In year 2, you use probability to reason about uncertainty, train and evaluate machine-learning models, begin training neural networks, and build the pipelines that supply those models with data. In year 3, you apply AI to language, images and video, generative models, and robotics, consider the risks and responsibilities of deploying AI, and design and prototype your capstone system. In year 4, you evaluate how reliable and explainable AI systems are, evaluate and defend your capstone, and apply your skills in an industry internship.",
+      "inventory": {
+        "file_count": null,
+        "folder_count": null
+      },
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 2"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 6"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7"
+        }
+      ],
+      "ms": 311
+    },
+    {
+      "prompt": "I want to understand how a student progresses from basic programming and mathematics to advanced artificial intelligence.\n\nStart with the first-year subjects. Explain how Discrete Mathematics, Linear Algebra, Calculus and Programming prepare students for the second-year AI subjects.\n\nNow trace the progression from Principles of Machine Learning to Deep Learning Fundamentals, Natural Language Processing, Computer Vision, Reinforcement Learning and Large Language Models.\n\nFor each subject, identify its prerequisites according to the curriculum.\n\nSuppose a student has completed AI 202 but has not completed AI 203. Which subsequent subjects in the curriculum list AI 203 as a prerequisite? What about subjects that depend directly on AI 202?\n\nFinally, explain the difference between the progression through machine learning, deep learning and generative AI. Support your explanation with the actual course descriptions.",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "Foundations and why they matter\nAI 202 — Principles of Machine Learning lists AI 101, AI 102 as its direct prerequisites.\nAI 102 — Linear Algebra for Intelligence Systems. Vectors and matrices represent data, model inputs, and weights. The catalog lists it as a prerequisite for AI 201 and AI 202.\nAI 101 — Foundations of Applied Intelligence. History and scopes of AI; intelligent agents; search; survey of applied AI across industries; ethics of intelligent systems. The catalog lists it as a prerequisite for AI 202.\nMT 112 — Calculus for Intelligence Systems. Rates of change and optimization help explain how models learn by reducing a loss. The catalog lists it as a prerequisite for MT 211.\nCS 101 — Introduction to Computing and Programming. Programming and algorithms let you implement, test, and debug models and data pipelines. The catalog lists it as a prerequisite for CS 102 and CS 202.\nMT 111 — Discrete Mathematics. Logic and discrete structures support algorithms and symbolic reasoning. The catalog lists it as a prerequisite for AI 102, MT 112, and AI 205.\nCS 102 — Object-Oriented Programming. Programming and algorithms let you implement, test, and debug models and data pipelines. The catalog lists it as a prerequisite for CS 201.\n\nFirst-year preparation for second-year courses\nAI 101 — Foundations of Applied Intelligence → AI 202 — Principles of Machine Learning → AI 203 — Deep Learning Fundamentals\nCS 101 — Introduction to Computing and Programming → CS 102 — Object-Oriented Programming → CS 201 — Data Structures and Algorithms → AI 204 — Data Engineering for AI\nMT 111 — Discrete Mathematics → AI 205 — Symbolic Logic and Knowledge Representation\nMT 111 — Discrete Mathematics → AI 102 — Linear Algebra for Intelligence Systems → AI 201 — Probability and Statistics for Intelligence\nMT 111 — Discrete Mathematics → AI 102 — Linear Algebra for Intelligence Systems → AI 202 — Principles of Machine Learning → AI 203 — Deep Learning Fundamentals\n\nPrerequisite pathways\nMT 111 — Discrete Mathematics → AI 102 — Linear Algebra for Intelligence Systems → AI 202 — Principles of Machine Learning → AI 303 — Reinforcement Learning\nMT 111 — Discrete Mathematics → AI 102 — Linear Algebra for Intelligence Systems → AI 202 — Principles of Machine Learning → AI 203 — Deep Learning Fundamentals → AI 302 — Computer Vision\nMT 111 — Discrete Mathematics → AI 102 — Linear Algebra for Intelligence Systems → AI 202 — Principles of Machine Learning → AI 203 — Deep Learning Fundamentals → AI 301 — Natural Language Processing → AI 305 — Large Language Models and Generative AI\n\nWhich courses depend directly on each subject\nAI 203 is a direct prerequisite for AI 301 — Natural Language Processing, AI 302 — Computer Vision, and AI 308 — Applied Intelligence Elective I.\nAI 202 is a direct prerequisite for AI 203 — Deep Learning Fundamentals, AI 303 — Reinforcement Learning, and AI 307 — AI Ethics, Safety and Governance.\n\nWith AI 202 completed, you meet the listed course prerequisites for AI 203, AI 303, and AI 307. Completing AI 203 separately satisfies the prerequisite listed for its direct dependents.\n\nHow the course content changes\nAI 202 — Principles of Machine Learning. You learn to choose and evaluate models for prediction or finding patterns. Supervised and unsupervised learning: regression, trees, ensembles, clustering; model evaluation; scikit-learn practice. It builds on AI 101, AI 102 according to the prerequisite table.\nAI 203 — Deep Learning Fundamentals. The focus shifts to training layered neural networks and understanding how backpropagation updates them. Neural networks, backpropagation, CNNs and sequence models; training tricks; hands-on PyTorch laboratory. It builds on AI 202 according to the prerequisite table.\nAI 305 — Large Language Models and Generative AI. The focus shifts to adapting and evaluating generative models, including systems that retrieve context before generating an answer. Pretraining and fine-tuning, prompting, retrieval-augmented generation, agents, and evaluation of generative systems. It builds on AI 301 according to the prerequisite table.\n\nThe flowchart shows the semester sequence. The direct requirements and descriptions in the table come from the curriculum.",
+      "table": {
+        "columns": [
+          "Code",
+          "Course",
+          "Direct entry requirements",
+          "Catalog description"
+        ],
+        "rows": [
+          [
+            "AI 102",
+            "Linear Algebra for Intelligence Systems",
+            "MT 111",
+            "Vectors and matrices, orthogonality, eigen-decomposition, least squares and projections, with worked AI use cases."
+          ],
+          [
+            "AI 101",
+            "Foundations of Applied Intelligence",
+            "None",
+            "History and scopes of AI; intelligent agents; search; survey of applied AI across industries; ethics of intelligent systems."
+          ],
+          [
+            "MT 112",
+            "Calculus for Intelligence Systems",
+            "MT 111",
+            "Title and prerequisites listed"
+          ],
+          [
+            "CS 101",
+            "Introduction to Computing and Programming",
+            "None",
+            "Title and prerequisites listed"
+          ],
+          [
+            "MT 111",
+            "Discrete Mathematics",
+            "None",
+            "Title and prerequisites listed"
+          ],
+          [
+            "CS 102",
+            "Object-Oriented Programming",
+            "CS 101",
+            "Title and prerequisites listed"
+          ],
+          [
+            "AI 202",
+            "Principles of Machine Learning",
+            "AI 101, AI 102",
+            "Supervised and unsupervised learning: regression, trees, ensembles, clustering; model evaluation; scikit-learn practice."
+          ],
+          [
+            "AI 203",
+            "Deep Learning Fundamentals",
+            "AI 202",
+            "Neural networks, backpropagation, CNNs and sequence models; training tricks; hands-on PyTorch laboratory."
+          ],
+          [
+            "AI 301",
+            "Natural Language Processing",
+            "AI 203",
+            "Text processing, embeddings, sequence labeling, transformer architectures, and speech interfaces."
+          ],
+          [
+            "AI 302",
+            "Computer Vision",
+            "AI 203",
+            "Image formation, convolutional networks, detection and segmentation, vision transformers, video understanding."
+          ],
+          [
+            "AI 303",
+            "Reinforcement Learning",
+            "AI 202",
+            "Markov decision processes, dynamic programming, Q-learning, policy gradients, and applications to robotics."
+          ],
+          [
+            "AI 305",
+            "Large Language Models and Generative AI",
+            "AI 301",
+            "Pretraining and fine-tuning, prompting, retrieval-augmented generation, agents, and evaluation of generative systems."
+          ]
+        ],
+        "total": 12
+      },
+      "speech_text": null,
+      "inventory": {
+        "file_count": null,
+        "folder_count": null
+      },
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 3"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 7"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Course_Flowchart.pdf",
+          "locator": "page 2"
+        }
+      ],
+      "ms": 296
+    },
+    {
+      "prompt": "Using the BS Applied Intelligence curriculum and the university's organizational structure:\n\nIdentify the School of Computing and AI, its Dean and its department chairs.\n\nWhich department chairs appear most closely related to the subjects in the BS Applied Intelligence curriculum? Explain the connections using the course titles and the departments shown in the organizational chart.\n\nFor example, trace the academic areas associated with machine learning, robotics, natural language processing, computer vision, data analytics and AI ethics.\n\nWho are the respective department chairs, and what academic qualifications are listed for them?\n\nNow identify the Vice Chancellor to whom the schools report, and trace the reporting relationship from the Chancellor down to the relevant department chairs.\n\nFinally, explain which of your conclusions are explicitly established by the documents and which are reasonable academic associations rather than formally stated reporting or course ownership relationships.",
+      "origin": "typed",
+      "status": "answered",
+      "answer": "Dr. Lorraine P. Bautista is Dean of the School of Computing & AI. The chart lists Ph.D. Machine Learning (CMU).\n\nThe chart describes a hypothetical university with fictional names and credentials.\n\nReporting lines shown in the chart\nChancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista\n\nThe School of Computing & AI chair roster is Dr. Noah F. Garcia (AI Systems), Dr. Ingrid K. Tan (Machine Learning), Dr. Yusuf B. Ramos (Robotics & Vision) and Dr. Wafa H. Delgado (NLP & Speech). Their listed qualifications are in the table.\n\nAcademic matches within the requested school\nAI Systems (Dr. Noah F. Garcia) is a subject match for AI 304 — AI Systems Deployment and MLOps. The course content includes experiment tracking, CI/CD for models, containerized serving, drift monitoring, and responsible release.\nMachine Learning (Dr. Ingrid K. Tan) is a subject match for AI 202 — Principles of Machine Learning. The course content includes supervised and unsupervised learning: regression, trees, ensembles, clustering.\nRobotics & Vision (Dr. Yusuf B. Ramos) is a subject match for AI 302 — Computer Vision and AI 306 — Robotics and Embodied Intelligence. The course content includes image formation, convolutional networks, detection and segmentation, vision transformers, video understanding and kinematics, perception, motion planning, simulation and sim-to-real transfer, and robot learning.\nNLP & Speech (Dr. Wafa H. Delgado) is a subject match for AI 301 — Natural Language Processing. The course content includes text processing, embeddings, sequence labeling, transformer architectures, and speech interfaces.\n\nAcademic matches in other schools\nDr. Jonathan W. Ito chairs AI Ethics & Policy in School of Human & Social AI and is a subject match for AI 307 — AI Ethics, Safety and Governance and GE 105 — Ethics. The course content includes fairness and bias, privacy, model risk, regulation and audit, safety cases, and responsible deployment. The box appears under Dean Dr. Carlos E. Mendoza without a visible reporting line to the chair.\nDr. Bianca T. Ong chairs Data Analytics in School of Data & Decision Sci and is a subject match for DS 301 — Big Data Analytics. The course content includes distributed data processing, batch and stream analytics, and visualization of large-scale data. The chart links Dr. Bianca T. Ong to Dean Dr. Sofia R. Lim.\n\nThe organization chart supplies the people, credentials, and observed reporting lines. The curriculum supplies the course titles and descriptions. The academic matches above are inferred, and individual course ownership remains undetermined.",
+      "table": {
+        "columns": [
+          "Department",
+          "Chair",
+          "Listed qualifications",
+          "School",
+          "Reporting path shown",
+          "Related curriculum courses (inferred)"
+        ],
+        "rows": [
+          [
+            "AI Systems",
+            "Dr. Noah F. Garcia",
+            "Ph.D. CS (CMU)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, AI Systems Dr. Noah F. Garcia",
+            "AI 304 — AI Systems Deployment and MLOps"
+          ],
+          [
+            "Machine Learning",
+            "Dr. Ingrid K. Tan",
+            "Ph.D. Statistics (Wharton/UP)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, Machine Learning Dr. Ingrid K. Tan",
+            "AI 202 — Principles of Machine Learning"
+          ],
+          [
+            "Robotics & Vision",
+            "Dr. Yusuf B. Ramos",
+            "Ph.D. Robotics (Georgia Tech)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, Robotics & Vision Dr. Yusuf B. Ramos",
+            "AI 302 — Computer Vision · AI 306 — Robotics and Embodied Intelligence"
+          ],
+          [
+            "NLP & Speech",
+            "Dr. Wafa H. Delgado",
+            "Ph.D. Comp. Linguistics (Edinburgh)",
+            "School of Computing & AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Computing & AI Dr. Lorraine P. Bautista → Department Chair, NLP & Speech Dr. Wafa H. Delgado",
+            "AI 301 — Natural Language Processing"
+          ],
+          [
+            "AI Ethics & Policy",
+            "Dr. Jonathan W. Ito",
+            "Ph.D. Philosophy (Oxford)",
+            "School of Human & Social AI",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Human & Social AI Dr. Carlos E. Mendoza. The chair’s box is grouped under School of Human & Social AI without a visible connector to the dean.",
+            "AI 307 — AI Ethics, Safety and Governance · GE 105 — Ethics"
+          ],
+          [
+            "Data Analytics",
+            "Dr. Bianca T. Ong",
+            "Ph.D. Data Sci. (NYU)",
+            "School of Data & Decision Sci",
+            "Chancellor Dr. Amara V. Reyes → Vice Chancellor for Academic Affairs Dr. Helena M. Cruz → Dean, School of Data & Decision Sci Dr. Sofia R. Lim → Department Chair, Data Analytics Dr. Bianca T. Ong",
+            "DS 301 — Big Data Analytics"
+          ]
+        ],
+        "total": 6
+      },
+      "speech_text": null,
+      "inventory": {
+        "file_count": null,
+        "folder_count": null
+      },
+      "sources": [
+        {
+          "source": "ME4 Documents.zip/UAI_Org_Chart.pdf",
+          "locator": "page 1"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 5"
+        },
+        {
+          "source": "ME4 Documents.zip/BS_Applied_Intelligence_Curriculum.pdf",
+          "locator": "page 4"
+        }
+      ],
+      "ms": 205
+    },
+    {
+      "prompt": "What are the files in my document folder?",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "The Pi’s Documents folder has 0 files and 1 subfolder. The listing is in the conversation.",
+      "table": null,
+      "speech_text": null,
+      "inventory": {
+        "file_count": 0,
+        "folder_count": 1
+      },
+      "sources": [],
+      "ms": 1
+    },
+    {
+      "prompt": "What are the files in my Documents folder?",
+      "origin": "microphone_transcript",
+      "status": "local",
+      "answer": "The Pi’s Documents folder has 0 files and 1 subfolder. The listing is in the conversation.",
+      "table": null,
+      "speech_text": null,
+      "inventory": {
+        "file_count": 0,
+        "folder_count": 1
+      },
+      "sources": [],
+      "ms": 1
+    },
+    {
+      "prompt": "Bye-bye.",
+      "origin": "microphone_transcript",
+      "status": "farewell",
+      "answer": "Goodbye.",
+      "table": null,
+      "speech_text": null,
+      "inventory": {
+        "file_count": null,
+        "folder_count": null
+      },
+      "sources": [],
+      "ms": 0
+    }
+  ]
+}

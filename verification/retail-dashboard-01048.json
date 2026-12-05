@@ -1,0 +1,843 @@
+{
+  "date_manila": "2026-12-05",
+  "dashboard_url": "http://127.0.0.1:18797/retail/gdzQm8LYV7jiiqOaxA695oO7IY-ddZo1",
+  "version": "0.10.48",
+  "pi_release": "656b19b21f47bd2c",
+  "regression_tests": 74,
+  "live_http_state": {
+    "state": {
+      "stage": "completed",
+      "result": {
+        "status": "local",
+        "answer": "I read 1,555 product rows from 7-Eleven Convenience Store and 1,395 product rows from Mighty Mart and found 1,116 unique workbook matches. 718 rows are unmatched or uncertain. The workbook inventories are simulated. The largest absolute workbook price gap was Vaporesso Banana Pod 4ml, at 26.99 pesos per recorded pack. Tobacco & Vape had the largest average absolute gap, 9.13 pesos across 26 pairs. ShopMetro provided 2 exact-specification prices and 6 approximate references. 1,114 workbook matches lack a verified exact public price. Among workbook prices with an exact reference, 0 were above and 4 were below it.",
+        "cited": [
+          "E1",
+          "E2"
+        ],
+        "evidence": [
+          {
+            "evidence_id": "E1",
+            "source": "ME4 Documents.zip/7-11_Store_Inventory_v2_no_circular_refs.xlsx",
+            "locator": "Inventory",
+            "kind": "document",
+            "digest": "89b6b6e92a9bc0acf89b442a89f2176c27d6d91bcb9728da63c1de90388bfd7d",
+            "text": "Inventory contains 1555 product records."
+          },
+          {
+            "evidence_id": "E2",
+            "source": "ME4 Documents.zip/Mighty_Mart_Inventory.xlsx",
+            "locator": "Inventory",
+            "kind": "document",
+            "digest": "3a5fe3140c0d7cef720ea398608441806c522cde1711ac4881be7055943d5306",
+            "text": "Inventory contains 1395 product records."
+          }
+        ],
+        "claims": [],
+        "artifacts": [
+          {
+            "id": "gdzQm8LYV7jiiqOaxA695oO7IY-ddZo1",
+            "name": "Retail inventory.json",
+            "sha256": "d56cd116f1ca6576480981e073c95fcdc521e0ad9b6ec3817e185ea045227327",
+            "bytes": 1199234,
+            "url": "/api/artifacts/gdzQm8LYV7jiiqOaxA695oO7IY-ddZo1/Retail%20inventory.json",
+            "generated": true
+          }
+        ],
+        "speech_text": "I read 1,555 product rows from 7-Eleven Convenience Store and 1,395 product rows from Mighty Mart and found 1,116 unique workbook matches. 718 rows are unmatched or uncertain. The workbook inventories are simulated. The largest absolute workbook price gap was Vaporesso Banana Pod 4ml, at 26.99 pesos per recorded pack. Tobacco & Vape had the largest average absolute gap, 9.13 pesos across 26 pairs. Shop Metro provided 2 exact-specification prices and 6 approximate references. 1,114 workbook matches lack a verified exact public price. Among workbook prices with an exact reference, 0 were above and 4 were below it.",
+        "retail_dashboard": {
+          "url": "/retail/gdzQm8LYV7jiiqOaxA695oO7IY-ddZo1",
+          "id": "gdzQm8LYV7jiiqOaxA695oO7IY-ddZo1",
+          "matched": 1116,
+          "unmatched": 718,
+          "exact_quotes": 2,
+          "approximate_quotes": 6
+        }
+      },
+      "error": "",
+      "progress": {},
+      "elapsed_ms": 7655
+    },
+    "url": "/retail/gdzQm8LYV7jiiqOaxA695oO7IY-ddZo1",
+    "workbooks": [
+      {
+        "retailer": "7-Eleven Convenience Store",
+        "source": "ME4 Documents.zip/7-11_Store_Inventory_v2_no_circular_refs.xlsx",
+        "count": 1555,
+        "date": "2026-12-04",
+        "sheet": "Inventory"
+      },
+      {
+        "retailer": "Mighty Mart",
+        "source": "ME4 Documents.zip/Mighty_Mart_Inventory.xlsx",
+        "count": 1395,
+        "date": "2026-12-04",
+        "sheet": "Inventory"
+      }
+    ],
+    "prices": [
+      {
+        "product": "Pepsi Bottle 1.5L",
+        "a": 3782,
+        "b": 3336,
+        "difference": -446,
+        "market": {
+          "name": "Pepsi Black Pet 1.5L",
+          "url": "https://shopmetro.ph/product/pepsi-black-pet-1-5l/",
+          "price": 6625,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:14:44+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "product": "Pepsi Can 320ml",
+        "a": 3774,
+        "b": 3925,
+        "difference": 151,
+        "market": {
+          "name": "Pepsi Regular Can 320ml",
+          "url": "https://shopmetro.ph/product/pepsi-regular-can-320ml/",
+          "price": 3375,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:14:44+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "product": "Royal Bottle 500ml",
+        "a": 5063,
+        "b": 5350,
+        "difference": 287,
+        "market": {
+          "name": "Royal Tru Orange Pet 500ml",
+          "url": "https://shopmetro.ph/product/royal-tru-orange-pet-500ml/",
+          "price": 3825,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:14:44+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "product": "Mountain Dew Bottle 1.5L",
+        "a": 5380,
+        "b": 5742,
+        "difference": 362,
+        "market": {
+          "name": "Mountain Dew Pet 1.5L",
+          "url": "https://shopmetro.ph/product/mountain-dew-pet-1-5l/",
+          "price": 6625,
+          "status": "Exact specification",
+          "checked_at": "2026-12-04T17:14:44+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "product": "Coca-Cola Bottle 500ml",
+        "a": 7508,
+        "b": 6872,
+        "difference": -636,
+        "market": {
+          "name": "Coke Regular Pet 500ml",
+          "url": "https://shopmetro.ph/product/coke-regular-pet-500ml/",
+          "price": 3825,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:14:44+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "product": "Royal Can 330ml",
+        "a": 4997,
+        "b": 4521,
+        "difference": -476,
+        "market": {
+          "name": "Royal Tru-Orange Can 330ml",
+          "url": "https://shopmetro.ph/product/royal-tru-orange-can-330ml/",
+          "price": 3575,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:14:44+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "product": "Sprite Bottle 1.5L",
+        "a": 5071,
+        "b": 4820,
+        "difference": -251,
+        "market": {
+          "name": "Sprite Pet 1.5L",
+          "url": "https://shopmetro.ph/product/sprite-pet-1-5l/",
+          "price": 6700,
+          "status": "Exact specification",
+          "checked_at": "2026-12-04T17:14:44+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "product": "Mountain Dew Grilled Bottle 1.5L",
+        "a": 1011,
+        "b": null,
+        "difference": null,
+        "market": {
+          "name": "Mountain Dew Pet 1.5L",
+          "url": "https://shopmetro.ph/product/mountain-dew-pet-1-5l/",
+          "price": 6625,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:14:44+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      }
+    ],
+    "market_time": "2026-12-04T17:14:44+00:00",
+    "checked_matches": 201,
+    "category": [
+      "Tobacco & Vape",
+      9.13,
+      26
+    ]
+  },
+  "staged_workflow": {
+    "release": "0.10.48",
+    "old_receipt": "DKckCCxNEDR_0rjI62PPVM84l4B51n48",
+    "match_count": 1116,
+    "unmatched_count": 718,
+    "workbooks": [
+      {
+        "source": "ME4 Documents.zip/7-11_Store_Inventory_v2_no_circular_refs.xlsx",
+        "retailer": "7-Eleven Convenience Store",
+        "sheet": "Inventory",
+        "date": "2026-12-04",
+        "schema": [
+          {
+            "column": "A",
+            "header": "SKU",
+            "field": "sku"
+          },
+          {
+            "column": "B",
+            "header": "Product Name",
+            "field": "name"
+          },
+          {
+            "column": "C",
+            "header": "Barcode",
+            "field": "barcode"
+          },
+          {
+            "column": "D",
+            "header": "Category",
+            "field": "category"
+          },
+          {
+            "column": "E",
+            "header": "Sub-Category",
+            "field": "subcategory"
+          },
+          {
+            "column": "F",
+            "header": "Brand",
+            "field": "brand"
+          },
+          {
+            "column": "G",
+            "header": "Supplier ID",
+            "field": ""
+          },
+          {
+            "column": "H",
+            "header": "Unit Price (PHP)",
+            "field": "price"
+          },
+          {
+            "column": "I",
+            "header": "Unit Cost (PHP)",
+            "field": "cost"
+          },
+          {
+            "column": "J",
+            "header": "Gross Margin %",
+            "field": ""
+          },
+          {
+            "column": "K",
+            "header": "Shelf Qty",
+            "field": "shelf"
+          },
+          {
+            "column": "L",
+            "header": "Stockroom Qty",
+            "field": "stockroom"
+          },
+          {
+            "column": "M",
+            "header": "Total Qty",
+            "field": "stock"
+          },
+          {
+            "column": "N",
+            "header": "Reorder Point",
+            "field": ""
+          },
+          {
+            "column": "O",
+            "header": "Reorder Qty",
+            "field": ""
+          },
+          {
+            "column": "P",
+            "header": "Stock Value (PHP)",
+            "field": ""
+          },
+          {
+            "column": "Q",
+            "header": "Last Delivery",
+            "field": ""
+          },
+          {
+            "column": "R",
+            "header": "Expiry Date",
+            "field": ""
+          },
+          {
+            "column": "S",
+            "header": "Days to Expiry",
+            "field": ""
+          },
+          {
+            "column": "T",
+            "header": "Expiry Status",
+            "field": ""
+          },
+          {
+            "column": "U",
+            "header": "Storage Type",
+            "field": ""
+          },
+          {
+            "column": "V",
+            "header": "Units Sold (30d)",
+            "field": ""
+          },
+          {
+            "column": "W",
+            "header": "Units/Day",
+            "field": ""
+          },
+          {
+            "column": "X",
+            "header": "Days of Cover",
+            "field": ""
+          },
+          {
+            "column": "Y",
+            "header": "Item Status",
+            "field": ""
+          },
+          {
+            "column": "Z",
+            "header": "Shelf Cap",
+            "field": ""
+          },
+          {
+            "column": "AA",
+            "header": "VAT Class",
+            "field": ""
+          },
+          {
+            "column": "AB",
+            "header": "Pack Size",
+            "field": "pack"
+          },
+          {
+            "column": "AC",
+            "header": "Shelf Location",
+            "field": ""
+          },
+          {
+            "column": "AD",
+            "header": "Bin",
+            "field": ""
+          },
+          {
+            "column": "AE",
+            "header": "Active?",
+            "field": ""
+          },
+          {
+            "column": "AF",
+            "header": "Last Updated",
+            "field": "updated"
+          },
+          {
+            "column": "AG",
+            "header": "Notes",
+            "field": ""
+          },
+          {
+            "column": "AH",
+            "header": "Supplier Name",
+            "field": ""
+          },
+          {
+            "column": "AI",
+            "header": "Profit/Unit",
+            "field": ""
+          }
+        ],
+        "sha256": "704b281dc1e04bea340698a3676d035061987725a40fe72a7622108836e123ad",
+        "simulated": true,
+        "count": 1555
+      },
+      {
+        "source": "ME4 Documents.zip/Mighty_Mart_Inventory.xlsx",
+        "retailer": "Mighty Mart",
+        "sheet": "Inventory",
+        "date": "2026-12-04",
+        "schema": [
+          {
+            "column": "A",
+            "header": "SKU",
+            "field": "sku"
+          },
+          {
+            "column": "B",
+            "header": "Product Name",
+            "field": "name"
+          },
+          {
+            "column": "C",
+            "header": "Barcode",
+            "field": "barcode"
+          },
+          {
+            "column": "D",
+            "header": "Category",
+            "field": "category"
+          },
+          {
+            "column": "E",
+            "header": "Sub-Category",
+            "field": "subcategory"
+          },
+          {
+            "column": "F",
+            "header": "Brand",
+            "field": "brand"
+          },
+          {
+            "column": "G",
+            "header": "Supplier ID",
+            "field": ""
+          },
+          {
+            "column": "H",
+            "header": "Unit Price (PHP)",
+            "field": "price"
+          },
+          {
+            "column": "I",
+            "header": "Unit Cost (PHP)",
+            "field": "cost"
+          },
+          {
+            "column": "J",
+            "header": "Gross Margin %",
+            "field": ""
+          },
+          {
+            "column": "K",
+            "header": "Shelf Qty",
+            "field": "shelf"
+          },
+          {
+            "column": "L",
+            "header": "Stockroom Qty",
+            "field": "stockroom"
+          },
+          {
+            "column": "M",
+            "header": "Total Qty",
+            "field": "stock"
+          },
+          {
+            "column": "N",
+            "header": "Reorder Point",
+            "field": ""
+          },
+          {
+            "column": "O",
+            "header": "Reorder Qty",
+            "field": ""
+          },
+          {
+            "column": "P",
+            "header": "Stock Value (PHP)",
+            "field": ""
+          },
+          {
+            "column": "Q",
+            "header": "Last Delivery",
+            "field": ""
+          },
+          {
+            "column": "R",
+            "header": "Expiry Date",
+            "field": ""
+          },
+          {
+            "column": "S",
+            "header": "Storage Type",
+            "field": ""
+          },
+          {
+            "column": "T",
+            "header": "Units Sold (30d)",
+            "field": ""
+          },
+          {
+            "column": "U",
+            "header": "Units/Day",
+            "field": ""
+          },
+          {
+            "column": "V",
+            "header": "Days of Cover",
+            "field": ""
+          },
+          {
+            "column": "W",
+            "header": "Item Status",
+            "field": ""
+          },
+          {
+            "column": "X",
+            "header": "Shelf Cap",
+            "field": ""
+          },
+          {
+            "column": "Y",
+            "header": "VAT Class",
+            "field": ""
+          },
+          {
+            "column": "Z",
+            "header": "Pack Size",
+            "field": "pack"
+          },
+          {
+            "column": "AA",
+            "header": "Shelf Location",
+            "field": ""
+          },
+          {
+            "column": "AB",
+            "header": "Bin",
+            "field": ""
+          },
+          {
+            "column": "AC",
+            "header": "Active?",
+            "field": ""
+          },
+          {
+            "column": "AD",
+            "header": "Last Updated",
+            "field": "updated"
+          },
+          {
+            "column": "AE",
+            "header": "Notes",
+            "field": ""
+          },
+          {
+            "column": "AF",
+            "header": "Supplier Name",
+            "field": ""
+          },
+          {
+            "column": "AG",
+            "header": "Profit/Unit",
+            "field": ""
+          },
+          {
+            "column": "AH",
+            "header": "Shared with 7-Eleven",
+            "field": ""
+          }
+        ],
+        "sha256": "2db999f589c6000b0c5e43372916fce7992f5c3574b7c1a33c061a333c22f3e3",
+        "simulated": true,
+        "count": 1395
+      }
+    ],
+    "stages": [
+      "accepted",
+      "reading_inventory",
+      "matching_inventory",
+      "checking_market_prices",
+      "building_dashboard"
+    ],
+    "findings": {
+      "largest": {
+        "id": 1011,
+        "a": {
+          "sku": "SE7-TOE--1408",
+          "name": "Vaporesso Banana Pod 4ml",
+          "brand": "Vaporesso",
+          "barcode": "48062215285507",
+          "category": "Tobacco & Vape",
+          "subcategory": "E-Cigarettes & Pods",
+          "pack": "4ml",
+          "price": 32511,
+          "cost": 23668,
+          "shelf": "39",
+          "stockroom": "36",
+          "updated": "2026-12-04",
+          "row": 1409,
+          "stock": 75.0,
+          "stock_cells": [
+            "K1409",
+            "L1409"
+          ],
+          "price_cell": "H1409"
+        },
+        "b": {
+          "sku": "MM-T&-1103",
+          "name": "Vaporesso Banana Pod 4ml",
+          "brand": "Vaporesso",
+          "barcode": "4886143541729",
+          "category": "Tobacco & Vape",
+          "subcategory": "E-Cigarettes & Pods",
+          "pack": "4ml",
+          "price": 35210,
+          "cost": 21223,
+          "shelf": "39",
+          "stockroom": "19",
+          "stock": 58.0,
+          "updated": "2026-12-04",
+          "row": 1104,
+          "stock_cells": [
+            "M1104"
+          ],
+          "price_cell": "H1104"
+        },
+        "delta": 2699,
+        "percent": 8.3,
+        "basis": "Unique description, brand, category and pack agreement"
+      },
+      "category": [
+        "Tobacco & Vape",
+        9.13,
+        26
+      ],
+      "market_counts": {
+        "below": 4
+      },
+      "exact": 2,
+      "approximate": 6
+    },
+    "market_snapshot": {
+      "checked_at": "2026-12-04T17:13:18+00:00",
+      "query_count": 30
+    },
+    "checked_matches": 201,
+    "market_prices": [
+      {
+        "name": "Pepsi Bottle 1.5L",
+        "category": "Beverages",
+        "a": 3782,
+        "b": 3336,
+        "offer": {
+          "name": "Pepsi Black Pet 1.5L",
+          "url": "https://shopmetro.ph/product/pepsi-black-pet-1-5l/",
+          "price": 6625,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:13:18+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "name": "Pepsi Can 320ml",
+        "category": "Beverages",
+        "a": 3774,
+        "b": 3925,
+        "offer": {
+          "name": "Pepsi Regular Can 320ml",
+          "url": "https://shopmetro.ph/product/pepsi-regular-can-320ml/",
+          "price": 3375,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:13:18+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "name": "Royal Bottle 500ml",
+        "category": "Beverages",
+        "a": 5063,
+        "b": 5350,
+        "offer": {
+          "name": "Royal Tru Orange Pet 500ml",
+          "url": "https://shopmetro.ph/product/royal-tru-orange-pet-500ml/",
+          "price": 3825,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:13:18+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "name": "Mountain Dew Bottle 1.5L",
+        "category": "Beverages",
+        "a": 5380,
+        "b": 5742,
+        "offer": {
+          "name": "Mountain Dew Pet 1.5L",
+          "url": "https://shopmetro.ph/product/mountain-dew-pet-1-5l/",
+          "price": 6625,
+          "status": "Exact specification",
+          "checked_at": "2026-12-04T17:13:18+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "name": "Coca-Cola Bottle 500ml",
+        "category": "Beverages",
+        "a": 7508,
+        "b": 6872,
+        "offer": {
+          "name": "Coke Regular Pet 500ml",
+          "url": "https://shopmetro.ph/product/coke-regular-pet-500ml/",
+          "price": 3825,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:13:18+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "name": "Royal Can 330ml",
+        "category": "Beverages",
+        "a": 4997,
+        "b": 4521,
+        "offer": {
+          "name": "Royal Tru-Orange Can 330ml",
+          "url": "https://shopmetro.ph/product/royal-tru-orange-can-330ml/",
+          "price": 3575,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:13:18+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "name": "Sprite Bottle 1.5L",
+        "category": "Beverages",
+        "a": 5071,
+        "b": 4820,
+        "offer": {
+          "name": "Sprite Pet 1.5L",
+          "url": "https://shopmetro.ph/product/sprite-pet-1-5l/",
+          "price": 6700,
+          "status": "Exact specification",
+          "checked_at": "2026-12-04T17:13:18+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      },
+      {
+        "name": "Mountain Dew Grilled Bottle 1.5L",
+        "category": "Beverages",
+        "a": 1011,
+        "b": null,
+        "offer": {
+          "name": "Mountain Dew Pet 1.5L",
+          "url": "https://shopmetro.ph/product/mountain-dew-pet-1-5l/",
+          "price": 6625,
+          "status": "Approximate",
+          "checked_at": "2026-12-04T17:13:18+00:00",
+          "source": "ShopMetro",
+          "stale": false
+        }
+      }
+    ],
+    "workbook_cells_crosschecked": 3,
+    "refresh_application_test": true,
+    "answer": "I read 1,555 product rows from 7-Eleven Convenience Store and 1,395 product rows from Mighty Mart and found 1,116 unique workbook matches. 718 rows are unmatched or uncertain. The workbook inventories are simulated. The largest absolute workbook price gap was Vaporesso Banana Pod 4ml, at 26.99 pesos per recorded pack. Tobacco & Vape had the largest average absolute gap, 9.13 pesos across 26 pairs. ShopMetro provided 2 exact-specification prices and 6 approximate references. 1,114 workbook matches lack a verified exact public price. Among workbook prices with an exact reference, 0 were above and 4 were below it."
+  },
+  "browser_checks": [
+    "Product search",
+    "Category filter",
+    "Retailer filter",
+    "Exact market price filter",
+    "Unmatched product view",
+    "Rendered price differences and source cells",
+    "Live refresh completion"
+  ],
+  "refreshed_market": {
+    "checked_at": "2026-12-04T17:16:21+00:00",
+    "outcomes": 8,
+    "exact": 2,
+    "approximate": 6,
+    "checked_pairs": 201,
+    "unavailable": 0
+  },
+  "independent_excel_spot_checks": {
+    "7-11_Store_Inventory_v2_no_circular_refs.xlsx": {
+      "Coca-Cola Can 330ml": {
+        "row": 2,
+        "sku": "SE7-BESO-0001",
+        "price_pesos": 45.43,
+        "stock": 51
+      },
+      "Sprite Bottle 1.5L": {
+        "row": 23,
+        "sku": "SE7-BESO-0022",
+        "price_pesos": 50.71,
+        "stock": 19
+      },
+      "Vaporesso Banana Pod 4ml": {
+        "row": 1409,
+        "sku": "SE7-TOE--1408",
+        "price_pesos": 325.11,
+        "stock": 75
+      }
+    },
+    "Mighty_Mart_Inventory.xlsx": {
+      "Coca-Cola Can 330ml": {
+        "row": 856,
+        "sku": "MM-B-0855",
+        "price_pesos": 43.41,
+        "stock": 70
+      },
+      "Sprite Bottle 1.5L": {
+        "row": 918,
+        "sku": "MM-B-0917",
+        "price_pesos": 48.2,
+        "stock": 90
+      },
+      "Vaporesso Banana Pod 4ml": {
+        "row": 1104,
+        "sku": "MM-T&-1103",
+        "price_pesos": 352.1,
+        "stock": 58
+      }
+    }
+  },
+  "narration": {
+    "duration_seconds": 47.9,
+    "suffix": "mp3",
+    "bytes": 335540,
+    "original_wav_bytes": 2298318
+  }
+}
