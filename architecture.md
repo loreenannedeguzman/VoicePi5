@@ -26,7 +26,7 @@ flowchart LR
     Unit <-->|"HTTPS when required"| Cloud["Gemini, Gmail, GitHub, Crossref and public web"]
 ```
 
-VoicePi5 0.10.61 is deployed from the frozen source bundle `235f88a1dc95bb1d`. The service on the Raspberry Pi 5 was verified on loopback port 8797, and the laptop browser route was verified through the authenticated SSH tunnel on port 18797. The owner used the laptop microphone and speaker during the release rehearsal. [Open VoicePi5 on the laptop](http://127.0.0.1:18797/) · [Frozen release manifest](verification/voicepi5-0.10.61-release.json) · [Deployment instructions](README.md)
+VoicePi5 0.10.61 is deployed from the frozen source bundle `235f88a1dc95bb1d`. The service on the Raspberry Pi 5 was verified on loopback port 8797, and the laptop browser route was verified through the authenticated SSH tunnel on port 18797. The owner used the laptop microphone and speaker during the release rehearsal. [Open VoicePi5 on the laptop](http://127.0.0.1:18797/) · [Frozen release manifest](verification/voicepi5-0.10.61-release.json) · [Deployment instructions](DEPLOYMENT_GUIDE.md)
 
 After the user starts the microphone, the browser keeps capture available when a voice WebSocket
 disconnects. It reconnects with the same conversation and current selected source. A farewell or
@@ -84,7 +84,7 @@ sequenceDiagram
     Pi-->>Browser: Local PDF, commit-pinned link and matching checksum
 ```
 
-The live AI 203 rehearsal used the named local ME4 folder, four arXiv preprints and a private repository. The publication receipt binds the artifact checksum to its immutable GitHub revision. [Frozen release manifest](verification/voicepi5-0.10.61-release.json) · [Product report](PRODUCT_REPORT.md)
+The live AI 203 rehearsal used the named local ME4 folder, four arXiv preprints and a private repository. The publication receipt binds the artifact checksum to its immutable GitHub revision. [Frozen release manifest](verification/voicepi5-0.10.61-release.json) · [Product report](README.md)
 
 VoicePi implements its own retrieval-augmented generation pipeline. VoicePi extracts and indexes
 documents, controls the selected sources, retrieves evidence, and checks citations. Ollama supplies

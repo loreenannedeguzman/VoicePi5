@@ -120,7 +120,7 @@ Standalone startup and audio readiness are pending a cold-boot test with the lap
 
 The Pi holds the existing Gemini key and a private Google Desktop OAuth client. The owner authorized Gmail in the browser, and VoicePi verified the read-only connection. You can say “my Gmail” or ask it to find a message by subject in “my email.” The voice bridge submits only the microphone input transcript. A personal database requires separate configuration. Provider credentials and private input files are outside the submission package.
 
-After a full PiVoxTEST download, reopen the archive in a new conversation by saying “List the extracted files from the PiVox test ZIP.” You can then compare the paper and CSV results. The [source workflow](README.md) records the extraction path and directory contents.
+After a full PiVoxTEST download, reopen the archive in a new conversation by saying “List the extracted files from the PiVox test ZIP.” You can then compare the paper and CSV results. The [source workflow](TECHNICAL_GUIDE.md) records the extraction path and directory contents.
 
 ## Latest owner acceptance
 

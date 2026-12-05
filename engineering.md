@@ -203,7 +203,7 @@ Executable checks are in [test_voicepi.py](tests/test_voicepi.py) and [verify_pi
 | Product report section | Evidence to use |
 | --- | --- |
 | Product capabilities and interactions | [Agent guide](agent.md) for the shipped tool and source capabilities. [Architecture](architecture.md) for the runtime flow and deployment boundaries. |
-| Implementation and deployment identity | [Pi build receipts](verification/pi-build-receipts.json) for build history and [deployed source manifest](verification/deployed-source.json) for the active file hashes. [Operator instructions](README.md) for the Pi setup and launch sequence. |
+| Implementation and deployment identity | [Pi build receipts](verification/pi-build-receipts.json) for build history and [deployed source manifest](verification/deployed-source.json) for the active file hashes. [Operator instructions](TECHNICAL_GUIDE.md) for the Pi setup and launch sequence. |
 | Benchmark performance | [Upstream smoke result](verification/smoke-v040-results.json) and [public hybrid retrieval result](verification/vidore-hr-hybrid.json) for their measured scopes. Attach the final judged run and raw results when available, with the release, dataset, mode, judge, and measured latency and cost fields. |
 | User acceptance | [Live Gmail-to-GitHub pass](verification/github-menu-workflow-01021.json), [Gmail and ZIP evidence](verification/gmail-archive-0104.json), [study follow-up evidence](verification/study-followups-0105.json), and the [live PDF exam and export evidence](verification/gmail-exam-workflow-01016.json). Keep owner microphone trials, typed replays, and the pending Pi-only cold boot distinct in the report. |
 
