@@ -1,0 +1,8 @@
+{
+  "version": "0.10.70",
+  "fresh": [
+    {"id":"P01","prompt":"Of the total usable safety lamps available across the two supply sites, what percentage is at Mesa? Show the Mesa count and the total. Cite both sites.","answer":"12.5% (13 / 104), where 104 = 13 + 91","sources":["Supply roll.csv · row 2","Other site count.docx · Pike usable lamp count"]},
+    {"id":"P02","prompt":"Assume station Silt starts the posted inspection on time. Add 14 minutes of extra verification to its normal duration. What local time does the inspection end? Cite the start and the normal duration.","answer":"09:39 local time (08:56 + 29 + 14 minutes)","sources":["Station timetable.md · Silt inspection","Inspection durations.pdf · page 1"]}
+  ],
+  "paired": ["J01", "F03", "F04", "M01", "M04"]
+}

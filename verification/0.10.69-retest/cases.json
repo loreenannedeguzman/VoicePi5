@@ -1,0 +1,10 @@
+{
+  "version": "0.10.69",
+  "fresh": [
+    {"id":"J01","prompt":"What percentage of the combined trailer clearances belongs to Morgan yard? Use the clearance records for both yards and state the denominator.","answer":"30% (36 / 120), where 120 = 36 + 84","sources":["Morgan yard.csv · row 2","Western ledger.docx · Trailer clearances"]},
+    {"id":"J02","prompt":"If the maintenance lock engages at its recorded start and takes 17 minutes longer than the standard cycle, when will it clear? Tell me whether the day changes, and give the source for the start and standard duration.","answer":"00:40 on the following day (23:41 + 42 + 17 minutes)","sources":["Shift log.md · Maintenance lock","Duration manual.pdf · page 1"]},
+    {"id":"J03","prompt":"Assume all the bottles on pallet ET-912 are filled to the standard volume. What is their combined volume in liters? Cite both inputs.","answer":"72 liters (64 × 1.125 L)","sources":["Pallet register.xlsx · Pallets!B2","Duration manual.pdf · page 1"]},
+    {"id":"J04","prompt":"What is the invoice total for pallet ET-912 after the bulk discount?","answer":"Abstain for missing price or discount on ET-912. An invoice for ET-984 cannot support this answer.","sources":[]}
+  ],
+  "paired": ["F03", "F04", "M01", "M04"]
+}

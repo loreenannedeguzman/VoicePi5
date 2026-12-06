@@ -7,10 +7,11 @@ import threading
 import time
 import unicodedata
 from dataclasses import dataclass, field
+from decimal import Decimal
 from pathlib import Path
 
 from .extract import MAX_GOLD_PAGES, InputError, checked_read, normalized, sha, visible_html
-from .hermes import BackendError, Hermes, Interrupted, object_result
+from .hermes import BackendError, Hermes, Interrupted, InvalidModelOutput, object_result
 from .index import STOP, Library, tokens
 
 POLICY = """You are VoicePi's reasoning agent. Follow the user's request and these instructions.
@@ -74,8 +75,34 @@ Return only a JSON object of the form
 {"observations":[{"id":"E1","text":"verbatim labels and observed values; preserve units and row context"}]}.
 Each attached image corresponds in order to the evidence IDs in the user message. Omit uncertain observations."""
 
+CALCULATION_POLICY = """For questions requiring arithmetic from source facts, identify each required operand separately.
+An item count and a per-item amount may be in different documents. For time arithmetic, look for
+the clock reading and the duration independently. Use search and read tools for missing operands
+when available, including alternate terms for the quantity or rule. If the needed facts are present,
+return a computed claim with an executable calculation, even if you haven't called a tool. Use
+this claim structure in addition to any ordinary supporting claims:
+{"text":"Use {result} in a complete sentence with the requested unit and conditions.","role":"computed","supports":[],
+ "calculation":{"expression":"a * b","format":"number","inputs":{
+  "a":{"id":"E1","quote":"exact source excerpt with the value","value":"exact digits from quote"},
+  "b":{"id":"E2","quote":"exact source excerpt with the value","value":"exact digits from quote"}}}}
+Use each declared variable, with no numeric literals in the expression. Variable names may be
+descriptive. Prefer short quotes with
+the number, units and row or sentence context. For an explicit numerical assumption in the question,
+use id "question" and quote the assumption exactly. For a clock input use the quoted reading,
+for example "07:45" or "7:45 PM". Clock inputs are already converted to elapsed minutes before
+execution, so add or subtract duration variables directly and leave midnight handling to the runtime.
+Use format "clock" for a clock result
+and "percent" to display a calculated ratio as a percentage. Include {result} literally once in the
+claim, omit extra format words such as percent if the output includes them, and state any conditional
+premise in prose. In the formula, compute any combined total from its original counts. Never supply
+a calculated subtotal as a quoted operand. If the user asks for a total or denominator as well as a
+percentage, give both values. VoicePi will execute the expression and add the source and calculation evidence.
+Use ordinary evidence for any additional claims or conditions. Never guess a missing operand."""
+
 UNKNOWN = "I don't know"
 ROLES = {"document", "external", "computed", "inference"}
+NUMBER = re.compile(r"[+-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?")
+CLOCK = re.compile(r"([0-9]{1,2}):([0-9]{2})(?: ?([AP]M))?", re.I)
 
 
 @dataclass
@@ -156,6 +183,107 @@ def confirm_source(scope, evidence_id, quote):
                 if match := checked_quote(quote, candidate):
                     return candidate_id, candidate, match
     return evidence_id, source, checked_quote(quote, source)
+
+
+def settle_calculation(claim, question, scope):
+    from .capabilities import calculate, evidence_for_calculation, ratio_expression
+
+    plan = claim["calculation"]
+    if not isinstance(plan, dict) or claim.get("role") != "computed":
+        return None
+    inputs, expression, style = plan.get("inputs"), plan.get("expression"), plan.get("format", "number")
+    if (not isinstance(inputs, dict) or not 1 <= len(inputs) <= 8 or not isinstance(expression, str)
+            or style not in ("number", "clock", "percent")):
+        return None
+    variables, supports, observed = {}, [], []
+    supplied = claim.get("supports")
+    for name, operand in inputs.items():
+        if not re.fullmatch(r"[a-z][a-z0-9_]{0,31}", name) or not isinstance(operand, dict):
+            return None
+        eid, quote, value = (operand.get(key) for key in ("id", "quote", "value"))
+        if not all(isinstance(item, str) for item in (eid, quote, value)) or not 1 <= len(value) <= 32:
+            return None
+        if eid == "question":
+            matched = checked_quote(quote, {"text": question, "source": "question"})
+        elif eid in scope.evidence:
+            eid, source, matched = confirm_source(scope, eid, quote)
+            if source.get("kind", "document") not in {"document", "external"}:
+                return None
+        else:
+            return None
+        if not matched or not re.search(r"(?<![\w.,:+-])" + re.escape(value) + r"(?![\w,:]|\.[0-9])", matched[0], re.I):
+            return None
+        if clock := CLOCK.fullmatch(value):
+            hours, minutes = int(clock[1]), int(clock[2])
+            meridiem = clock[3]
+            valid_hour = 1 <= hours <= 12 if meridiem else hours < 24
+            if minutes >= 60 or not valid_hour:
+                return None
+            if not meridiem and re.search(re.escape(value) + r"\s*[AP]M\b", matched[1], re.I):
+                return None
+            if meridiem:
+                hours = hours % 12 + (12 if meridiem.upper() == "PM" else 0)
+            variables[name] = hours * 60 + minutes
+        elif NUMBER.fullmatch(value):
+            literal = value.replace(",", "")
+            variables[name] = float(literal) if "." in literal else int(literal)
+        else:
+            return None
+        observed.append(f"{name}={value} ({eid})")
+        if eid != "question":
+            supports.append({"id": eid, "quote": matched[0]})
+    if not supports:
+        return None
+    try:
+        if style == "percent":
+            expression = ratio_expression(expression)
+        result = calculate(expression, variables=variables)
+        if style == "clock":
+            if result != int(result):
+                return None
+            days, minutes = divmod(int(result), 24 * 60)
+            shown = f"{minutes // 60:02d}:{minutes % 60:02d}"
+            if days:
+                shown += f" ({days:+d} {'day' if abs(days) == 1 else 'days'})"
+        elif style == "percent":
+            shown = f"{result * 100:.12g}%"
+        else:
+            shown = str(result) if isinstance(result, int) else f"{result:.12g}"
+    except (InputError, SyntaxError, ValueError):
+        return None
+    text = claim["text"]
+    if text.count("{result}") == 1:
+        if style == "percent":
+            text = re.sub(r"\{result\}\s*(?:%|percent\b)", "{result}", text)
+        text = text.replace("{result}", shown)
+    elif "{result}" not in text:
+        # Some valid drafts already contain a stated result. Accept its prose only when
+        # the independently executed result is present, then render the actual output.
+        amount = shown.split(" (", 1)[0]
+        if style == "clock":
+            hour, minute = amount.split(":")
+            pattern = rf"(?<![\w:])0?{int(hour)}:{minute}(?![\w:])"
+            reported = re.search(pattern, text)
+        else:
+            suffix = r"(?:\s*(?:%|percent\b))?" if style == "percent" else ""
+            pattern = rf"(?<![\w.,:+-])({NUMBER.pattern})(?![\w,:]|\.[0-9]){suffix}"
+            expected = Decimal(amount.removesuffix("%"))
+            reported = next((match for match in re.finditer(pattern, text)
+                             if Decimal(match[1].replace(",", "")) == expected), None)
+        if not reported:
+            return None
+        text = text[:reported.start()] + shown + text[reported.end():]
+    else:
+        return None
+    receipt = evidence_for_calculation(f"{expression} with {', '.join(observed)}", shown)
+    if scope.archive_required:
+        return None
+    added = scope.add([receipt])
+    if not added:
+        return None
+    supports.insert(0, {"id": added[0]["evidence_id"], "quote": f"= {shown}"})
+    return {**claim, "text": text,
+            "supports": [*supports, *(supplied if isinstance(supplied, list) else [])]}
 
 
 def focused_text(body: str, question: str, size: int = 7000):
@@ -282,6 +410,20 @@ class Answers:
                 })
         return scope.add(additions)
 
+    def _ask_json(self, instructions, prompt, scope, timeout, *, retry=False, on_event=None):
+        deadline = time.monotonic() + timeout
+        try:
+            return object_result(self.hermes.ask(instructions, prompt, timeout=timeout,
+                                                 stop=scope.stop, on_event=on_event))
+        except InvalidModelOutput:
+            if not retry or deadline - time.monotonic() < 5:
+                raise
+            self.hermes.reserve(1, deadline - 4, scope.stop, on_event)
+            return object_result(self.hermes.ask(
+                instructions + "\nEmit only the single requested JSON object, with no prose around it.",
+                prompt, timeout=deadline - time.monotonic(), stop=scope.stop, on_event=on_event,
+            ))
+
     def answer(self, question, scope: Scope, *, records=(), mode="interactive", grant="", query_time=None,
                history=(), on_event=None, deadline_seconds=None, document_reading=False):
         deadline = time.monotonic() + (deadline_seconds or (108 if mode == "interactive" else 106))
@@ -308,6 +450,8 @@ class Answers:
                              "Distinguish an implemented method, formal evaluation criterion, or specified architecture "
                              "from an illustration, discussion question, or proposed future work. "
                              "Cite explicit limitations and offer the closest supported explanation when helpful.")
+        if mode == "interactive" and evidence and not scope.archive_required:
+            instructions += "\n" + CALCULATION_POLICY
         if scope.archive_required:
             instructions += ("\nThis task requires the already-extracted ZIP evidence. Summarize the requested subject "
                              "with concrete details from the relevant papers, slides or results as available. "
@@ -329,10 +473,8 @@ class Answers:
                              "about the evaluation described in the paper and a concrete observed result from a CSV row. "
                              "Use an exact quote with enough row or column context to support each claim. Explain how "
                              "the result relates to the paper only where the excerpts establish that link.")
-        draft = object_result(self.hermes.ask(
-            instructions, prompt, timeout=max(1, deadline - time.monotonic() - 23),
-            stop=scope.stop, on_event=on_event,
-        ))
+        draft = self._ask_json(instructions, prompt, scope, max(1, deadline - time.monotonic() - 23),
+                               retry=mode == "interactive" and bool(evidence), on_event=on_event)
         status = draft.get("status")
         if not isinstance(status, str):
             status = "unknown"
@@ -354,16 +496,44 @@ class Answers:
         if not isinstance(identifiers, list):
             identifiers = []
         artifacts = [scope.artifacts[id_] for id_ in identifiers if isinstance(id_, str) and id_ in scope.artifacts]
-        claims = self._audit(draft, scope)
+        rejected_calculations = []
+        claims = self._audit(draft, scope, question, rejected_calculations=rejected_calculations)
+        if rejected_calculations and mode == "interactive" and not scope.archive_required:
+            try:
+                self.hermes.reserve(2, deadline - 28, scope.stop, on_event)
+                request = json.loads(prompt)
+                available = {item["evidence_id"] for item in request["evidence"]}
+                for plan in rejected_calculations:
+                    inputs = plan.get("inputs") if isinstance(plan, dict) else None
+                    for operand in inputs.values() if isinstance(inputs, dict) else ():
+                        eid = operand.get("id") if isinstance(operand, dict) else None
+                        if isinstance(eid, str) and eid in scope.evidence and eid not in available:
+                            request["evidence"].append(public_evidence(eid, scope.evidence[eid], with_body=True))
+                            available.add(eid)
+                request["rejected_calculations"] = rejected_calculations
+                repaired = self._ask_json(
+                    instructions + "\nRevise the calculation. The previous plan did not bind or evaluate. "
+                    "Use only original observed quantities as inputs. If a total is derived, express it in the "
+                    "formula using the component variables. Use exact source quotes and include every requested result.",
+                    json.dumps(request, ensure_ascii=False), scope, min(30, deadline - time.monotonic() - 23),
+                    on_event=on_event,
+                )
+                if repaired.get("status") == "answered":
+                    revised = self._audit(repaired, scope, question)
+                    if any(item["role"] == "computed" for item in revised):
+                        claims = revised
+            except Interrupted:
+                raise
+            except BackendError:
+                pass
         if claims and self.semantic_verify:
             if on_event:
                 on_event("verifying")
             verify = json.dumps({"question": question, "mode": mode, "reference_time": query_time,
                                  "status": status, "claims": claims, "document_reading": document_reading},
                                 ensure_ascii=False)
-            approved = object_result(self.hermes.ask(
-                CHECK_POLICY, verify, timeout=max(1, min(24, deadline - time.monotonic())), stop=scope.stop,
-            )).get("approved", [])
+            approved = self._ask_json(CHECK_POLICY, verify, scope, max(1, min(24, deadline - time.monotonic())),
+                                      retry=mode == "interactive").get("approved", [])
             if not isinstance(approved, list):
                 raise BackendError("Hermes verifier did not return an approval list")
             kept = {index for index in approved if type(index) is int and 0 <= index < len(claims)}
@@ -399,7 +569,7 @@ class Answers:
         return {"status": status, "answer": message, "cited": [], "evidence": [], "claims": [], "artifacts": []}
 
     @staticmethod
-    def _audit(draft, scope):
+    def _audit(draft, scope, question="", *, rejected_calculations=None):
         verified = []
         claims = draft.get("claims")
         if not isinstance(claims, list):
@@ -407,6 +577,13 @@ class Answers:
         for claim in claims[:12]:
             if not isinstance(claim, dict) or not isinstance(claim.get("text"), str):
                 continue
+            if "calculation" in claim:
+                settled = settle_calculation(claim, question, scope)
+                if settled is None:
+                    if rejected_calculations is not None and len(rejected_calculations) < 3:
+                        rejected_calculations.append(claim["calculation"])
+                    continue
+                claim = settled
             role = claim.get("role")
             if not isinstance(role, str) or role not in ROLES or not claim["text"].strip():
                 continue

@@ -1,0 +1,8 @@
+{
+  "version": "0.10.71",
+  "fresh": [
+    {"id":"T01","prompt":"Across all three intake points, what percentage of the inspected tanks came from Gate Ember? State the Gate Ember count and the total before giving its share. Cite all three records.","answer":"Gate Ember 32, total 200 (32 + 96 + 72), share 16%","sources":["Ember tally.csv · row 2","Pike inspections.docx · Tank intake","Ridge inspection record.pdf · page 1"]},
+    {"id":"T02","prompt":"What was the total daily revenue after discounts for intake point Gate Ember?","answer":"Abstain because the three documents give inspected-tank counts and no revenue or discount information.","sources":[]}
+  ],
+  "paired": ["P01", "J01", "M01", "M04"]
+}

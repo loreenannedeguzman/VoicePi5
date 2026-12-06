@@ -395,6 +395,98 @@ class RetrievalTests(unittest.TestCase):
         draft["claims"][0].update({"text": "I ran the calculation and found 42.", "role": "computed"})
         self.assertEqual(Answers._audit(draft, scope), [])
 
+    def test_calculation_materializes_result_with_both_original_sources(self):
+        scope = Scope("fixtures", "test", False)
+        scope.add([supplied_record("p1", "Counts.csv", "Units dispatched: 37."),
+                   supplied_record("p2", "Weights.pdf", "Standard weight: 1.6 kg per unit.")])
+        draft = {"claims": [{"text": "The shipment weighs {result} kg.", "role": "computed",
+                             "calculation": {"expression": "a * b", "inputs": {
+                                 "a": {"id": "E1", "value": "37", "quote": "Units dispatched: 37."},
+                                 "b": {"id": "E2", "value": "1.6", "quote": "Standard weight: 1.6 kg per unit."},
+                             }}}]}
+        result, = Answers._audit(draft, scope)
+        self.assertEqual(result["text"], "The shipment weighs 59.2 kg.")
+        self.assertEqual([item["source"] for item in result["supports"]],
+                         ["VoicePi calculator", "Counts.csv", "Weights.pdf"])
+        draft["claims"][0]["text"] = "The shipment weighs 59.20 kilograms."
+        result, = Answers._audit(draft, scope)
+        self.assertEqual(result["text"], "The shipment weighs 59.2 kilograms.")
+        draft["claims"][0]["calculation"]["inputs"]["b"]["value"] = "6"
+        self.assertEqual(Answers._audit(draft, scope), [])
+        draft["claims"][0]["calculation"]["inputs"]["b"]["value"] = "1.6"
+        draft["claims"][0]["calculation"]["expression"] = "a * b + 40"
+        self.assertEqual(Answers._audit(draft, scope), [])
+
+    def test_clock_calculation_combines_evidence_and_user_assumption(self):
+        scope = Scope("fixtures", "test", False)
+        scope.add([supplied_record("p1", "Schedule.md", "Departure at 11:54 PM.")])
+        question = "Assume transit takes 19 minutes. When does it arrive?"
+        draft = {"claims": [{"text": "Arrival is {result} under that assumption.", "role": "computed",
+                             "calculation": {"format": "clock", "expression": "a + b", "inputs": {
+                                 "a": {"id": "E1", "value": "11:54 PM", "quote": "Departure at 11:54 PM."},
+                                 "b": {"id": "question", "value": "19", "quote": "transit takes 19 minutes"},
+                             }}}]}
+        result, = Answers._audit(draft, scope, question)
+        self.assertEqual(result["text"], "Arrival is 00:13 (+1 day) under that assumption.")
+        self.assertEqual(Answers._audit(draft, scope, "Assume transit takes 17 minutes."), [])
+        claim = draft["claims"][0]
+        plan = claim["calculation"]
+        plan["inputs"]["clock_start"] = plan["inputs"].pop("a")
+        plan["expression"] = "clock_start + b"
+        claim["text"] = "Arrival is 00:13 under that assumption."
+        result, = Answers._audit(draft, scope, question)
+        self.assertEqual(result["text"], "Arrival is 00:13 (+1 day) under that assumption.")
+        claim["text"] = "Arrival is 00:19 under that assumption."
+        self.assertEqual(Answers._audit(draft, scope, question), [])
+        claim["text"] = "Arrival is {result} under that assumption."
+        plan["inputs"]["clock_start"]["value"] = "11:54"
+        self.assertEqual(Answers._audit(draft, scope, question), [])
+
+    def test_percent_plan_applies_the_display_scale_once(self):
+        scope = Scope("fixtures", "test", False)
+        scope.add([supplied_record("p1", "Counts A.csv", "Location A recorded 17 returns."),
+                   supplied_record("p2", "Counts B.csv", "Location B recorded 23 returns.")])
+        for expression in ("a / (a + b)", "100 * a / (a + b)", "(a / (a + b)) * 100"):
+            draft = {"claims": [{"text": "Location A recorded {result}% of the returns.", "role": "computed",
+                                 "calculation": {"expression": expression, "format": "percent", "inputs": {
+                                     "a": {"id": "E1", "value": "17", "quote": "Location A recorded 17 returns."},
+                                     "b": {"id": "E2", "value": "23", "quote": "Location B recorded 23 returns."},
+                                 }}}]}
+            result, = Answers._audit(draft, scope)
+            self.assertEqual(result["text"], "Location A recorded 42.5% of the returns.")
+
+    def test_local_evidence_answer_retries_one_malformed_json_reply(self):
+        hermes = ScriptedHermes()
+        real_ask = hermes.ask
+        record = supplied_record("p1", "Ship register.csv", "Starfall handled 4,200 ships in 2023.")
+        with patch.object(hermes, "ask", side_effect=["The answer follows.",
+                            real_ask("Answer", json.dumps({"evidence": [{**record, "evidence_id": "E1"}]})),
+                            '{"approved":[0]}']) as ask:
+            result = Answers(self.library, hermes).answer("How many ships?", Scope("fixture", "test", False),
+                                                         records=[record])
+        self.assertEqual(result["answer"], "4,200 ships.")
+        self.assertEqual(ask.call_count, 3)
+
+    def test_calculation_replans_when_a_derived_operand_is_missing_from_its_quote(self):
+        records = [supplied_record("p1", "A.csv", "Location A recorded 11 orders."),
+                   supplied_record("p2", "B.csv", "Location B recorded 33 orders.")]
+        operands = {"a": {"id": "E1", "value": "11", "quote": "Location A recorded 11 orders."},
+                    "b": {"id": "E2", "value": "33", "quote": "Location B recorded 33 orders."}}
+
+        def draft(expression, inputs):
+            return json.dumps({"status": "answered", "claims": [{"text": "Location A had {result} of the orders.",
+                               "role": "computed", "calculation": {"expression": expression, "format": "percent",
+                                                                     "inputs": inputs}}]})
+
+        hermes = ScriptedHermes()
+        with patch.object(hermes, "ask", side_effect=[draft("a / b", {**operands, "b": {**operands["b"], "value": "44"}}),
+                            draft("a / (a + b)", operands), '{"approved":[0]}']) as ask:
+            result = Answers(self.library, hermes).answer("What fraction of all orders came from A?", Scope("fixture", "test", False),
+                                                         records=records)
+        self.assertEqual(result["answer"], "Location A had 25% of the orders.")
+        self.assertIn("rejected_calculations", json.loads(ask.call_args_list[1].args[1]))
+        self.assertEqual([item["source"] for item in result["evidence"]], ["VoicePi calculator", "A.csv", "B.csv"])
+
     def test_markdown_quote_uses_original_line(self):
         line = "| " + chr(96) + "web" + chr(96) + " | Use the provided HTML pages. |"
         source = {"source": "ADAPTER.md", "text": "# Modes\n" + line}
@@ -522,6 +614,20 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
             public = await answer("What is the latest exchange rate from EUR to JPY?")
         self.assertTrue(public.scope.allow_web)
         lookup.assert_called_once()
+
+    async def test_archive_subject_match_does_not_narrow_a_cross_file_calculation(self):
+        from voicepi.runtime import Turn
+
+        collection = self.service.upload("Inspection folder.zip", bundle({
+            "West yard.md": "West yard completed 37 repairs.",
+            "Second ledger.md": "The eastern yard completed 63 repairs.",
+        }))["id"]
+        scope = Scope(collection, "cross-file", False)
+        turn = Turn("What percentage of combined repairs did West yard complete?", scope.owner, scope)
+        with patch.object(self.service, "_answer_uploaded_members", return_value=Answers._empty("unknown", UNKNOWN)):
+            self.assertIsNone(self.service._selected_archive_reply(turn, lambda _: None, "test", []))
+        records = self.service.search(scope, turn.question, 7)
+        self.assertEqual({Path(item["source"]).name for item in records}, {"West yard.md", "Second ledger.md"})
 
     async def test_spoken_fragment_does_not_supersede_an_active_question(self):
         from voicepi.runtime import Turn

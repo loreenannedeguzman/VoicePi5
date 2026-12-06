@@ -40,7 +40,7 @@ FILE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _.-]{0,100}$")
 VATICAN_DOCUMENTS = "https://www.vatican.va/roman_curia/congregations/cfaith/doc_doc_index.htm"
 
 
-def calculate(expression: str):
+def calculate(expression: str, *, variables=None):
     if not expression or len(expression) > 280:
         raise InputError("Provide a bounded arithmetic expression")
     tree = ast.parse(expression, mode="eval")
@@ -48,7 +48,10 @@ def calculate(expression: str):
         raise InputError("Expression is too complex")
 
     def number(node):
-        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        if isinstance(node, ast.Name) and variables is not None and node.id in variables:
+            used.add(node.id)
+            value = variables[node.id]
+        elif variables is None and isinstance(node, ast.Constant) and type(node.value) in (int, float):
             value = node.value
         elif isinstance(node, ast.UnaryOp) and type(node.op) in (ast.UAdd, ast.USub):
             value = number(node.operand) * (-1 if isinstance(node.op, ast.USub) else 1)
@@ -58,15 +61,39 @@ def calculate(expression: str):
                 raise InputError("Exponent is outside the bounded range")
             value = OPS[type(node.op)](left, right)
         else:
-            raise InputError("Only arithmetic operators and numbers are supported")
+            raise InputError("Use only arithmetic operators and the permitted operands")
         if type(value) not in (int, float) or abs(value) > 1e90 or not math.isfinite(value):
             raise InputError("Arithmetic result is outside the supported range")
         return value
 
+    used = set()
     try:
-        return number(tree.body)
+        result = number(tree.body)
     except ArithmeticError as exc:
         raise InputError(f"Calculation failed ({type(exc).__name__})") from exc
+    if variables is not None and used != variables.keys():
+        raise InputError("The calculation must use every declared operand")
+    return result
+
+
+def ratio_expression(expression: str):
+    """Remove a percentage conversion already provided by the output formatter."""
+    if len(expression) > 280:
+        raise InputError("Provide a bounded arithmetic expression")
+    body = ast.parse(expression, mode="eval").body
+
+    def unscaled(node):
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mult):
+            for factor, other in ((node.left, node.right), (node.right, node.left)):
+                if isinstance(factor, ast.Constant) and type(factor.value) in (int, float) and factor.value == 100:
+                    return other
+        return None
+
+    if unscaled_body := unscaled(body):
+        return ast.unparse(unscaled_body)
+    if isinstance(body, ast.BinOp) and isinstance(body.op, ast.Div) and (numerator := unscaled(body.left)):
+        return ast.unparse(ast.BinOp(left=numerator, op=body.op, right=body.right))
+    return expression
 
 
 class PublicHTTPS(http.client.HTTPSConnection):

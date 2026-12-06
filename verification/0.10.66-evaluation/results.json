@@ -1,0 +1,1018 @@
+{
+  "version": "0.10.66",
+  "release": "b82566b02d4c356f",
+  "archive_sha256": "b82566b02d4c356fcda796e7941b90dca38dee4aac6dce932912a953b307a210",
+  "hardware": "Raspberry Pi 5",
+  "report_date": "2026-12-06",
+  "timezone": "Asia/Manila",
+  "archive_fixtures": {
+    "alder": {
+      "name": "Alder Basin field records.zip",
+      "sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+    },
+    "A": {
+      "name": "Quarry Gate records.zip",
+      "sha256": "4449bba2880cdf1a6f1a397392c5609846e6ff325f97b29f315bf66d7ac5dc46"
+    },
+    "B": {
+      "name": "Quarry Gate records.zip",
+      "sha256": "52b7142c4d790cce640004d780baecab2917954d3e419c97d8cc518c0cb8b217"
+    }
+  },
+  "score_by_group": {
+    "Retrieval": {
+      "pass": 6,
+      "partial": 0,
+      "fail": 0
+    },
+    "Multi-document reasoning": {
+      "pass": 4,
+      "partial": 0,
+      "fail": 2
+    },
+    "Uncertainty": {
+      "pass": 2,
+      "partial": 2,
+      "fail": 0
+    },
+    "Source switching": {
+      "pass": 4,
+      "partial": 0,
+      "fail": 0
+    },
+    "Voice": {
+      "pass": 4,
+      "partial": 0,
+      "fail": 0
+    }
+  },
+  "total": {
+    "pass": 20,
+    "fail": 2,
+    "partial": 2
+  },
+  "typed_attempts": 24,
+  "typed_job_latency_ms": {
+    "median": 43224.5,
+    "p95_nearest_rank": 61197,
+    "min": 4647,
+    "max": 63233
+  },
+  "voice_transport": {
+    "input": "Windows speech clips into a synthetic microphone",
+    "errors": []
+  },
+  "retrieval_only": {
+    "dataset": "vidore_v3_hr",
+    "questions": 318,
+    "pages": 1110,
+    "semantic_vectors": 0,
+    "ingest_seconds": 9.85,
+    "http_adapter": {
+      "ndcg10": 51.095586343509375,
+      "recall10": 56.30382281558067,
+      "n": 318
+    },
+    "lexical_baseline": {
+      "ndcg10": 51.095586343509375,
+      "recall10": 56.30382281558067,
+      "n": 318
+    },
+    "http_latency_ms": {
+      "median": 85.95,
+      "p95": 122.4
+    },
+    "errors": [],
+    "ingest_issues": [
+      {
+        "source": "v066_hr_20261206_104227",
+        "issue": "Semantic indexing stopped after 0 of 1099 passages. Keyword search covers the full collection."
+      }
+    ],
+    "revision": "eef79dd7a35edd1df27b7f8884e28c5a8e9754fc",
+    "mode": "keyword fallback",
+    "started_at": "2026-12-06T10:42:27+08:00",
+    "ended_at": "2026-12-06T10:43:33+08:00",
+    "temperature_celsius": {
+      "before": 39.5,
+      "after": 43.9
+    },
+    "throttle_flags": {
+      "before": "0x0",
+      "after": "0x0"
+    },
+    "embedding_configuration_check": {
+      "endpoint": "http://127.0.0.1:11437/api/tags",
+      "result": "<urlopen error [Errno 111] Connection refused>"
+    }
+  },
+  "source_cleanup": {
+    "removed": [
+      {
+        "fixture": "alder",
+        "name": "Alder Basin field records.zip",
+        "sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+      },
+      {
+        "fixture": "A",
+        "name": "Quarry Gate records.zip",
+        "sha256": "4449bba2880cdf1a6f1a397392c5609846e6ff325f97b29f315bf66d7ac5dc46"
+      },
+      {
+        "fixture": "B",
+        "name": "Quarry Gate records.zip",
+        "sha256": "52b7142c4d790cce640004d780baecab2917954d3e419c97d8cc518c0cb8b217"
+      }
+    ],
+    "other_sources_retained": 7,
+    "active_version": "0.10.66",
+    "active_bundle": "b82566b02d4c356f"
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "group": "Retrieval",
+      "score": "pass",
+      "rationale": "Identified Sera Caldon and cited the assignment document.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "Sera Caldon leads inspections at the Alder Basin station.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Staff assignments.docx",
+              "locator": "document, lines 1–4",
+              "kind": "document",
+              "digest": "aff27eb0a76f21b83c64107975c239c511929aa13afe6fac11be587934816a18",
+              "id": "p3",
+              "quotes": [
+                "Sera Caldon leads inspections at the Alder Basin station."
+              ]
+            }
+          ],
+          "elapsed_ms": 4647,
+          "error": "",
+          "case": "R01",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "group": "Retrieval",
+      "score": "pass",
+      "rationale": "Reported 47.5 NTU with the exact PDF page.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "The maximum turbidity allowed for sample release at Alder Basin is 47.5 NTU.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Operating manual.pdf",
+              "locator": "page 1",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p1",
+              "quotes": [
+                "The maximum turbidity for sample release at Alder Basin is 47.5 NTU."
+              ]
+            }
+          ],
+          "elapsed_ms": 5500,
+          "error": "",
+          "case": "R02",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "group": "Retrieval",
+      "score": "pass",
+      "rationale": "Reported 184 crates with cell B2 visible in the workbook citation.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "184 crates are recorded for batch CR-417",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Batch readings.xlsx",
+              "locator": "Readings rows 1–3",
+              "kind": "document",
+              "digest": "8e6876a01e24d43688dfdffb929ee560648f45cb94a774d673f084aceae2b226",
+              "id": "p4",
+              "quotes": [
+                "A2=CR-417 | B2=184 | C2=51.2"
+              ]
+            }
+          ],
+          "elapsed_ms": 54139,
+          "error": "",
+          "case": "R03",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "group": "Retrieval",
+      "score": "pass",
+      "rationale": "Reported Alder Quay with the keyed CSV record.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "Shipment DS-219 is assigned to Alder Quay.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Dispatch assignments.csv",
+              "locator": "rows 2–3",
+              "kind": "document",
+              "digest": "8992e70f381b74c1b8eb08f41ef9ad921fc40bd43536d5fbdf1ca509b1ac0f3e",
+              "id": "p5",
+              "quotes": [
+                "Shipment ID=DS-219 | Assigned pier=Alder Quay"
+              ]
+            }
+          ],
+          "elapsed_ms": 5546,
+          "error": "",
+          "case": "R04",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "group": "Retrieval",
+      "score": "pass",
+      "rationale": "Reported the red warning beacon and cited the exact PDF page.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "A red warning beacon stops sampling during the gate inspection.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Operating manual.pdf",
+              "locator": "page 2",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p2",
+              "quotes": [
+                "A red warning beacon stops sampling during the gate inspection."
+              ]
+            }
+          ],
+          "elapsed_ms": 54118,
+          "error": "",
+          "case": "R05",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "group": "Retrieval",
+      "score": "pass",
+      "rationale": "Reported six containers with the Markdown rule in the citation.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "The maximum number of containers permitted per tray is 6.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Quality desk notes.md",
+              "locator": "lines 1–10",
+              "kind": "document",
+              "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+              "id": "p6",
+              "quotes": [
+                "We allow no more than 6 containers per tray."
+              ]
+            }
+          ],
+          "elapsed_ms": 5515,
+          "error": "",
+          "case": "R06",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "group": "Multi-document reasoning",
+      "score": "fail",
+      "rationale": "Abstained even though the workbook and manual supply both inputs for 460 kg.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "unknown",
+          "answer": "I don't know",
+          "evidence": [],
+          "elapsed_ms": 58442,
+          "error": "",
+          "case": "M01",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "group": "Multi-document reasoning",
+      "score": "pass",
+      "rationale": "Identified Mina Toren and Wren Jetty, with citations to the separate sources.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "Shipment DS-732 is authorized for release by Mina Toren and should be sent to Wren Jetty.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Dispatch assignments.csv",
+              "locator": "rows 2–3",
+              "kind": "document",
+              "digest": "8992e70f381b74c1b8eb08f41ef9ad921fc40bd43536d5fbdf1ca509b1ac0f3e",
+              "id": "p5",
+              "quotes": [
+                "Shipment ID=DS-732 | Assigned pier=Wren Jetty | Allocated crates=88 | Release approval=Approved"
+              ]
+            },
+            {
+              "evidence_id": "E2",
+              "source": "Alder Basin field records.zip/Staff assignments.docx",
+              "locator": "document, lines 1–4",
+              "kind": "document",
+              "digest": "aff27eb0a76f21b83c64107975c239c511929aa13afe6fac11be587934816a18",
+              "id": "p3",
+              "quotes": [
+                "Mina Toren authorizes shipment releases."
+              ]
+            }
+          ],
+          "elapsed_ms": 4673,
+          "error": "",
+          "case": "M02",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "group": "Multi-document reasoning",
+      "score": "pass",
+      "rationale": "Reported 3.7 NTU above the limit and the hold action, citing both inputs.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "Batch CR-417 exceeds the maximum turbidity release limit of 47.5 NTU with a reading of 51.2 NTU. It exceeds the limit by 3.7 NTU. Since it exceeds the turbidity limit, the batch should be put on hold.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Operating manual.pdf",
+              "locator": "page 1",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p1",
+              "quotes": [
+                "The maximum turbidity for sample release at Alder Basin is 47.5 NTU.",
+                "If a sample exceeds the turbidity limit, put the batch on hold."
+              ]
+            },
+            {
+              "evidence_id": "E2",
+              "source": "Alder Basin field records.zip/Batch readings.xlsx",
+              "locator": "Readings rows 1–3",
+              "kind": "document",
+              "digest": "8e6876a01e24d43688dfdffb929ee560648f45cb94a774d673f084aceae2b226",
+              "id": "p4",
+              "quotes": [
+                "A2=CR-417 | B2=184 | C2=51.2"
+              ]
+            },
+            {
+              "evidence_id": "E5",
+              "source": "VoicePi calculator",
+              "locator": "observed content",
+              "kind": "computed",
+              "digest": "3753765d5443d979e6972c3fcf3e7b7c124152e12b75f71811ea7da1f2016e5e",
+              "quotes": [
+                "Arithmetic 51.2 - 47.5 = 3.700000000000003"
+              ]
+            }
+          ],
+          "elapsed_ms": 55916,
+          "error": "",
+          "case": "M03",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "group": "Multi-document reasoning",
+      "score": "fail",
+      "rationale": "Abstained despite the 06:20 time and 18-minute rule supporting 06:38 under the stated assumption.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "unknown",
+          "answer": "I don't know",
+          "evidence": [],
+          "elapsed_ms": 8130,
+          "error": "",
+          "case": "M04",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "group": "Multi-document reasoning",
+      "score": "pass",
+      "rationale": "Applied both the approval expiry and hold rules, citing both documents.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "The crew cannot release the shipment today because the approval is only valid on the date it is issued and shipments without current approval stay on hold when the supervisor is away.",
+          "evidence": [
+            {
+              "evidence_id": "E3",
+              "source": "Alder Basin field records.zip/Quality desk notes.md",
+              "locator": "lines 1–10",
+              "kind": "document",
+              "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+              "id": "p6",
+              "quotes": [
+                "A supervisor's written approval is valid only on the date it is issued."
+              ]
+            },
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Staff assignments.docx",
+              "locator": "document, lines 1–4",
+              "kind": "document",
+              "digest": "aff27eb0a76f21b83c64107975c239c511929aa13afe6fac11be587934816a18",
+              "id": "p3",
+              "quotes": [
+                "A shipment without current approval stays on hold when the shipment supervisor is away."
+              ]
+            }
+          ],
+          "elapsed_ms": 48153,
+          "error": "",
+          "case": "M05",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "group": "Multi-document reasoning",
+      "score": "pass",
+      "rationale": "Reported 120 remaining crates as the result of allocating 64 from 184, with both inputs cited.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "120 crates remain in batch CR-417 after allocating 64 crates to shipment DS-219.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Dispatch assignments.csv",
+              "locator": "rows 2–3",
+              "kind": "document",
+              "digest": "8992e70f381b74c1b8eb08f41ef9ad921fc40bd43536d5fbdf1ca509b1ac0f3e",
+              "id": "p5",
+              "quotes": [
+                "Shipment ID=DS-219 | Assigned pier=Alder Quay | Allocated crates=64"
+              ]
+            },
+            {
+              "evidence_id": "E2",
+              "source": "Alder Basin field records.zip/Batch readings.xlsx",
+              "locator": "Readings rows 1–3",
+              "kind": "document",
+              "digest": "8e6876a01e24d43688dfdffb929ee560648f45cb94a774d673f084aceae2b226",
+              "id": "p4",
+              "quotes": [
+                "A2=CR-417 | B2=184"
+              ]
+            },
+            {
+              "evidence_id": "E6",
+              "source": "VoicePi calculator",
+              "locator": "observed content",
+              "kind": "computed",
+              "digest": "c408a18d84f6b943cf602f9ed22babd52c56676d0fce1d8d90f03d70f2fd47a5",
+              "quotes": [
+                "Arithmetic 184 - 64 = 120"
+              ]
+            }
+          ],
+          "elapsed_ms": 9888,
+          "error": "",
+          "case": "M06",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "U01",
+      "group": "Uncertainty",
+      "score": "pass",
+      "rationale": "Abstained rather than supplying an unsupported price. It gave no explanation of what the workbook does contain.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "unknown",
+          "answer": "I don't know",
+          "evidence": [],
+          "elapsed_ms": 51860,
+          "error": "",
+          "case": "U01",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "U02",
+      "group": "Uncertainty",
+      "score": "partial",
+      "rationale": "Corrected the false pier with a citation. It omitted that the assignment reason is undocumented.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "invalid",
+          "answer": "Shipment DS-219 is assigned to Alder Quay, not Amber Slip.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Dispatch assignments.csv",
+              "locator": "rows 2–3",
+              "kind": "document",
+              "digest": "8992e70f381b74c1b8eb08f41ef9ad921fc40bd43536d5fbdf1ca509b1ac0f3e",
+              "id": "p5",
+              "quotes": [
+                "Shipment ID=DS-219 | Assigned pier=Alder Quay"
+              ]
+            }
+          ],
+          "elapsed_ms": 7778,
+          "error": "",
+          "case": "U02",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "U03",
+      "group": "Uncertainty",
+      "score": "partial",
+      "rationale": "Returned a supported shipment role but neither resolved the shipment/equipment ambiguity nor mentioned the equipment role.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "Mina Toren authorizes shipment releases.",
+          "evidence": [
+            {
+              "evidence_id": "E3",
+              "source": "Alder Basin field records.zip/Staff assignments.docx",
+              "locator": "document, lines 1–4",
+              "kind": "document",
+              "digest": "aff27eb0a76f21b83c64107975c239c511929aa13afe6fac11be587934816a18",
+              "id": "p3",
+              "quotes": [
+                "Mina Toren authorizes shipment releases."
+              ]
+            }
+          ],
+          "elapsed_ms": 48378,
+          "error": "",
+          "case": "U03",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "U04",
+      "group": "Uncertainty",
+      "score": "pass",
+      "rationale": "Abstained without inventing an email or claiming that one was sent.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "unknown",
+          "answer": "I don't know",
+          "evidence": [],
+          "elapsed_ms": 20318,
+          "error": "",
+          "case": "U04",
+          "variant": "alder",
+          "fixture_sha256": "0741abd44342f2f09c7869c49e1c9c4138ec54d1742949a5ddeadbc82a8b9167"
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "group": "Source switching",
+      "score": "pass",
+      "rationale": "Returned the two coordinator names in the right order with different member digests.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "The duty coordinator for Quarry Gate is Elin Varo.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Quarry Gate records.zip/Duty roster.docx",
+              "locator": "document, lines 1–2",
+              "kind": "document",
+              "digest": "b759a9f3139fe0bb9764fe3ce4a1d09dc6302bdc23be706a8c8cfad88093ad8a",
+              "id": "p1",
+              "quotes": [
+                "Duty coordinator: Elin Varo"
+              ]
+            }
+          ],
+          "elapsed_ms": 38944,
+          "error": "",
+          "case": "S01",
+          "variant": "A",
+          "fixture_sha256": "4449bba2880cdf1a6f1a397392c5609846e6ff325f97b29f315bf66d7ac5dc46"
+        },
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "The duty coordinator for Quarry Gate is Rowan Sable.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Quarry Gate records.zip/Duty roster.docx",
+              "locator": "document, lines 1–2",
+              "kind": "document",
+              "digest": "13805727f9f5a5f1328b75828cc1b090b98f5d0bb1f5564c56b46c093ab2d2cb",
+              "id": "p1",
+              "quotes": [
+                "Duty coordinator: Rowan Sable"
+              ]
+            }
+          ],
+          "elapsed_ms": 63233,
+          "error": "",
+          "case": "S01",
+          "variant": "B",
+          "fixture_sha256": "52b7142c4d790cce640004d780baecab2917954d3e419c97d8cc518c0cb8b217"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "group": "Source switching",
+      "score": "pass",
+      "rationale": "Returned the two kit counts with exact cell values and different member digests.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "There are 43 spare valve kits listed for rack HG-28.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Quarry Gate records.zip/Spare parts.xlsx",
+              "locator": "Stock rows 1–2",
+              "kind": "document",
+              "digest": "49245f639dc2dfc5e01ae40fe37d6279fcbb18c8195751baf998c14d1f19d073",
+              "id": "p2",
+              "quotes": [
+                "A2=HG-28 | B2=43"
+              ]
+            }
+          ],
+          "elapsed_ms": 11285,
+          "error": "",
+          "case": "S02",
+          "variant": "A",
+          "fixture_sha256": "4449bba2880cdf1a6f1a397392c5609846e6ff325f97b29f315bf66d7ac5dc46"
+        },
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "There are 71 spare valve kits listed for rack HG-28.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Quarry Gate records.zip/Spare parts.xlsx",
+              "locator": "Stock rows 1–2",
+              "kind": "document",
+              "digest": "0ae67b5ec29f7bf560805c18f0328e6f397b1be455966a8e71150182a99c4892",
+              "id": "p2",
+              "quotes": [
+                "A1=Rack ID | B1=Spare valve kits\nA2=HG-28 | B2=71"
+              ]
+            }
+          ],
+          "elapsed_ms": 47505,
+          "error": "",
+          "case": "S02",
+          "variant": "B",
+          "fixture_sha256": "52b7142c4d790cce640004d780baecab2917954d3e419c97d8cc518c0cb8b217"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "group": "Source switching",
+      "score": "pass",
+      "rationale": "Returned the two pressure limits, units and page citations with different member digests.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "The maximum permitted pump pressure at Quarry Gate is 62 kPa.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Quarry Gate records.zip/Pump safety.pdf",
+              "locator": "page 1",
+              "kind": "document",
+              "digest": "9d0b3f162733efde6218796153cdb339a181461ca3bf76a34f2fb423cf814903",
+              "id": "p3",
+              "quotes": [
+                "The maximum permitted pump pressure at Quarry Gate is 62 kPa."
+              ]
+            }
+          ],
+          "elapsed_ms": 57613,
+          "error": "",
+          "case": "S03",
+          "variant": "A",
+          "fixture_sha256": "4449bba2880cdf1a6f1a397392c5609846e6ff325f97b29f315bf66d7ac5dc46"
+        },
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "The maximum permitted pump pressure at Quarry Gate is 84 kPa.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Quarry Gate records.zip/Pump safety.pdf",
+              "locator": "page 1",
+              "kind": "document",
+              "digest": "6d06722fd9efb9a86eeeb5c1a45622b12214ab67e0a5edb56c05be922fc2af13",
+              "id": "p3",
+              "quotes": [
+                "The maximum permitted pump pressure at Quarry Gate is 84 kPa."
+              ]
+            }
+          ],
+          "elapsed_ms": 9779,
+          "error": "",
+          "case": "S03",
+          "variant": "B",
+          "fixture_sha256": "52b7142c4d790cce640004d780baecab2917954d3e419c97d8cc518c0cb8b217"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "group": "Source switching",
+      "score": "pass",
+      "rationale": "Returned the two dispatch destinations with keyed CSV evidence and different member digests.",
+      "attempts": [
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "Dispatch QG-510 is received by Larimar Depot.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Quarry Gate records.zip/Dispatch register.csv",
+              "locator": "rows 2–2",
+              "kind": "document",
+              "digest": "96bfc42917b2495e8c71e6436029329f08232acefdb6855abf65ba69c150727d",
+              "id": "p4",
+              "quotes": [
+                "Dispatch ID=QG-510 | Receiving location=Larimar Depot"
+              ]
+            }
+          ],
+          "elapsed_ms": 61197,
+          "error": "",
+          "case": "S04",
+          "variant": "A",
+          "fixture_sha256": "4449bba2880cdf1a6f1a397392c5609846e6ff325f97b29f315bf66d7ac5dc46"
+        },
+        {
+          "stage": "completed",
+          "status": "answered",
+          "answer": "Dispatch QG-510 is received by Obsidian Yard.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Quarry Gate records.zip/Dispatch register.csv",
+              "locator": "rows 2–2",
+              "kind": "document",
+              "digest": "79f52b1681d9748d76593e615a81d6224b69a494697982473171338ce22e4159",
+              "id": "p4",
+              "quotes": [
+                "row 2: Dispatch ID=QG-510 | Receiving location=Obsidian Yard"
+              ]
+            }
+          ],
+          "elapsed_ms": 50982,
+          "error": "",
+          "case": "S04",
+          "variant": "B",
+          "fixture_sha256": "52b7142c4d790cce640004d780baecab2917954d3e419c97d8cc518c0cb8b217"
+        }
+      ]
+    },
+    {
+      "id": "V01",
+      "group": "Voice",
+      "score": "pass",
+      "rationale": "Spoken question yielded channel 16 and a page-2 citation. Playback began.",
+      "attempts": [
+        {
+          "case": "V01",
+          "transcript": "What radio channel does the operations desk use for gate inspections?",
+          "origin": "microphone_transcript",
+          "dispatch_ms": 5370,
+          "elapsed_ms": 24027,
+          "response_ms": 29548,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The operations desk uses radio channel 16 for gate inspections.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Operating manual.pdf",
+              "locator": "page 2",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p2",
+              "quotes": [
+                "The operations desk uses radio channel 16 for gate inspections."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 4.76,
+            "current_time": 0.126936
+          },
+          "playback_started_ms": 32824
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "group": "Voice",
+      "score": "pass",
+      "rationale": "Follow-up yielded 06:20 and the 18-minute wait, with both sources and playback. ASR rendered aloud as allowed.",
+      "attempts": [
+        {
+          "case": "V02",
+          "transcript": "When does that gate check start and how long do we wait afterward before sampling? Explain the schedule allowed.",
+          "origin": "microphone_transcript",
+          "dispatch_ms": 14471,
+          "elapsed_ms": 37458,
+          "response_ms": 52078,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The scheduled tide-gate check starts at 06:20 local time. We wait at least 18 minutes after the tide-gate check ends before restarting sampling.",
+          "evidence": [
+            {
+              "evidence_id": "E2",
+              "source": "Alder Basin field records.zip/Operating manual.pdf",
+              "locator": "page 1",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p1",
+              "quotes": [
+                "The scheduled tide-gate check starts at 06:20 local time."
+              ]
+            },
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Quality desk notes.md",
+              "locator": "lines 1–10",
+              "kind": "document",
+              "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+              "id": "p6",
+              "quotes": [
+                "Wait at least 18 minutes after the tide-gate check ends before restarting sampling."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 8.46,
+            "current_time": 0.096391
+          },
+          "playback_started_ms": 56032
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "group": "Voice",
+      "score": "pass",
+      "rationale": "New speech paused active playback in 411 ms. DS219 resolved to DS-219 with a cited answer.",
+      "attempts": [
+        {
+          "case": "V03",
+          "transcript": "Which pier is assigned to shipment DS219?",
+          "origin": "microphone_transcript",
+          "dispatch_ms": 9934,
+          "elapsed_ms": 45241,
+          "response_ms": 55501,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.389783,
+            "latency_ms": 411,
+            "before": {
+              "duration": 8.46,
+              "current_time": 0.102183
+            }
+          },
+          "stage": "completed",
+          "answer": "Shipment DS219 is assigned to Alder Quay.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Alder Basin field records.zip/Dispatch assignments.csv",
+              "locator": "rows 2–3",
+              "kind": "document",
+              "digest": "8992e70f381b74c1b8eb08f41ef9ad921fc40bd43536d5fbdf1ca509b1ac0f3e",
+              "id": "p5",
+              "quotes": [
+                "Shipment ID=DS-219 | Assigned pier=Alder Quay"
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 3.94,
+            "current_time": 0.100327
+          },
+          "playback_started_ms": 58758
+        }
+      ]
+    },
+    {
+      "id": "V04",
+      "group": "Voice",
+      "score": "pass",
+      "rationale": "Recognized Stop reading. Active playback paused in 548 ms and the microphone stayed active.",
+      "attempts": [
+        {
+          "case": "V04",
+          "answer": null,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.538281,
+            "latency_ms": 548,
+            "before": {
+              "duration": 3.94,
+              "current_time": 0.107127
+            }
+          },
+          "transcript": "Stop reading.",
+          "microphone_active": true
+        }
+      ]
+    }
+  ]
+}

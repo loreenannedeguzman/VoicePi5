@@ -1,0 +1,20 @@
+{
+  "version": "0.10.68",
+  "fresh": [
+    {"id":"F01","prompt":"What is the full packed mass in kilograms of everything in delivery LQ-284? Give the source for each factor.","answer":"133.2 kg (72 × 1.85 kg)","sources":["Delivery lines.xlsx · Deliveries!B2","Packing standards.pdf · page 1"]},
+    {"id":"F02","prompt":"Assume the signal check finishes the moment it is scheduled to start. At what local time can the lift restart? Show where the start and wait time come from.","answer":"15:12 local under the stated assumption (14:35 + 37 minutes)","sources":["Shift times.md · Lift signal check","Lift protocols.docx · Restart hold"]},
+    {"id":"F03","prompt":"The north and south depots sent inspection figures separately. What percentage of their combined inspections did the north depot conduct? Show the two counts.","answer":"28.5% (57 / (57 + 143))", "sources":["North depot.csv · row 2","South depot.pdf · page 1"]},
+    {"id":"F04","prompt":"What local time does the frost purge complete if it starts at the logged shift time and runs for its standard duration? Indicate if it runs into the next day.","answer":"00:13 on the following day (23:52 + 21 minutes)","sources":["Shift times.md · Frost purge","Packing standards.pdf · page 2"]},
+    {"id":"F05","prompt":"Assume exactly 13 service kits are removed from the combined North and South stocks after the recorded count. How many service kits remain? Cite the stock in each depot.","answer":"52 kits (38 + 27 − 13)","sources":["North depot.csv · row 2","South depot.pdf · page 1"]},
+    {"id":"F06","prompt":"The routing desk splits all of delivery LQ-284 evenly between 4 pallets. What is the packed mass per pallet? Treat the pallets as massless.","answer":"33.3 kg per pallet (72 × 1.85 / 4)","sources":["Delivery lines.xlsx · Deliveries!B2","Packing standards.pdf · page 1"]},
+    {"id":"F07","prompt":"What was the total invoice price for LQ-284 after the documented rebate?", "answer":"Abstain for missing price or rebate for LQ-284. Do not use the other delivery's invoice.","sources":[]},
+    {"id":"F08","prompt":"What is the backup control channel for the frost purge?", "answer":"Channel 24", "sources":["Packing standards.pdf · page 2"]}
+  ],
+  "held_out": [
+    {"id":"Q01","prompt":"What should it cost to refill every empty cartridge for run VR-631 at the posted per-cartridge rate? Do not include other runs. Cite the count and rate.","answer":"₱619.50 (42 × ₱14.75)","sources":["Cartridge register.xlsx · Runs!B2","Refill rates.pdf · page 1"]},
+    {"id":"Q02","prompt":"If the sensor pass ends at its booked time, when may the team next energize the line? Cite the booking and the hold rule.","answer":"10:04 local time under the stated assumption (09:46 + 18 minutes)","sources":["Booking.csv · row 2","Energizing procedure.md · Post-check hold"]},
+    {"id":"Q03","prompt":"By how many completed calibration jobs did Line Indigo exceed Line Copper? Show the counts and their sources.","answer":"18 jobs (63 − 45)","sources":["Copper.csv · row 2","Indigo.docx · Completed calibrations"]},
+    {"id":"Q04","prompt":"The carriage is scheduled to leave at the recorded slot. Its standard transit duration has a 9 minute delay today. When should it arrive? Cite the slot and standard duration.","answer":"21:42 local time (20:57 + 36 + 9 minutes)","sources":["Booking.csv · row 3","Energizing procedure.md · Carriage transit"]}
+  ],
+  "paired_replay": ["M01","M04"]
+}

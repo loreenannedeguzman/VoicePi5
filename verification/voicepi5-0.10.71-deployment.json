@@ -1,0 +1,40 @@
+{
+  "version": "0.10.71",
+  "release": "504183f6a4e802ee",
+  "installed_at": "2026-12-06T11:40:43+08:00",
+  "archive": {
+    "name": "VoicePi5-0.10.71.zip",
+    "sha256": "504183f6a4e802eedbd5db15894bf7271f5850a88a593d9771c023837ff8ce89",
+    "bytes": 472106,
+    "files": 69
+  },
+  "verification": {
+    "pi_unit_tests": 110,
+    "pi_health": true,
+    "benchmark_health": true,
+    "gateway": true,
+    "browser_status": 200,
+    "browser": "http://127.0.0.1:18797/"
+  },
+  "embedding_service": {
+    "unit": "voicepi-embeddings.service",
+    "listen": "127.0.0.1:11437",
+    "model": "nomic-embed-text:v1.5",
+    "active": true,
+    "enabled": true,
+    "linger": true,
+    "smoke_test": {
+      "local_embedding": "ready",
+      "vectors": 2,
+      "dimensions": 768,
+      "seconds": 3.41
+    }
+  },
+  "rollback": {
+    "version": "0.10.61",
+    "files_verified": 70,
+    "sha256": "235f88a1dc95bb1df7d84b05ce5b530e000b0e05b9aa54d670c4b134990ad207",
+    "command": "sh ~/voicepi-me4/runtime/switch-voicepi5-0.10.71.sh rollback"
+  },
+  "evaluation": "0.10.71-retest/results.json"
+}

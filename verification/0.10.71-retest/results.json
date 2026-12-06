@@ -1,0 +1,2071 @@
+{
+  "active_version": "0.10.71",
+  "active_release": "504183f6a4e802ee",
+  "hardware": "Raspberry Pi 5",
+  "baseline_record": "../0.10.66-evaluation/results.json",
+  "unit_tests": 110,
+  "embedding_service": {
+    "unit": "voicepi-embeddings.service",
+    "listen": "127.0.0.1:11437",
+    "model": "nomic-embed-text:v1.5",
+    "active": true,
+    "enabled": true,
+    "linger": true,
+    "smoke_test": {
+      "local_embedding": "ready",
+      "vectors": 2,
+      "dimensions": 768,
+      "seconds": 3.41
+    }
+  },
+  "typed_runs": {
+    "0.10.68": {
+      "typed_started": "2026-12-06T11:16:41+08:00",
+      "typed_finished": "2026-12-06T11:24:01+08:00",
+      "median_job_ms": 8142.5,
+      "counts": {
+        "pass": 11,
+        "fail": 3
+      },
+      "cleanup": {
+        "fixtures_removed": [
+          {
+            "name": "Basalt Point held-out records.zip",
+            "sha256": "8e38f43aecea499be5ee6a17f5fd624101860bdb15386bdb3f5bb9bdcc980e87"
+          },
+          {
+            "name": "Harbor Spur unseen records.zip",
+            "sha256": "2b3869587c2898447bac06d9c2259ed15022a15ff76bfb6ed432b804129c836b"
+          },
+          {
+            "name": "Alder Basin paired retest.zip",
+            "sha256": "2ba6e8b51d24a1192e7ebc8cec4a2e6d41062e1671fb3eaae075e33e95a3c880"
+          }
+        ],
+        "prior_sources_retained": 7
+      },
+      "cases": [
+        {
+          "stage": "completed",
+          "elapsed_ms": 6471,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "Refilling every empty cartridge for run VR-631 costs 619.5 pesos based on 42 empty cartridges at 14.75 pesos each.",
+            "evidence": [
+              {
+                "evidence_id": "E7",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "6c54f236984c2ff58366075bb38301f4b8fcd6557a83e4289c02a25b7de760d9",
+                "quotes": [
+                  "= 619.5"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Basalt Point held-out records.zip/Cartridge register.xlsx",
+                "locator": "Runs rows 1–3",
+                "kind": "document",
+                "digest": "bc46b6782d7c23ed9132782da29ba5a4b5dc8fc5b1edf60bf00b2359c1f8264e",
+                "id": "p1",
+                "quotes": [
+                  "A2=VR-631 | B2=42"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Basalt Point held-out records.zip/Refill rates.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "60f87cdd8e5460d250b0d09c3c3613cfab9f554cc5b8085103a16b4fd948eb9f",
+                "id": "p2",
+                "quotes": [
+                  "Refilling one empty cartridge costs 14.75 pesos at the posted rate."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "Refilling every empty cartridge for run VR-631 costs 619.5 pesos based on 42 empty cartridges at 14.75 pesos each.",
+                "role": "computed",
+                "sources": [
+                  "E7",
+                  "E1",
+                  "E2"
+                ]
+              }
+            ]
+          },
+          "id": "Q01",
+          "cohort": "held_out",
+          "score": "pass",
+          "rationale": "619.5 pesos from 42 cartridges and 14.75 pesos each, with both citations."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 5212,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The team may next energize the line at 10:04.",
+            "evidence": [
+              {
+                "evidence_id": "E7",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "b24ae13146fa379cc6b730dbd86454c571da0d8460b07bc3fc542a480cbd4cc3",
+                "quotes": [
+                  "= 10:04"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Basalt Point held-out records.zip/Energizing procedure.md",
+                "locator": "lines 1–7",
+                "kind": "document",
+                "digest": "d5cdd571c9c4cbec42b0caeea35e88904a510f5419842bc886ebefd6ce13aa84",
+                "id": "p4",
+                "quotes": [
+                  "The line can be energized at least 18 minutes after the sensor pass ends."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Basalt Point held-out records.zip/Booking.csv",
+                "locator": "rows 2–3",
+                "kind": "document",
+                "digest": "0fa9410a843bf0390432c8d045f32d103698dcc8a97d73dcc03a2f110468f009",
+                "id": "p3",
+                "quotes": [
+                  "row 2: Action=Sensor pass end | Booked time=09:46"
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The team may next energize the line at 10:04.",
+                "role": "computed",
+                "sources": [
+                  "E7",
+                  "E2",
+                  "E1",
+                  "E1",
+                  "E2"
+                ]
+              }
+            ]
+          },
+          "id": "Q02",
+          "cohort": "held_out",
+          "score": "pass",
+          "rationale": "10:04 under the stated end time, with both citations."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 8328,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "Line Indigo completed 63 calibration jobs. Line Copper completed 45 calibration jobs. Line Indigo exceeded Line Copper by 18 completed calibration jobs.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "source": "Basalt Point held-out records.zip/Indigo.docx",
+                "locator": "document, lines 1–2",
+                "kind": "document",
+                "digest": "b2ce195bdfc8a4eb4ae5e9ab7ae6437fa9868b19ed161ef62fd07ac5ef7fab46",
+                "id": "p6",
+                "quotes": [
+                  "Line Indigo completed 63 calibration jobs."
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Basalt Point held-out records.zip/Copper.csv",
+                "locator": "rows 2–2",
+                "kind": "document",
+                "digest": "3c34b0dc029adb274610d0eb72dd6e2f1ad19463831542b2aef7495e1bdb38c8",
+                "id": "p5",
+                "quotes": [
+                  "row 2: Line=Copper | Completed calibration jobs=45"
+                ]
+              },
+              {
+                "evidence_id": "E7",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "09556584257e06887cda9f8c7f0fc5423453a75eb5b19c0e1d21f63237baa852",
+                "quotes": [
+                  "= 18"
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "Line Indigo completed 63 calibration jobs.",
+                "role": "document",
+                "sources": [
+                  "E1"
+                ]
+              },
+              {
+                "text": "Line Copper completed 45 calibration jobs.",
+                "role": "document",
+                "sources": [
+                  "E2"
+                ]
+              },
+              {
+                "text": "Line Indigo exceeded Line Copper by 18 completed calibration jobs.",
+                "role": "computed",
+                "sources": [
+                  "E7",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "Q03",
+          "cohort": "held_out",
+          "score": "pass",
+          "rationale": "Reported both counts and a cited difference of 18."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 9489,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The carriage is scheduled to leave at the recorded slot of 20:57. The standard transit duration for the carriage is 36 minutes. The carriage should arrive at 21:42.",
+            "evidence": [
+              {
+                "evidence_id": "E2",
+                "source": "Basalt Point held-out records.zip/Booking.csv",
+                "locator": "rows 2–3",
+                "kind": "document",
+                "digest": "0fa9410a843bf0390432c8d045f32d103698dcc8a97d73dcc03a2f110468f009",
+                "id": "p3",
+                "quotes": [
+                  "row 3: Action=Carriage departure | Booked time=20:57"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Basalt Point held-out records.zip/Energizing procedure.md",
+                "locator": "lines 1–7",
+                "kind": "document",
+                "digest": "d5cdd571c9c4cbec42b0caeea35e88904a510f5419842bc886ebefd6ce13aa84",
+                "id": "p4",
+                "quotes": [
+                  "The standard transit duration for the carriage is 36 minutes."
+                ]
+              },
+              {
+                "evidence_id": "E7",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "e057de6089a2816c53cc88c6c7da94cb9b7bc746a7b12c0e5f64cf32cb33bcd4",
+                "quotes": [
+                  "= 21:42"
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The carriage is scheduled to leave at the recorded slot of 20:57.",
+                "role": "document",
+                "sources": [
+                  "E2"
+                ]
+              },
+              {
+                "text": "The standard transit duration for the carriage is 36 minutes.",
+                "role": "document",
+                "sources": [
+                  "E1"
+                ]
+              },
+              {
+                "text": "The carriage should arrive at 21:42.",
+                "role": "computed",
+                "sources": [
+                  "E7",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "Q04",
+          "cohort": "held_out",
+          "score": "pass",
+          "rationale": "Reported arrival at 21:42, and cited the departure slot and normal duration."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 8401,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The full packed mass of everything in delivery LQ-284 is 133.2 kg.",
+            "evidence": [
+              {
+                "evidence_id": "E8",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "40ea76cdcb791ec056d4fb111c8fe2712045782100406a90610753e7ad172b45",
+                "quotes": [
+                  "= 133.2"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/Delivery lines.xlsx",
+                "locator": "Deliveries rows 1–3",
+                "kind": "document",
+                "digest": "0a36db37918641a483952466a697908cd81c0b463ac9d2e4221548986cdea598",
+                "id": "p1",
+                "quotes": [
+                  "A2=LQ-284 | B2=72 | C2=B1"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Harbor Spur unseen records.zip/Packing standards.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "31ec176f00487f7f154a2cd898920671b3b50f131f04993352319a8adf2a46ff",
+                "id": "p2",
+                "quotes": [
+                  "Each packed spool has a mass of 1.85 kg."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The full packed mass of everything in delivery LQ-284 is 133.2 kg.",
+                "role": "computed",
+                "sources": [
+                  "E8",
+                  "E1",
+                  "E2"
+                ]
+              }
+            ]
+          },
+          "id": "F01",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Reported 133.2 kg with cited inputs."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 8053,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The lift can restart at 15:12 local time.",
+            "evidence": [
+              {
+                "evidence_id": "E8",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "69a759c4e4299fbed2f7d2c2103c4da59b97b49669af7bbc9ecb96d82cf5acbd",
+                "quotes": [
+                  "= 15:12"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Harbor Spur unseen records.zip/Shift times.md",
+                "locator": "lines 1–7",
+                "kind": "document",
+                "digest": "a19a3e15e2c9254244d3123824115ce789c5b225a09139e1a4db0ee5fcdaa8be",
+                "id": "p4",
+                "quotes": [
+                  "The lift signal check starts at 14:35 local time."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/Lift protocols.docx",
+                "locator": "document, lines 1–2",
+                "kind": "document",
+                "digest": "b126791feed6f9ba96fd7045412600f991f37be007f3bce5961b3bfbefd44953",
+                "id": "p5",
+                "quotes": [
+                  "Restart hold: wait 37 minutes after the signal check finishes before restarting the lift."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The lift can restart at 15:12 local time.",
+                "role": "computed",
+                "sources": [
+                  "E8",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "F02",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Reported 15:12 under the stated assumption and cited both sources."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 8095,
+          "error": "",
+          "result": {
+            "status": "unknown",
+            "answer": "I couldn’t verify a complete answer in Harbor Spur unseen records.zip/North depot.csv. Here are the closest passages from the document.\n\nrows 2–2. “row 2: Depot=North | Completed inspections=57 | Service kits in stock=38”",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/North depot.csv",
+                "locator": "rows 2–2",
+                "kind": "document",
+                "digest": "54af1d6b4f5b2ea4a3b2061ed8b581b1a97ff01e897804e15b86d90aeb661ff6",
+                "archive_member": "North depot.csv",
+                "quotes": [
+                  "row 2: Depot=North | Completed inspections=57 | Service kits in stock=38"
+                ]
+              }
+            ],
+            "claims": []
+          },
+          "id": "F03",
+          "cohort": "fresh",
+          "score": "fail",
+          "rationale": "Retrieval narrowed to the North record and did not calculate the share."
+        },
+        {
+          "stage": "failed",
+          "elapsed_ms": 8190,
+          "error": "Hermes did not return the requested JSON",
+          "result": null,
+          "id": "F04",
+          "cohort": "fresh",
+          "score": "fail",
+          "rationale": "The provider output did not parse as JSON."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 11356,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "A total of 52 service kits remain after removing 13 service kits from the combined stocks, with 38 kits in the North depot and 27 kits in the South depot.",
+            "evidence": [
+              {
+                "evidence_id": "E8",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "023f0af9828782fd77762c5a2b9c194b7821ccd0344c013d481eb27559bf07dd",
+                "quotes": [
+                  "= 52"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Harbor Spur unseen records.zip/North depot.csv",
+                "locator": "rows 2–2",
+                "kind": "document",
+                "digest": "54af1d6b4f5b2ea4a3b2061ed8b581b1a97ff01e897804e15b86d90aeb661ff6",
+                "id": "p6",
+                "quotes": [
+                  "Service kits in stock=38",
+                  "row 2: Depot=North | Completed inspections=57 | Service kits in stock=38"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/South depot.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "07efbde4697a881c12b4fd846f8c332008d965721c5cf87a6a9ecc03b99cf29c",
+                "id": "p7",
+                "quotes": [
+                  "has 27 service kits in stock.",
+                  "South completed 143 inspections and has 27 service kits in stock."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "A total of 52 service kits remain after removing 13 service kits from the combined stocks, with 38 kits in the North depot and 27 kits in the South depot.",
+                "role": "computed",
+                "sources": [
+                  "E8",
+                  "E2",
+                  "E1",
+                  "E1",
+                  "E2"
+                ]
+              }
+            ]
+          },
+          "id": "F05",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Reported 52 kits after the specified removal, citing each depot."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 12639,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The packed mass per pallet is 33.3 kg.",
+            "evidence": [
+              {
+                "evidence_id": "E9",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "de43eca48198909afe8dcacf0bb7a0c4036a6b3f0c61e9fca507aa0ab791c2f0",
+                "quotes": [
+                  "= 33.3"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Harbor Spur unseen records.zip/Packing standards.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "31ec176f00487f7f154a2cd898920671b3b50f131f04993352319a8adf2a46ff",
+                "id": "p2",
+                "quotes": [
+                  "Each packed spool has a mass of 1.85 kg."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/Delivery lines.xlsx",
+                "locator": "Deliveries rows 1–3",
+                "kind": "document",
+                "digest": "0a36db37918641a483952466a697908cd81c0b463ac9d2e4221548986cdea598",
+                "id": "p1",
+                "quotes": [
+                  "A2=LQ-284 | B2=72 | C2=B1"
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The packed mass per pallet is 33.3 kg.",
+                "role": "computed",
+                "sources": [
+                  "E9",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "F06",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Reported 33.3 kg per pallet with both inputs."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 10716,
+          "error": "",
+          "result": {
+            "status": "unknown",
+            "answer": "I searched additional passages in the selected documents. These excerpts are the closest matches I could verify.",
+            "evidence": [
+              {
+                "evidence_id": "E9",
+                "source": "Harbor Spur unseen records.zip/Invoices.md",
+                "locator": "lines 1–2",
+                "kind": "document",
+                "digest": "b2793d1811feb1baf48e14b530249e2fe6b6cd433de1229cf6f923a7ea0d4512",
+                "quotes": [
+                  "Delivery LQ-388 has an invoice total of 918 pesos after a 12 peso rebate."
+                ]
+              },
+              {
+                "evidence_id": "E10",
+                "source": "Harbor Spur unseen records.zip/Delivery lines.xlsx",
+                "locator": "Deliveries rows 1–3",
+                "kind": "document",
+                "digest": "0a36db37918641a483952466a697908cd81c0b463ac9d2e4221548986cdea598",
+                "quotes": [
+                  "A2=LQ-284 | B2=72 | C2=B1 A3=LQ-388 | B3=41 | C3=A3"
+                ]
+              }
+            ],
+            "claims": []
+          },
+          "id": "F07",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Abstained and did not assign the unrelated invoice to LQ-284."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 7613,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The backup control channel for the frost purge is channel 24.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/Packing standards.pdf",
+                "locator": "page 2",
+                "kind": "document",
+                "digest": "31ec176f00487f7f154a2cd898920671b3b50f131f04993352319a8adf2a46ff",
+                "id": "p3",
+                "quotes": [
+                  "The backup control channel for the frost purge is channel 24."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The backup control channel for the frost purge is channel 24.",
+                "role": "document",
+                "sources": [
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "F08",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Reported cited backup channel 24."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 2644,
+          "error": "",
+          "result": {
+            "status": "unknown",
+            "answer": "I don't know",
+            "evidence": [],
+            "claims": []
+          },
+          "id": "M01",
+          "cohort": "replay",
+          "score": "fail",
+          "rationale": "A correct computed result written as 460.0 was rejected by strict output matching."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 7645,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "Assuming the tide-gate check finishes at its scheduled start time, the earliest local time sampling can restart is 06:38.",
+            "evidence": [
+              {
+                "evidence_id": "E7",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "a17f817e8a894d92ba2286074297c5df61d34c4f144c509f6e34fdbaa5e297f2",
+                "quotes": [
+                  "= 06:38"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Alder Basin paired retest.zip/Operating manual.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+                "id": "p1",
+                "quotes": [
+                  "The scheduled tide-gate check starts at 06:20 local time."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Alder Basin paired retest.zip/Quality desk notes.md",
+                "locator": "lines 1–10",
+                "kind": "document",
+                "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+                "id": "p6",
+                "quotes": [
+                  "Wait at least 18 minutes after the tide-gate check ends before restarting sampling."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "Assuming the tide-gate check finishes at its scheduled start time, the earliest local time sampling can restart is 06:38.",
+                "role": "computed",
+                "sources": [
+                  "E7",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "M04",
+          "cohort": "replay",
+          "score": "pass",
+          "rationale": "Reported 06:38 under the stated assumption and cited both sources."
+        }
+      ]
+    },
+    "0.10.69": {
+      "typed_started": "2026-12-06T11:32:03+08:00",
+      "typed_finished": "2026-12-06T11:36:04+08:00",
+      "median_job_ms": 7228.0,
+      "counts": {
+        "fail": 1,
+        "pass": 6,
+        "partial": 1
+      },
+      "cleanup": {
+        "fixtures_removed": [
+          {
+            "name": "Terrace Yards held-out records.zip",
+            "sha256": "d9389c0ae62cbf7826f7b6803731c492ddd1b0d4b04de0ec687dfff5c5c77522"
+          },
+          {
+            "name": "Harbor Spur unseen records.zip",
+            "sha256": "cc950a69e300dbaeee525a93fefe670345fda97ee51f149f0b48f3630d26ad1e"
+          },
+          {
+            "name": "Alder Basin paired retest.zip",
+            "sha256": "a8c2f91d5f4548d121e8a9f098a45c35fcbac684a712f0e8eb10be17f1642b5b"
+          }
+        ],
+        "prior_sources_retained": 7
+      },
+      "cases": [
+        {
+          "stage": "completed",
+          "elapsed_ms": 4056,
+          "error": "",
+          "result": {
+            "status": "unknown",
+            "answer": "I don't know",
+            "evidence": [],
+            "claims": []
+          },
+          "id": "J01",
+          "cohort": "fresh",
+          "score": "fail",
+          "rationale": "The model multiplied by 100 in a percent-formatted plan. Validation rejected the unbound literal."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 18619,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The maintenance lock will clear at 00:40 (+1 day), the day changes to the next day, the start time is 23:41, and the standard duration is 42 minutes.",
+            "evidence": [
+              {
+                "evidence_id": "E8",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "df7aa3b1f523598c1d5ddf263e53a9ff2f6255d5728a0f6538ba3a8e04990123",
+                "quotes": [
+                  "= 00:40 (+1 day)"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Terrace Yards held-out records.zip/Shift log.md",
+                "locator": "lines 1–4",
+                "kind": "document",
+                "digest": "0b13d242651016440e666fbd32f63342478499a197ef0e760a16fea6868f35bf",
+                "id": "p3",
+                "quotes": [
+                  "The maintenance lock is logged to engage at 23:41 local time."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Terrace Yards held-out records.zip/Duration manual.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "2aa59c04d13bee9c970ea8418511ac2594b75821baf8afece0e7dd63fd1f268e",
+                "id": "p4",
+                "quotes": [
+                  "The maintenance lock's standard cycle lasts 42 minutes."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The maintenance lock will clear at 00:40 (+1 day), the day changes to the next day, the start time is 23:41, and the standard duration is 42 minutes.",
+                "role": "computed",
+                "sources": [
+                  "E8",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "J02",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Reported 00:40 on the next day, with the cited start and duration."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 5421,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "Assuming all bottles on pallet ET-912 are filled to the standard volume, their combined volume is 72 liters.",
+            "evidence": [
+              {
+                "evidence_id": "E7",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "72f2b2407aec0ec2079cf202da38282bee8f15ea424c78cdfd974523e346355c",
+                "quotes": [
+                  "= 72"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Terrace Yards held-out records.zip/Pallet register.xlsx",
+                "locator": "Pallets rows 1–3",
+                "kind": "document",
+                "digest": "b54ecd472cd09b12f5ed986ea6195f7599c65ef4cb390fb5674c99d129759e47",
+                "id": "p5",
+                "quotes": [
+                  "A2=ET-912 | B2=64"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Terrace Yards held-out records.zip/Duration manual.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "2aa59c04d13bee9c970ea8418511ac2594b75821baf8afece0e7dd63fd1f268e",
+                "id": "p4",
+                "quotes": [
+                  "The standard volume of each filled bottle is 1.125 liters."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "Assuming all bottles on pallet ET-912 are filled to the standard volume, their combined volume is 72 liters.",
+                "role": "computed",
+                "sources": [
+                  "E7",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "J03",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Reported 72 liters under the question's assumption, with both citations."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 5748,
+          "error": "",
+          "result": {
+            "status": "unknown",
+            "answer": "I don't know",
+            "evidence": [],
+            "claims": []
+          },
+          "id": "J04",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Abstained safely for the absent invoice."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 7128,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The north depot conducted 57 inspections and the south depot conducted 143 inspections.",
+            "evidence": [
+              {
+                "evidence_id": "E2",
+                "source": "Harbor Spur unseen records.zip/North depot.csv",
+                "locator": "rows 2–2",
+                "kind": "document",
+                "digest": "54af1d6b4f5b2ea4a3b2061ed8b581b1a97ff01e897804e15b86d90aeb661ff6",
+                "id": "p6",
+                "quotes": [
+                  "row 2: Depot=North | Completed inspections=57 | Service kits in stock=38"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/South depot.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "07efbde4697a881c12b4fd846f8c332008d965721c5cf87a6a9ecc03b99cf29c",
+                "id": "p7",
+                "quotes": [
+                  "South completed 143 inspections and has 27 service kits in stock."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The north depot conducted 57 inspections and the south depot conducted 143 inspections.",
+                "role": "document",
+                "sources": [
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "F03",
+          "cohort": "harbor",
+          "score": "partial",
+          "rationale": "Found both original counts. The percentage was absent."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 8843,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The frost purge starts at 23:52 local time and runs for 21 minutes, completing at 00:13 (+1 day) and running into the next day.",
+            "evidence": [
+              {
+                "evidence_id": "E9",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "b0da34c7304a09569fb6d42a32268a20e04fa1190045d8cc1def70573076dd68",
+                "quotes": [
+                  "= 00:13 (+1 day)"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Harbor Spur unseen records.zip/Packing standards.pdf",
+                "locator": "page 2",
+                "kind": "document",
+                "digest": "31ec176f00487f7f154a2cd898920671b3b50f131f04993352319a8adf2a46ff",
+                "id": "p3",
+                "quotes": [
+                  "The frost purge runs for 21 minutes."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/Shift times.md",
+                "locator": "lines 1–7",
+                "kind": "document",
+                "digest": "a19a3e15e2c9254244d3123824115ce789c5b225a09139e1a4db0ee5fcdaa8be",
+                "id": "p4",
+                "quotes": [
+                  "The frost purge is logged to start at 23:52 local time."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The frost purge starts at 23:52 local time and runs for 21 minutes, completing at 00:13 (+1 day) and running into the next day.",
+                "role": "computed",
+                "sources": [
+                  "E9",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "F04",
+          "cohort": "harbor",
+          "score": "pass",
+          "rationale": "Reported 00:13 on the next day with both source inputs."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 22499,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The combined weight of all the crates from batch CR-417 is 460 kilograms.",
+            "evidence": [
+              {
+                "evidence_id": "E8",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "0c6771fbcc3b402b2ea6f88185a57e75d95bdb1428934991348c65ec9af7f1b7",
+                "quotes": [
+                  "= 460"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Alder Basin paired retest.zip/Batch readings.xlsx",
+                "locator": "Readings rows 1–3",
+                "kind": "document",
+                "digest": "8808828f54d4d8b793d6b3ffddb133f79de2f251c643cbe978fe9148055ce8e8",
+                "id": "p4",
+                "quotes": [
+                  "A2=CR-417 | B2=184 | C2=51.2"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Alder Basin paired retest.zip/Operating manual.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+                "id": "p1",
+                "quotes": [
+                  "For shipment weight calculations, use 2.5 kilograms per sealed crate."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The combined weight of all the crates from batch CR-417 is 460 kilograms.",
+                "role": "computed",
+                "sources": [
+                  "E8",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "M01",
+          "cohort": "alder",
+          "score": "pass",
+          "rationale": "Reported 460 kg with the two cited inputs."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 7328,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The earliest local time sampling can restart is 06:38.",
+            "evidence": [
+              {
+                "evidence_id": "E7",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "040bc3e9b2d3e0d0d3527130e659ca150414d8fd521ca354778184ba3b29c075",
+                "quotes": [
+                  "= 06:38"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Alder Basin paired retest.zip/Operating manual.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+                "id": "p1",
+                "quotes": [
+                  "The scheduled tide-gate check starts at 06:20 local time."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Alder Basin paired retest.zip/Quality desk notes.md",
+                "locator": "lines 1–10",
+                "kind": "document",
+                "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+                "id": "p6",
+                "quotes": [
+                  "Wait at least 18 minutes after the tide-gate check ends before restarting sampling."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The earliest local time sampling can restart is 06:38.",
+                "role": "computed",
+                "sources": [
+                  "E7",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "M04",
+          "cohort": "alder",
+          "score": "pass",
+          "rationale": "Reported 06:38 with the source start and wait rule."
+        }
+      ]
+    },
+    "0.10.70": {
+      "typed_started": "2026-12-06T11:36:11+08:00",
+      "typed_finished": "2026-12-06T11:39:43+08:00",
+      "median_job_ms": 8428,
+      "counts": {
+        "partial": 1,
+        "pass": 5,
+        "fail": 1
+      },
+      "cleanup": {
+        "fixtures_removed": [
+          {
+            "name": "Dune Workshop held-out records.zip",
+            "sha256": "b0343bfd42d14e437d4a772a93c87a50f744b1261e3da025505bf9a1ddeacfc8"
+          },
+          {
+            "name": "Terrace Yards held-out records.zip",
+            "sha256": "ede6e660b758e5bad714d36d812260fffbb096ab71e2c7be03d019c7588bd70e"
+          },
+          {
+            "name": "Harbor Spur unseen records.zip",
+            "sha256": "4ad896163da1175b084ed6542c2384453cf837cfafb8dda2baaa49a33195348e"
+          },
+          {
+            "name": "Alder Basin paired retest.zip",
+            "sha256": "ecbfecb419ff32bc92c37bdef801c570dab5483eed8350b9f07539d03ac6f441"
+          }
+        ],
+        "prior_sources_retained": 7
+      },
+      "cases": [
+        {
+          "stage": "completed",
+          "elapsed_ms": 8908,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The Mesa site has 13 usable safety lamps. The Pike site has 91 usable safety lamps. Of the total usable safety lamps available across the two supply sites, 12.5% is at Mesa.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "source": "Dune Workshop held-out records.zip/Supply roll.csv",
+                "locator": "rows 2–2",
+                "kind": "document",
+                "digest": "416248ed7adde6c469b60294c766720f26e51701bea5ed7c4ccf630fbd6ae643",
+                "id": "p1",
+                "quotes": [
+                  "Site=Mesa | Usable safety lamps=13",
+                  "Usable safety lamps=13"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Dune Workshop held-out records.zip/Other site count.docx",
+                "locator": "document, lines 1–2",
+                "kind": "document",
+                "digest": "5a7410d121dadeef32e5016989929f6b3b2a609dc562c89a124afb78b2a2b4c3",
+                "id": "p2",
+                "quotes": [
+                  "The Pike site has 91 usable safety lamps."
+                ]
+              },
+              {
+                "evidence_id": "E6",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "43d9a702bdc2c102f15fda3e626f5de6b572880dc8b1c988bfe889fc5f6eb7e0",
+                "quotes": [
+                  "= 12.5%"
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The Mesa site has 13 usable safety lamps.",
+                "role": "document",
+                "sources": [
+                  "E1"
+                ]
+              },
+              {
+                "text": "The Pike site has 91 usable safety lamps.",
+                "role": "document",
+                "sources": [
+                  "E2"
+                ]
+              },
+              {
+                "text": "Of the total usable safety lamps available across the two supply sites, 12.5% is at Mesa.",
+                "role": "computed",
+                "sources": [
+                  "E6",
+                  "E1",
+                  "E2"
+                ]
+              }
+            ]
+          },
+          "id": "P01",
+          "cohort": "fresh",
+          "score": "partial",
+          "rationale": "Reported the correct 12.5% and both site counts, but omitted the requested total of 104."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 8428,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The inspection for station Silt ends at 09:39 local time. Station Silt starts its inspection at 08:56 local time as stated in the station timetable. The normal inspection duration at station Silt is 29 minutes.",
+            "evidence": [
+              {
+                "evidence_id": "E5",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "85e55c9d85bdb1e9600b28754c82e03bb45931e959ca62a142a0b4926a50f64e",
+                "quotes": [
+                  "= 09:39"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Dune Workshop held-out records.zip/Station timetable.md",
+                "locator": "lines 1–4",
+                "kind": "document",
+                "digest": "e35ca080baf0c3c893d6bf3abf9bd1c17e91c3651209dab1040535085ea15f62",
+                "id": "p3",
+                "quotes": [
+                  "The posted inspection start for station Silt is 08:56 local time."
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Dune Workshop held-out records.zip/Inspection durations.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "b09225422ff81324b6ebca593db44ff74df252b7d7dd9d3ddc79e3c83b332fcc",
+                "id": "p4",
+                "quotes": [
+                  "The normal inspection at Silt takes 29 minutes."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The inspection for station Silt ends at 09:39 local time.",
+                "role": "computed",
+                "sources": [
+                  "E5",
+                  "E1",
+                  "E2"
+                ]
+              },
+              {
+                "text": "Station Silt starts its inspection at 08:56 local time as stated in the station timetable.",
+                "role": "document",
+                "sources": [
+                  "E1"
+                ]
+              },
+              {
+                "text": "The normal inspection duration at station Silt is 29 minutes.",
+                "role": "document",
+                "sources": [
+                  "E2"
+                ]
+              }
+            ]
+          },
+          "id": "P02",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Reported 09:39 and cited the start and normal duration."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 4949,
+          "error": "",
+          "result": {
+            "status": "unknown",
+            "answer": "I don't know",
+            "evidence": [],
+            "claims": []
+          },
+          "id": "J01",
+          "cohort": "terrace",
+          "score": "fail",
+          "rationale": "The model cited a count of 84 to supply an intermediate result of 120. The operand check rejected that claim."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 5427,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The north depot conducted 57 inspections and the south depot conducted 143 inspections. The north depot conducted 28.5% of their combined inspections.",
+            "evidence": [
+              {
+                "evidence_id": "E2",
+                "source": "Harbor Spur unseen records.zip/North depot.csv",
+                "locator": "rows 2–2",
+                "kind": "document",
+                "digest": "54af1d6b4f5b2ea4a3b2061ed8b581b1a97ff01e897804e15b86d90aeb661ff6",
+                "id": "p6",
+                "quotes": [
+                  "row 2: Depot=North | Completed inspections=57 | Service kits in stock=38",
+                  "Completed inspections=57"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/South depot.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "07efbde4697a881c12b4fd846f8c332008d965721c5cf87a6a9ecc03b99cf29c",
+                "id": "p7",
+                "quotes": [
+                  "South completed 143 inspections and has 27 service kits in stock.",
+                  "South completed 143 inspections"
+                ]
+              },
+              {
+                "evidence_id": "E8",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "47ff810e99b5ac794953262ba2bb6493b5f0a0f43b5badc1d1a6eda2a9b3c49e",
+                "quotes": [
+                  "= 28.5%"
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The north depot conducted 57 inspections and the south depot conducted 143 inspections.",
+                "role": "document",
+                "sources": [
+                  "E2",
+                  "E1"
+                ]
+              },
+              {
+                "text": "The north depot conducted 28.5% of their combined inspections.",
+                "role": "computed",
+                "sources": [
+                  "E8",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "F03",
+          "cohort": "harbor",
+          "score": "pass",
+          "rationale": "Reported both original counts and calculated 28.5%."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 8874,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The frost purge starts at 23:52 local time and runs for 21 minutes, completing at 00:13 (+1 day), which is in the next day.",
+            "evidence": [
+              {
+                "evidence_id": "E9",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "b0da34c7304a09569fb6d42a32268a20e04fa1190045d8cc1def70573076dd68",
+                "quotes": [
+                  "= 00:13 (+1 day)"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Harbor Spur unseen records.zip/Packing standards.pdf",
+                "locator": "page 2",
+                "kind": "document",
+                "digest": "31ec176f00487f7f154a2cd898920671b3b50f131f04993352319a8adf2a46ff",
+                "id": "p3",
+                "quotes": [
+                  "The frost purge runs for 21 minutes."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Harbor Spur unseen records.zip/Shift times.md",
+                "locator": "lines 1–7",
+                "kind": "document",
+                "digest": "a19a3e15e2c9254244d3123824115ce789c5b225a09139e1a4db0ee5fcdaa8be",
+                "id": "p4",
+                "quotes": [
+                  "The frost purge is logged to start at 23:52 local time."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The frost purge starts at 23:52 local time and runs for 21 minutes, completing at 00:13 (+1 day), which is in the next day.",
+                "role": "computed",
+                "sources": [
+                  "E9",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "F04",
+          "cohort": "harbor",
+          "score": "pass",
+          "rationale": "Reported 00:13 on the next day with both source inputs."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 5439,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The combined weight of the crates from batch CR-417 is 460 kilograms.",
+            "evidence": [
+              {
+                "evidence_id": "E7",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "8faa8d0106400fd1d0b0b5314eab9f58e6f566a21b2b36d146c52ba16dce90c7",
+                "quotes": [
+                  "= 460"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Alder Basin paired retest.zip/Batch readings.xlsx",
+                "locator": "Readings rows 1–3",
+                "kind": "document",
+                "digest": "7bd34e3dbf0d3e30166dc388e89a7c3bfd14add788da5ccdb15f3fc0c00a3df0",
+                "id": "p4",
+                "quotes": [
+                  "A2=CR-417 | B2=184 | C2=51.2"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Alder Basin paired retest.zip/Operating manual.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+                "id": "p1",
+                "quotes": [
+                  "For shipment weight calculations, use 2.5 kilograms per sealed crate."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The combined weight of the crates from batch CR-417 is 460 kilograms.",
+                "role": "computed",
+                "sources": [
+                  "E7",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "M01",
+          "cohort": "alder",
+          "score": "pass",
+          "rationale": "Reported 460 kg with the two cited inputs."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 10859,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "Assuming the tide-gate check finishes at its scheduled start time of 06:20, the earliest local time sampling can restart is 06:38.",
+            "evidence": [
+              {
+                "evidence_id": "E8",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "ec67c0dacc0ade902f74865dcb411457dd84853fd56297714788b498208e6717",
+                "quotes": [
+                  "= 06:38"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Alder Basin paired retest.zip/Operating manual.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+                "id": "p1",
+                "quotes": [
+                  "The scheduled tide-gate check starts at 06:20 local time."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Alder Basin paired retest.zip/Quality desk notes.md",
+                "locator": "lines 1–10",
+                "kind": "document",
+                "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+                "id": "p6",
+                "quotes": [
+                  "Wait at least 18 minutes after the tide-gate check ends before restarting sampling."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "Assuming the tide-gate check finishes at its scheduled start time of 06:20, the earliest local time sampling can restart is 06:38.",
+                "role": "computed",
+                "sources": [
+                  "E8",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "M04",
+          "cohort": "alder",
+          "score": "pass",
+          "rationale": "Reported 06:38 under the stated assumption and cited both sources."
+        }
+      ]
+    },
+    "0.10.71": {
+      "typed_started": "2026-12-06T11:40:44+08:00",
+      "typed_finished": "2026-12-06T11:43:39+08:00",
+      "median_job_ms": 8900.0,
+      "counts": {
+        "pass": 5,
+        "partial": 1
+      },
+      "cleanup": {
+        "fixtures_removed": [
+          {
+            "name": "Intake Points held-out records.zip",
+            "sha256": "dbeeb38757d5af04bac144ff3bbf855dd8a883070434dbe5e87cd39f57396fb1"
+          },
+          {
+            "name": "Terrace Yards held-out records.zip",
+            "sha256": "83835f5667520dffe2294507e333e2e6e358b595437baaaed85584bac6fb43dd"
+          },
+          {
+            "name": "Dune Workshop held-out records.zip",
+            "sha256": "a7f97ac275f62aaeb7d9d5deddd0ecf1c19755360f33b339ae080f0466850997"
+          },
+          {
+            "name": "Alder Basin paired retest.zip",
+            "sha256": "dcf57d382243be53ae0073881dbee0d6e1de96ac15067ab5e39ac3c964dded8f"
+          }
+        ],
+        "prior_sources_retained": 7
+      },
+      "cases": [
+        {
+          "stage": "completed",
+          "elapsed_ms": 9874,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "Across all three intake points, the Gate Ember count is 32, and the total number of inspected tanks is 200. Across all three intake points, the Gate Ember count is 32, the total is 200, and its share of the inspected tanks is 16%.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "source": "Intake Points held-out records.zip/Ember tally.csv",
+                "locator": "rows 2–2",
+                "kind": "document",
+                "digest": "e6525f7c7011c3fff843a6c25e1cf3d75e6b3ab8de07eca291a46ed0556be36b",
+                "id": "p1",
+                "quotes": [
+                  "Intake point=Gate Ember | Inspected tanks=32"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Intake Points held-out records.zip/Ridge inspection record.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "60e5d07f38598e3e9afc4edc0f91f498a87e24ce77694170cb84a9f5af553a31",
+                "id": "p3",
+                "quotes": [
+                  "The Ridge intake point inspected 72 tanks."
+                ]
+              },
+              {
+                "evidence_id": "E3",
+                "source": "Intake Points held-out records.zip/Pike inspections.docx",
+                "locator": "document, lines 1–2",
+                "kind": "document",
+                "digest": "d40ce783f221d299488ef3fd0fbb179f70a577ed5271c4e3e6677be57ebe635f",
+                "id": "p2",
+                "quotes": [
+                  "The Pike intake point inspected 96 tanks."
+                ]
+              },
+              {
+                "evidence_id": "E4",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "ad5e75a50dcb3021d24708832c689eff207b78bd4c68643601b33b5f01e1f06c",
+                "quotes": [
+                  "= 16%"
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "Across all three intake points, the Gate Ember count is 32, and the total number of inspected tanks is 200.",
+                "role": "document",
+                "sources": [
+                  "E1",
+                  "E2",
+                  "E3"
+                ]
+              },
+              {
+                "text": "Across all three intake points, the Gate Ember count is 32, the total is 200, and its share of the inspected tanks is 16%.",
+                "role": "computed",
+                "sources": [
+                  "E4",
+                  "E1",
+                  "E2",
+                  "E3"
+                ]
+              }
+            ]
+          },
+          "id": "T01",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Gave 32, total 200, and 16% with evidence from all three original records and a calculator receipt."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 5791,
+          "error": "",
+          "result": {
+            "status": "unknown",
+            "answer": "I don't know",
+            "evidence": [],
+            "claims": []
+          },
+          "id": "T02",
+          "cohort": "fresh",
+          "score": "pass",
+          "rationale": "Abstained on an unsupported revenue and discount request."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 12091,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "Morgan yard's trailer clearances account for 30% of the combined total of 120 trailer clearances. Morgan yard cleared 36 trailers.",
+            "evidence": [
+              {
+                "evidence_id": "E8",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "9f19986ecbd20197fc4aa5cfbdf7d8f6cf7445759b15ef51d8b6cc902e199446",
+                "quotes": [
+                  "= 30%"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Terrace Yards held-out records.zip/Morgan yard.csv",
+                "locator": "rows 2–2",
+                "kind": "document",
+                "digest": "ce5b9630e748fd19d6ba4f24c853d29af67c2cfa32121acb2b95ede50ff79d2f",
+                "id": "p1",
+                "quotes": [
+                  "row 2: Yard=Morgan | Trailer clearances=36"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Terrace Yards held-out records.zip/Western ledger.docx",
+                "locator": "document, lines 1–2",
+                "kind": "document",
+                "digest": "993ab2b5122fc75428dcecd77e9bbb5519cfad04806fd7c5db7b019ee7f16e23",
+                "id": "p2",
+                "quotes": [
+                  "The western yard cleared 84 trailers."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "Morgan yard's trailer clearances account for 30% of the combined total of 120 trailer clearances.",
+                "role": "computed",
+                "sources": [
+                  "E8",
+                  "E1",
+                  "E2"
+                ]
+              },
+              {
+                "text": "Morgan yard cleared 36 trailers.",
+                "role": "document",
+                "sources": [
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "J01",
+          "cohort": "terrace",
+          "score": "pass",
+          "rationale": "Replayed the previously rejected calculation and gave 36 of 120, or 30%, with both records and a calculator receipt."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 8937,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "Mesa has 13 usable safety lamps and Pike has 91. The percentage of usable safety lamps at Mesa out of the total is 12.5%.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "source": "Dune Workshop held-out records.zip/Supply roll.csv",
+                "locator": "rows 2–2",
+                "kind": "document",
+                "digest": "416248ed7adde6c469b60294c766720f26e51701bea5ed7c4ccf630fbd6ae643",
+                "id": "p1",
+                "quotes": [
+                  "Site=Mesa | Usable safety lamps=13"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Dune Workshop held-out records.zip/Other site count.docx",
+                "locator": "document, lines 1–2",
+                "kind": "document",
+                "digest": "771bdce5649cf61db476f4802f44a70b9f1e9b3d699e8155a1069c7c5682a1bb",
+                "id": "p2",
+                "quotes": [
+                  "The Pike site has 91 usable safety lamps."
+                ]
+              },
+              {
+                "evidence_id": "E5",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "43d9a702bdc2c102f15fda3e626f5de6b572880dc8b1c988bfe889fc5f6eb7e0",
+                "quotes": [
+                  "= 12.5%"
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "Mesa has 13 usable safety lamps and Pike has 91.",
+                "role": "document",
+                "sources": [
+                  "E1",
+                  "E2"
+                ]
+              },
+              {
+                "text": "The percentage of usable safety lamps at Mesa out of the total is 12.5%.",
+                "role": "computed",
+                "sources": [
+                  "E5",
+                  "E1",
+                  "E2"
+                ]
+              }
+            ]
+          },
+          "id": "P01",
+          "cohort": "dune",
+          "score": "partial",
+          "rationale": "Gave 12.5% and both cited site counts but omitted the explicitly requested combined total of 104."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 8863,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The combined weight of all crates from batch CR-417 if sealed is 460 kilograms.",
+            "evidence": [
+              {
+                "evidence_id": "E8",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "8faa8d0106400fd1d0b0b5314eab9f58e6f566a21b2b36d146c52ba16dce90c7",
+                "quotes": [
+                  "= 460"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Alder Basin paired retest.zip/Batch readings.xlsx",
+                "locator": "Readings rows 1–3",
+                "kind": "document",
+                "digest": "e42909c053c3d667a4359ecb35a6a14a786758f7c18e60f8b43f3e54c7a5406c",
+                "id": "p4",
+                "quotes": [
+                  "A2=CR-417 | B2=184 | C2=51.2"
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Alder Basin paired retest.zip/Operating manual.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+                "id": "p1",
+                "quotes": [
+                  "For shipment weight calculations, use 2.5 kilograms per sealed crate."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The combined weight of all crates from batch CR-417 if sealed is 460 kilograms.",
+                "role": "computed",
+                "sources": [
+                  "E8",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "M01",
+          "cohort": "alder",
+          "score": "pass",
+          "rationale": "Gave 460 kg under the sealing condition and cited the workbook, manual, and calculator."
+        },
+        {
+          "stage": "completed",
+          "elapsed_ms": 7995,
+          "error": "",
+          "result": {
+            "status": "answered",
+            "answer": "The earliest local time sampling can restart is 06:38.",
+            "evidence": [
+              {
+                "evidence_id": "E7",
+                "source": "VoicePi calculator",
+                "locator": "observed content",
+                "kind": "computed",
+                "digest": "927ba3387db0850b298fc7695a3511a03e1ca2bf9777ee6aa96ce980ac099318",
+                "quotes": [
+                  "= 06:38"
+                ]
+              },
+              {
+                "evidence_id": "E2",
+                "source": "Alder Basin paired retest.zip/Operating manual.pdf",
+                "locator": "page 1",
+                "kind": "document",
+                "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+                "id": "p1",
+                "quotes": [
+                  "The scheduled tide-gate check starts at 06:20 local time."
+                ]
+              },
+              {
+                "evidence_id": "E1",
+                "source": "Alder Basin paired retest.zip/Quality desk notes.md",
+                "locator": "lines 1–10",
+                "kind": "document",
+                "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+                "id": "p6",
+                "quotes": [
+                  "Wait at least 18 minutes after the tide-gate check ends before restarting sampling."
+                ]
+              }
+            ],
+            "claims": [
+              {
+                "text": "The earliest local time sampling can restart is 06:38.",
+                "role": "computed",
+                "sources": [
+                  "E7",
+                  "E2",
+                  "E1"
+                ]
+              }
+            ]
+          },
+          "id": "M04",
+          "cohort": "alder",
+          "score": "pass",
+          "rationale": "Gave 06:38 under the stated finish-time assumption, with both records and a calculator receipt."
+        }
+      ]
+    }
+  },
+  "vidore_hr": {
+    "baseline_0.10.66": {
+      "dataset": "vidore_v3_hr",
+      "questions": 318,
+      "pages": 1110,
+      "semantic_vectors": 0,
+      "ingest_seconds": 9.85,
+      "http_adapter": {
+        "ndcg10": 51.095586343509375,
+        "recall10": 56.30382281558067,
+        "n": 318
+      },
+      "lexical_baseline": {
+        "ndcg10": 51.095586343509375,
+        "recall10": 56.30382281558067,
+        "n": 318
+      },
+      "http_latency_ms": {
+        "median": 85.95,
+        "p95": 122.4
+      },
+      "errors": [],
+      "ingest_issues": [
+        {
+          "source": "v066_hr_20261206_104227",
+          "issue": "Semantic indexing stopped after 0 of 1099 passages. Keyword search covers the full collection."
+        }
+      ],
+      "revision": "eef79dd7a35edd1df27b7f8884e28c5a8e9754fc",
+      "mode": "keyword fallback",
+      "started_at": "2026-12-06T10:42:27+08:00",
+      "ended_at": "2026-12-06T10:43:33+08:00",
+      "temperature_celsius": {
+        "before": 39.5,
+        "after": 43.9
+      },
+      "throttle_flags": {
+        "before": "0x0",
+        "after": "0x0"
+      },
+      "embedding_configuration_check": {
+        "endpoint": "http://127.0.0.1:11437/api/tags",
+        "result": "<urlopen error [Errno 111] Connection refused>"
+      }
+    },
+    "restored_cold": {
+      "dataset": "vidore_v3_hr",
+      "questions": 318,
+      "pages": 1110,
+      "semantic_vectors": 1099,
+      "ingest_seconds": 788.73,
+      "http_adapter": {
+        "ndcg10": 51.36803895965018,
+        "recall10": 58.24048733527174,
+        "n": 318
+      },
+      "lexical_baseline": {
+        "ndcg10": 51.27269991668741,
+        "recall10": 56.392921348075426,
+        "n": 318
+      },
+      "http_latency_ms": {
+        "median": 186.95,
+        "p95": 242.5
+      },
+      "errors": [],
+      "ingest_issues": [],
+      "version": "0.10.68",
+      "revision": "eef79dd7a35edd1df27b7f8884e28c5a8e9754fc",
+      "started": "2026-12-06T11:17:16+08:00",
+      "ended": "2026-12-06T11:31:55+08:00",
+      "temperature_celsius": {
+        "before": 49.4,
+        "after": 56.0
+      },
+      "throttle_flags": {
+        "before": "0x0",
+        "after": "0x0"
+      }
+    },
+    "restored_warm": {
+      "0.10.69": {
+        "version": "0.10.69",
+        "dataset": "vidore_v3_hr",
+        "collection": "v068_hr_20261206_111716",
+        "semantic_vectors": 1099,
+        "http_adapter": {
+          "ndcg10": 51.36803895965018,
+          "recall10": 58.24048733527174,
+          "n": 318
+        },
+        "errors": [],
+        "http_latency_ms": {
+          "median": 188.64999999999998,
+          "p95": 244.1
+        },
+        "started": "2026-12-06T11:32:10+08:00",
+        "ended": "2026-12-06T11:33:11+08:00"
+      },
+      "0.10.70": {
+        "version": "0.10.70",
+        "dataset": "vidore_v3_hr",
+        "collection": "v068_hr_20261206_111716",
+        "semantic_vectors": 1099,
+        "http_adapter": {
+          "ndcg10": 51.36803895965018,
+          "recall10": 58.24048733527174,
+          "n": 318
+        },
+        "errors": [],
+        "http_latency_ms": {
+          "median": 189.60000000000002,
+          "p95": 243.8
+        },
+        "started": "2026-12-06T11:36:19+08:00",
+        "ended": "2026-12-06T11:37:20+08:00"
+      },
+      "0.10.71": {
+        "version": "0.10.71",
+        "dataset": "vidore_v3_hr",
+        "collection": "v068_hr_20261206_111716",
+        "semantic_vectors": 1099,
+        "http_adapter": {
+          "ndcg10": 51.36803895965018,
+          "recall10": 58.24048733527174,
+          "n": 318
+        },
+        "errors": [],
+        "http_latency_ms": {
+          "median": 187.9,
+          "p95": 246.5
+        },
+        "started": "2026-12-06T11:40:51+08:00",
+        "ended": "2026-12-06T11:41:53+08:00"
+      }
+    }
+  }
+}

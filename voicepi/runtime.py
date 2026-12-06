@@ -2109,7 +2109,9 @@ class VoicePi:
                     turn.pending_paper_comparison = True
                     return Answers._empty("clarification", "Which other file in the selected ZIP should I compare it with?")
                 if not compare and len(selected) > 1:
-                    return Answers._empty("clarification", "Which of those files in the selected ZIP should I read?")
+                    if abstract or open_deck or references or infographic_request or python_request:
+                        return Answers._empty("clarification", "Which of those files in the selected ZIP should I read?")
+                    return None
                 if any(entry["bytes"] > MAX_FILE for entry in selected):
                     return Answers._empty("blocked", "That member is too large for direct text inspection. I can report its archive size or extract it as a file.")
                 stage("reading_document")
@@ -2136,7 +2138,23 @@ class VoicePi:
                     if references or infographic_request or listing:
                         return self._uploaded_document_action(turn, stage, name, member, archive.read(member),
                                                               bool(references), bool(infographic_request))
-                return self._answer_uploaded_members(turn, stage, name, archive, selected[:4], bool(abstract), bool(compare))
+                broader_search = (
+                    scope.collection and len(selected) < len(entries)
+                    and not (compare or abstract or open_deck or all_rows or references or related
+                             or infographic_request or python_request or schema_request)
+                    and not any(normalized(Path(item["name"]).name) in normalized(question) for item in selected)
+                )
+                if broader_search and re.search(r"\b(?:across|combined|together|both|overall)\b", question, re.I):
+                    return None
+                previous_requirement, previous_members = scope.archive_required, turn.archive_read_members
+                answer = self._answer_uploaded_members(turn, stage, name, archive, selected[:4],
+                                                       bool(abstract), bool(compare))
+                if broader_search and answer["status"] == "unknown":
+                    # An inferred file match can find one input without finding the rest of the answer.
+                    # Continue with retrieval across the full collection when the user did not name that file.
+                    scope.archive_required, turn.archive_read_members = previous_requirement, previous_members
+                    return None
+                return answer
         except Interrupted:
             raise
         except (InputError, OSError, zipfile.BadZipFile, PyPdfError, ParseError) as exc:
