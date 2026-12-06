@@ -51,11 +51,14 @@ def tokens(value: str) -> list[str]:
 
 
 def bm25_identifier(question: str) -> str:
-    for match in re.finditer(r"\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+){1,4}\b", question):
-        value = match[0]
-        if any(char.isdigit() for char in value) and any(char.isalpha() for char in value):
-            return value
-    return ""
+    specified = re.search(r"\b(?:sku|(?:store|branch|item|product) code)\s*[:#]?\s+"
+                          r"([A-Za-z0-9]+(?:-[A-Za-z0-9]+){1,4})\b", question, re.I)
+    if specified and any(char.isdigit() for char in specified[1]) and any(char.isalpha() for char in specified[1]):
+        return specified[1]
+    candidates = [value for value in re.findall(r"\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+){1,4}\b", question)
+                  if any(char.isdigit() for char in value) and any(char.isalpha() for char in value)]
+    return next((value for value in candidates if any(char.isdigit() for char in value.split("-", 1)[1])),
+                candidates[0] if candidates else "")
 
 
 def chunks(value: str, size: int = 1600, overlap: int = 180):

@@ -20,11 +20,15 @@ PERSON = re.compile(r"^(?:(?:Dr|Prof|Mr|Ms|Mrs)\.\s+)?[^—–,:]{2,90}?\s*(?:[�
 SUBJECT = re.compile(r"\b(?:curricul\w*|course(?:s| titles)?|academic areas?|subjects?)\b", re.I)
 ORG_CHART = re.compile(r"\b(?:org(?:ani[sz]ation(?:al)?)?[ _-]*(?:chart|structure)|reporting lines?|"
                        r"reporting relationship|department chairs?|vice chancellor|schools? report to)\b", re.I)
+DIRECT_REPORTS = re.compile(r"^(?:please\s+)?who\s+reports?\s+(?:directly\s+)?to\s+(?:the\s+)?(.+?)[.?!]*$", re.I)
+PROGRAM_OFFICE = re.compile(r"^(?:please\s+)?who\s+is\s+(?:the\s+)?"
+                            r"(chancellor)\s+(?:of|for)\s+(?:the\s+)?[\w -]*\bprogram(?:me)?[.?!]*$", re.I)
 TOLERANCE = 1.5
 
 
 def requested(question):
-    return bool(ORG_CHART.search(question) and not re.search(
+    return bool((ORG_CHART.search(question) or DIRECT_REPORTS.fullmatch(question) or PROGRAM_OFFICE.fullmatch(question))
+                and not re.search(
         r"^(?:please )?(?:make|create|generate|build|draw)\b", question, re.I))
 
 
@@ -231,6 +235,25 @@ def _labels(chain):
 
 
 def report(chart, question, catalog: Catalog | None):
+    if direct := DIRECT_REPORTS.fullmatch(question):
+        manager = list(dict.fromkeys(node for node in chart.nodes if
+                                     tokens(direct[1]) in (tokens(node.title), tokens(node.label), tokens(node.name))))
+        if len(manager) == 1:
+            parent = manager[0]
+            reports = [child for child, leader in chart.parent.items() if leader == parent]
+            if reports:
+                return (f"The chart shows these direct reports to {parent.label} {parent.name}.\n"
+                        + "\n".join(f"{node.name}, {node.label}" for node in reports),
+                        [parent.page, *(node.page for node in reports)], [])
+            return f"The chart shows no direct reporting lines to {parent.label} {parent.name}.", [parent.page], []
+        if manager:
+            return "The chart lists several people with that role. Which person or unit do you mean?", [node.page for node in manager], []
+        return "I couldn’t find that role or person in the chart’s reporting lines.", [node.page for node in chart.nodes], []
+    if office := PROGRAM_OFFICE.fullmatch(question):
+        matches = [node for node in chart.nodes if tokens(node.title) == tokens(office[1])]
+        if len(matches) == 1:
+            node = matches[0]
+            return f"The chart lists {node.name} as the university’s {node.title}.", [node.page], []
     schools = [node for node in chart.nodes if node.title.casefold() == "dean" and node.unit]
     query_words = set(_words(question))
     selected = [school for school in schools if _phrase(school.unit, question)]

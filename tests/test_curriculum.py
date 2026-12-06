@@ -17,7 +17,7 @@ from voicepi.curriculum import Catalog, Course, Page, course_selection, curricul
 from voicepi.curriculum_analysis import analyze, requested
 from voicepi.github_account import artifact_publication
 from voicepi.runtime import VoicePi
-from voicepi.teaching import catalog_outline, checked_lessons, lookup_arxiv, powerpoint, render_pdf
+from voicepi.teaching import catalog_outline, checked_lessons, lookup_arxiv, powerpoint, render_pdf, with_reading_labs
 
 
 def catalog_pdf():
@@ -96,6 +96,13 @@ class CurriculumTests(unittest.TestCase):
         self.assertTrue(any("coral" in call.args[0]["search_query"] for call in search.call_args_list))
         self.assertEqual(search.call_args.args[0]["sortBy"], "submittedDate")
         self.assertEqual([item["url"] for item in readings], [entry["url"] for entry in entries[:2]])
+        assignment = "Compare restored and untreated seagrass plots using the same monitoring interval."
+        readings = with_reading_labs(readings, {"reading_labs": [
+            {"reading": 1, "quote": "This sentence was invented for the test.", "task": assignment},
+            {"reading": 2, "quote": entries[1]["abstract"], "task": assignment},
+        ]})
+        self.assertNotIn("lab_task", readings[0])
+        self.assertEqual(readings[1]["lab_task"], assignment)
         draft = catalog_outline(course, readings, as_syllabus=True)
         pdf = PdfReader(io.BytesIO(render_pdf(draft, course.label)))
         text = " ".join(item.extract_text() for item in pdf.pages)
@@ -103,6 +110,8 @@ class CurriculumTests(unittest.TestCase):
         self.assertIn("Coral bleaching in shallow water", text)
         self.assertIn("Reading lab 2", text)
         self.assertIn("Lab task", text)
+        self.assertIn(assignment, " ".join(text.split()))
+        self.assertNotIn("Reading lab 1", text)
         self.assertEqual({link.get_object()["/A"]["/URI"] for item in pdf.pages for link in item.get("/Annots", [])},
                          {entry["url"] for entry in entries[:2]})
         topics = ["Reference reefs", "Heat stress", "Data recording", "Evaluating restoration"]
@@ -260,6 +269,35 @@ class CurriculumTests(unittest.TestCase):
             self.assertEqual(len(calls), 2)
             self.assertIn("A17", job.result["answer"])
             self.assertTrue(job.result["evidence"][0]["source"].endswith("Field appendix.md"))
+
+    def test_short_archive_question_preserves_both_source_requests(self):
+        from deploy.verify_pi import pdf
+
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w") as files:
+            files.writestr("Tank limits.pdf", pdf("The operating limit for tank VA-718 is 360 litres."))
+            files.writestr("Connections.csv", "Tank,Assigned valve\nVA-718,Mercury valve\n")
+        with tempfile.TemporaryDirectory() as root:
+            service = VoicePi(root)
+            collection = service.upload("Maintenance.zip", archive.getvalue())["id"]
+
+            def synthesize(question, scope, *, records, **_):
+                self.assertTrue(any(item["source"].endswith("Tank limits.pdf") and "360 litres" in item["text"]
+                                    for item in records))
+                self.assertTrue(any(item["source"].endswith("Connections.csv") and "Mercury valve" in item["text"]
+                                    for item in records))
+                return Answers._empty("answered", "360 litres. Mercury valve.")
+
+            with patch.object(service.answers, "answer", side_effect=synthesize) as model:
+                job_id = service.start({"question": "What is the tank limit for VA-718, and which valve is assigned?",
+                                        "collection": collection, "conversation": "maintenance", "allow_web": False})
+                job = service.get_job(job_id, "maintenance")
+                deadline = time.monotonic() + 5
+                while job.stage not in {"completed", "failed", "cancelled"} and time.monotonic() < deadline:
+                    time.sleep(.02)
+                self.assertEqual(job.stage, "completed", job.error)
+            model.assert_called_once()
+            self.assertIn("Mercury valve", job.result["answer"])
 
 
 class CurriculumSpeechTests(unittest.IsolatedAsyncioTestCase):

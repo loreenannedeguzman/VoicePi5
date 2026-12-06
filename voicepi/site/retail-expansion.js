@@ -144,9 +144,9 @@
     const byCategory = counts(report.unmatched.filter(row => row.status === "Unmatched").map(row => row.product), "category");
     const markets = report.findings.exact;
     $("expansion-decisions").replaceChildren(
-      tag("p", `Geographic investigation. Use ${top} (${total} directory profiles) as a footprint comparison point. Investigate other supplied regions only after obtaining population, foot traffic, sales, rent, competitors and transport costs for candidate sites.`),
-      tag("p", `Assortment investigation. ${byCategory.length ? `${byCategory[0][0]} has the most unmatched records (${byCategory[0][1]}). ` : ""}${gap ? `The largest mean absolute workbook price gap is in ${gap[0]}. ` : ""}The public-price check has ${markets} exact references. Validate real SKU availability and demand before changing the assortment.`),
-      tag("p", "Operations investigation. Use format and hours to size floor space, staffing and energy scenarios. Review recorded centre assignments with real routes, delivery windows, capacity and freight costs before committing to service levels.")
+      tag("p", `${top} has the largest listed footprint with ${total} directory profiles. The directory measures listed branches. Site demand and operating costs require additional evidence.`),
+      tag("p", `${byCategory.length ? `${byCategory[0][0]} has the most unmatched records (${byCategory[0][1]}). ` : ""}${gap ? `The largest mean absolute workbook price gap is in ${gap[0]}. ` : ""}The public-price check has ${markets} exact references.`),
+      tag("p", `The directory includes ${Object.keys(report.expansion.formats).length} store formats and ${new Set(profiles.map(row => row.distribution_center).filter(Boolean)).size} distribution centres with recorded assignments.`)
     );
     assortment(report);
   }

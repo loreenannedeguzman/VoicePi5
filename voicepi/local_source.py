@@ -36,6 +36,10 @@ BM25_QUERY = re.compile(r"^\s*(?:\d+[.)]\s+|[-*]\s+)?`?(?P<file>[^`\r\n]+?\.[a-z
                         r"(?:\s+[—–-]\s+|::\s*)\s*(?P<question>\S.*)$", re.I | re.M)
 
 
+DEFINITION_QUERY = re.compile(r"\bwhat (?:do|does) (?:an? |the )?(.{2,90}?)\s+"
+                              r"(?:mean|represent|denote|indicate|signify)\s*[?.!]*$", re.I)
+
+
 @dataclass(frozen=True)
 class Request:
     root: str
@@ -56,6 +60,7 @@ def requested(question):
     if Path(target).name != target or target in {".", ".."} or target.startswith("."):
         raise InputError("Give me the name of the ZIP or folder to find.")
     remainder = question[match.end():].lstrip(" .,!?:\n")
+    remainder = re.sub(r"^and\s+(?=(?:list|show|report|tell)\b)", "", remainder, flags=re.I)
     steps = [fragment.strip() for fragment in STEP.split(remainder) if fragment.strip()]
     if steps and re.fullmatch(r"(?:(?:please )?(?:give me|tell me|show me|list|report)\s+"
                               r"(?:the |its |me )?(?:full path|path|files|contents)(?:\b[^.!?]*)?[.!?]*"
@@ -78,8 +83,14 @@ def fact_queries(question):
     match = re.fullmatch(r"(what\s+.+?)\s+(for\s+(?:(?:the\s+)?(?:sku|store|branch)(?:\s+code)?\s+)?[\w&-]+)[?.!]*",
                          question, re.I)
     if not match or not bm25_identifier(match[2]):
-        return (question,)
+        return question_parts(question)
     return tuple(f"{part.strip()} {match[2]}" for part in re.split(r"\s+and\s+", match[1], flags=re.I))
+
+
+def question_parts(question):
+    return tuple(part.strip() for part in re.split(
+        r"\s+(?:and|then)\s+(?=(?:what|which|where|who|when|how|why)\b)", question, flags=re.I,
+    ) if part.strip())
 
 
 def find(root, name, *, archive, stop, recursive=True):
@@ -152,6 +163,7 @@ def labelled_record_value(records, question):
     if not identifier:
         return None
     requested = set(tokens(question))
+    name_requested = {"name", "branch"} <= requested or {"name", "store"} <= requested
     candidates = []
     for record in records:
         if Path(record["source"]).suffix.casefold() not in {".docx", ".md", ".txt"}:
@@ -160,6 +172,9 @@ def labelled_record_value(records, question):
         for start, heading in enumerate(lines):
             if f"[{identifier}]".casefold() not in heading.casefold():
                 continue
+            if name_requested and (name := re.fullmatch(
+                    rf"\s*\d+\s*·\s*(.+?)\s*\[{re.escape(identifier)}\]\s*", heading, re.I)):
+                candidates.append((2, record, "Branch name", name[1].strip(), [heading.strip()]))
             for line in lines[start + 1:]:
                 if re.search(r"\[[\w]+(?:-[\w]+)+\]\s*$", line):
                     break
@@ -185,8 +200,7 @@ def labelled_record_value(records, question):
 
 def definition_value(records, question):
     """Return an unambiguous definition stated in the retrieved passages."""
-    match = re.search(r"\bwhat (?:do|does) (?:an? |the )?(.{2,90}?)\s+"
-                      r"(?:mean|represent|denote|indicate|signify)\s*[?.!]*$", question, re.I)
+    match = DEFINITION_QUERY.search(question)
     if not match:
         return None
     direction = re.fullmatch(r"arrow from (?:course |node )?([\w-]+) to (?:course |node )?([\w-]+)", match[1], re.I)
@@ -244,8 +258,14 @@ def pdf_fact(records, question):
                                                    [" ".join((line, name, units, requires))]))
         if title:
             label = tokens(title[1])
+            labels = [label]
+            if qualifier := re.fullmatch(r"(.+?)\s+(?:of|at)\s+(?:the\s+)?(.+)", title[1], re.I):
+                if " " + " ".join(tokens(qualifier[2])) + " " in " " + " ".join(tokens(record["text"])) + " ":
+                    labels.append(tokens(qualifier[1]))
+            if label[:1] == ["university"] and "university" in tokens(record["text"]):
+                labels.append(label[1:])
             for line, following in zip(lines, lines[1:]):
-                if tokens(line) != label:
+                if tokens(line) not in labels:
                     continue
                 name = re.split(r"\s+[—–|]\s+", following, maxsplit=1)[0]
                 if re.fullmatch(r"(?:Dr|Prof|Mr|Ms|Mrs|Rev)\.\s+[\w .’'\-]{3,90}", name):

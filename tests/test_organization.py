@@ -34,6 +34,13 @@ def science_chart():
 
 
 class OrganizationTests(unittest.TestCase):
+    def test_direct_reports_come_from_chart_connectors(self):
+        chart = read_chart("Institute map.pdf", science_chart())
+        answer, pages, _ = report(chart, "Who reports to the Chancellor?", None)
+        self.assertIn("Dr. Harvey Rill", answer)
+        self.assertNotIn("Dr. Casey Reed", answer)
+        self.assertTrue(all(page.locator == "page 1" for page in pages))
+
     def test_document_content_is_not_folder_inventory(self):
         self.assertEqual(inventory_request(
             "Using the curriculum and organizational chart, identify the Dean. "

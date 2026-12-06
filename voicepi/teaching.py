@@ -23,7 +23,10 @@ Each item has title (at most 55 characters), objective, explanation, example, ac
 a specific plain-text sentence of at most 220 characters. The example must explain a concrete instance,
 and the check must be assessable. Cover the supplied description and give a coherent weekly progression.
 When recent research records are supplied, use at least two relevant records if available to shape
-the activities or checks. Label simulated exercises as classroom examples. Use only details supported
+the activities or checks. Also return 'reading_labs', one object per assigned paper, with the
+one-based 'reading' index, a short verbatim abstract 'quote', and a specific 'task' that asks
+students to investigate the method or question in that quote. Label simulated exercises as
+classroom examples. Use only details supported
 by the supplied titles and abstracts. Leave empirical counts, percentages, and scores to the sourced
 reading section. The lesson plan should teach how to evaluate those findings.
 For an explicitly requested sample lesson, use the relevant topic from the course. Never invent book
@@ -120,20 +123,26 @@ def lookup_arxiv(course, stop):
     return readings
 
 
-def reading_task(reading):
-    words = reading_terms(reading.get("topic", ""))
-    if words & {"cnn", "cnns", "convolutional"}:
-        return ("Identify the CNN design choice described in the abstract. Compare a baseline convolutional model with "
-                "one changed layer, keeping the data split and training settings fixed. Report the metric, failure cases, and one limitation.")
-    if words & {"gradient", "backpropagation", "optimization"}:
-        return ("Identify the paper’s training assumption. Compare the loss curve and gradient behaviour of a small "
-                "network under two settings, keeping the data fixed. Explain where the comparison diverges from the paper.")
-    if words & {"sequence", "recurrent", "temporal"}:
-        return ("Identify how the paper represents sequence order. Compare ordered and shuffled inputs in a small "
-                "classroom example, keeping the model fixed. Explain how the result tests the paper’s assumption.")
-    label = reading.get("topic", "the method")
-    return (f"Identify an assumption in the paper’s use of {label}. Design a baseline and a one-variable comparison. "
-            "Specify the metric and what result would challenge the authors’ conclusion.")
+def with_reading_labs(readings, plan):
+    entries = plan.get("reading_labs")
+    if not isinstance(entries, list):
+        return readings
+    assignments = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        index = entry.get("reading")
+        quote, task = entry.get("quote"), entry.get("task")
+        if (type(index) is not int or not 1 <= index <= len(readings)
+                or not isinstance(quote, str) or not isinstance(task, str)):
+            continue
+        quote, task = " ".join(quote.split()), " ".join(task.split())
+        abstract = " ".join(readings[index - 1].get("description", "").split())
+        if (not 25 <= len(quote) <= 320 or quote not in abstract
+                or not 30 <= len(task) <= 600 or EMPIRICAL_QUANTITY.search(task)):
+            continue
+        assignments[index] = {"lab_quote": quote, "lab_task": task}
+    return [{**reading, **assignments.get(index, {})} for index, reading in enumerate(readings, 1)]
 
 
 def _reading_sections(readings):
@@ -143,20 +152,22 @@ def _reading_sections(readings):
     if any(reading.get("provider") == "arXiv" for reading in readings):
         retrieved = next((reading["retrieved_at"] for reading in readings if reading.get("retrieved_at")), "")
         if retrieved:
-            sections.append(f"Recent arXiv preprints retrieved on {retrieved[:10]} (UTC). The exercises use their abstracts.")
+            sections.append(f"Recent arXiv preprints retrieved on {retrieved[:10]} (UTC).")
     for number, reading in enumerate(readings, 1):
         date = reading.get("date", "")
         suffix = f" (arXiv preprint, {date})" if date else ""
         if reading.get("topic"):
-            sections.append(f"### Reading lab {number} · {reading['topic']}")
+            heading = "Reading lab" if reading.get("lab_task") else "Reading"
+            sections.append(f"### {heading} {number} · {reading['topic']}")
         sections.append(f"- [{reading['title']}]({reading['url']}) — {reading['authors']}{suffix}")
-        if reading.get("topic"):
+        if reading.get("lab_task"):
+            sections.extend([f"Abstract excerpt: “{reading['lab_quote']}”", f"**Lab task:** {reading['lab_task']}"])
+        elif reading.get("topic"):
             terms = set(tokens(reading["topic"])) - STOP
             sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", reading["description"])
             snippet = max(sentences, key=lambda sentence: len(terms.intersection(tokens(sentence))))
             words = snippet.split()
             sections.append(f"Abstract excerpt: “{' '.join(words[:22])}{'…' if len(words) > 22 else ''}”")
-            sections.append(f"**Lab task:** {reading_task(reading)}")
     return sections
 
 
@@ -241,8 +252,8 @@ def document(course, lessons, books, *, materials=False):
             lesson["explanation"], f"**Example:** {lesson['example']}", f"**Practice:** {lesson['activity']}",
             f"**Check:** {lesson['check']}",
         ])
-    sections.extend(["## Suggested assessment", "Practice and checks 25%, labs 30%, applied project 30%, final reflection 15%.",
-                     "For the project, assess correctness, evidence, reproducibility, and explanation."])
+    sections.append("## Proposed assessment")
+    sections.extend(f"- {lesson['title']} · {lesson['check']}" for lesson in lessons)
     sections.extend(_reading_sections(books))
     return "\n\n".join(sections) + "\n"
 
@@ -255,28 +266,9 @@ def catalog_outline(course, books, *, as_syllabus=False):
     if course.description:
         sections.append(f"Topic source: {course.description_page.source}, {course.description_page.locator}.")
     topics = course_topics(course)
-    if as_syllabus:
-        sections.append("## Learning outcomes")
-        sections.extend(f"- Explain and apply the concepts in {topic}. Justify the method using evidence."
-                        for topic in topics)
-        sections.append("## Teaching schedule")
+    sections.append("## Catalog topics")
     for number, topic in enumerate(topics, start=1):
-        when = f"Weeks {2 * number - 1}–{2 * number}" if as_syllabus else f"Unit {number}"
-        sections.extend([f"### {when} · {topic[0].upper() + topic[1:]}",
-                         f"**Learning target:** Explain {topic} and apply it to a documented example.",
-                         "**Practice:** Analyze a worked example. Record the inputs, assumptions, choices, and result.",
-                         "**Check:** Apply the same method to a new case and explain a limitation."])
-        for reading in books:
-            if reading.get("topic") == topic:
-                sections.append(f"**Research discussion:** Use [{reading['title']}]({reading['url']}) to critique how the "
-                                "method was tested. Propose a small course exercise to check one of its assumptions.")
-    if as_syllabus:
-        sections.extend(["## Cumulative project",
-                         "State the problem and success criteria, compare at least two approaches from the course "
-                         "using a consistent evaluation, and submit a reproducible result with limitations."])
-    sections.extend(["## Suggested assessment",
-                     "Short concept checks 25%, applied exercises 35%, and a cumulative project 40%.",
-                     "Project evidence: a problem statement, a justified method, a worked result, and an explanation of limits."])
+        sections.append(f"{number}. {topic}")
     sections.extend(_reading_sections(books))
     return "\n\n".join(sections) + "\n"
 

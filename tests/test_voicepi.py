@@ -80,6 +80,30 @@ def workbook():
 
 
 class IntakeTests(unittest.TestCase):
+    def test_compact_purchase_order_id_joins_the_workbook_supplier(self):
+        from voicepi.extract import ExcelCell
+        from voicepi.workbook_analysis import PURCHASE_ORDER, purchase_order
+        from threading import Event
+
+        def cells(row, values):
+            return [ExcelCell(f"{chr(65 + index)}{row}", value, None, "s")
+                    for index, value in enumerate(values)]
+
+        tables = [
+            ("Purchases", [(1, cells(1, ["PO Number", "Product Name", "Supplier ID", "Quantity Ordered"])),
+                           (2, cells(2, ["PO-1487", "Cooling fan", "V-82", "3"]))]),
+            ("Vendors", [(1, cells(1, ["Vendor ID", "Name"])),
+                         (2, cells(2, ["V-82", "North Supply"]))]),
+        ]
+        question = "Which supplier fulfilled PO1487 and what did the PO cover?"
+        identifier, = PURCHASE_ORDER.findall(question)
+        with patch("voicepi.workbook_analysis.read_excel", return_value=tables):
+            found = purchase_order(b"", identifier, Event())
+        _, row = found["sheets"]["Purchases"][0]
+        self.assertEqual((row["product"].value, row["quantity"].value), ("Cooling fan", "3"))
+        sheet, vendor_id, vendor = found["suppliers"]["v82"]
+        self.assertEqual((sheet, vendor_id.ref, vendor.value), ("Vendors", "A2", "North Supply"))
+
     def test_forecast_and_explicit_provider_are_routed_without_a_title_search(self):
         query = public_lookup.requested("Go to AccuWeather to look for the weather forecast for Baguio tomorrow.")
         self.assertEqual((query.kind, query.subject, query.site, query.day_offset), ("weather", "Baguio", "AccuWeather", 1))
@@ -442,6 +466,80 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         denied = await self.client.post("/internal/tool", json={})
         self.assertEqual(denied.status, 403)
 
+    async def test_selected_archive_answers_without_document_names(self):
+        from reportlab.pdfgen.canvas import Canvas
+
+        chart = io.BytesIO()
+        page = Canvas(chart)
+        page.drawString(40, 740, "University of Northbridge")
+        page.drawString(40, 720, "Chancellor")
+        page.drawString(40, 700, "Dr. Lina Cruz")
+        page.save()
+
+        collection = self.service.upload("Field pack.zip", bundle({
+            "leadership.pdf": chart.getvalue(),
+            "records.md": "007 · Pine Market [SHP-1172]\nHours 24/7 · POS lanes 4\n",
+            "harbor.md": "Starfall Harbor handled 4,200 ships in 2023.",
+        }))["id"]
+        prompts = (
+            ("Who is the university chancellor?", "Dr. Lina Cruz", "leadership.pdf"),
+            ("How many POS lanes does 7-Eleven store SHP-1172 have?", "4", "records.md"),
+            ("How many ships did Starfall Harbor handle?", "4,200 ships", "harbor.md"),
+        )
+        with patch.object(self.service, "_planned_public_reply", side_effect=AssertionError("Searched the web first")):
+            for question, expected, filename in prompts:
+                job_id = self.service.start({"question": question, "conversation": "implicit-source",
+                                             "collection": collection, "allow_web": True})
+                job = self.service.get_job(job_id, "implicit-source")
+                deadline = time.monotonic() + 5
+                while not job.elapsed and time.monotonic() < deadline:
+                    await asyncio.sleep(.01)
+                self.assertEqual(job.stage, "completed", job.error)
+                self.assertIn(expected, job.result["answer"])
+                self.assertTrue(any(item["source"].endswith(filename) for item in job.result["evidence"]))
+
+    async def test_selected_archive_does_not_search_the_web_for_missing_facts(self):
+        collection = self.service.upload("Field notes.zip", bundle({"survey.md": "The survey recorded no attendance figures."}))["id"]
+        request = {"conversation": "source-priority", "collection": collection, "allow_web": True}
+
+        async def answer(question):
+            job_id = self.service.start({**request, "question": question})
+            job = self.service.get_job(job_id, request["conversation"])
+            deadline = time.monotonic() + 5
+            while not job.elapsed and time.monotonic() < deadline:
+                await asyncio.sleep(.01)
+            self.assertEqual(job.stage, "completed", job.error)
+            return job
+
+        with patch.object(self.service, "_planned_public_reply", side_effect=AssertionError("Planned a web search")), \
+                patch.object(self.service, "_requested_web", side_effect=AssertionError("Opened web sources")), \
+                patch.object(self.service, "_implicit_public_reply", side_effect=AssertionError("Used a public lookup")):
+            local = await answer("Tell me about the town's attendance totals.")
+        self.assertFalse(local.scope.allow_web)
+        self.assertEqual(local.result["status"], "unknown")
+
+        with patch.object(self.service, "_implicit_public_reply", return_value=Answers._empty("answered", "Live reference rate.")) as lookup:
+            public = await answer("What is the latest exchange rate from EUR to JPY?")
+        self.assertTrue(public.scope.allow_web)
+        lookup.assert_called_once()
+
+    async def test_spoken_fragment_does_not_supersede_an_active_question(self):
+        from voicepi.runtime import Turn
+
+        conversation = "working-microphone"
+        previous = Turn("Compare the two documents", conversation, Scope("", conversation, False))
+        self.service.jobs["active"] = previous
+        self.service.current[conversation] = "active"
+        with patch.object(self.service, "_work"):
+            self.assertIsNone(self.service.start({"question": "baguette", "conversation": conversation},
+                                                 origin="microphone_transcript"))
+            self.assertFalse(previous.scope.stop.is_set())
+            self.assertEqual(self.service.current[conversation], "active")
+            new = self.service.start({"question": "What is the direct prerequisite for AI 306?",
+                                      "conversation": conversation}, origin="microphone_transcript")
+            self.assertEqual(self.service.current[conversation], new)
+            self.assertTrue(previous.scope.stop.is_set())
+
     async def test_github_reviewer_saves_verified_sources_and_opens_sandboxed_html(self):
         from deploy.verify_pi import pdf
         from voicepi.reviewer import reviewer_request
@@ -480,12 +578,14 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(turn["stage"], "completed", turn)
         result = turn["result"]
         self.assertEqual(result["study_review"]["source_files"], 2)
-        self.assertEqual(result["study_review"]["worked_topics"], ["Autoencoders"])
+        self.assertEqual(result["study_review"]["worked_topics"], [])
         guide, sources = result["artifacts"]
         preview = await self.client.get(guide["preview_url"])
         self.assertEqual(preview.status, 200)
         self.assertIn("sandbox", preview.headers["Content-Security-Policy"])
-        self.assertIn("Linear bottleneck and PCA", await preview.text())
+        guide_text = await preview.text()
+        self.assertIn("reconstruction_loss", guide_text)
+        self.assertNotIn("Linear bottleneck and PCA", guide_text)
         download = await self.client.get(guide["url"])
         self.assertIn("attachment", download.headers["Content-Disposition"])
         source_download = await self.client.get(sources["url"])
@@ -643,7 +743,7 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
             first = await ask("Generate infographics/visual diagrams for each topic.")
             self.assertEqual(first["study_diagrams"], ["Autoencoders"])
             preview = await self.client.get(first["artifacts"][0]["preview_url"])
-            self.assertIn("Bottleneck z", await preview.text())
+            self.assertIn(lab, await preview.text())
             self.assertEqual((await ask("Generate diagrams for each topic.", owner="other"))["status"], "clarification")
             self.assertEqual((await ask("Run the code for autoencoder.", allow_python=False))["status"], "blocked")
             results = await ask("Run the code for autoencoder. Show me the results.")
@@ -883,7 +983,10 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([item["id"] for item in self.service.collections()], [collection])
 
     async def test_peer_chart_comparison_routes_to_official_sources_without_a_web_keyword(self):
+        from threading import Event
+
         from test_organization import science_chart
+        from voicepi.academic_web import read_sources
         from voicepi.runtime import Turn
 
         uploaded = self.service.upload("Orgn Chart.pdf", science_chart())
@@ -896,6 +999,22 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
             turn.question += " Use only the uploaded files."
             self.assertTrue(self.service._organization_reply(turn, lambda _: None)["organization_chart"])
             self.assertEqual(search.call_count, 1)
+
+        first = "https://example.edu/about"
+        peer = "https://example.edu/marine-faculty/leadership"
+        published = {"url": peer, "text": "Department Chair of Marine Science"}
+        with (
+            patch("voicepi.academic_web.search", return_value=[first, peer]),
+            patch("voicepi.academic_web.evidence_for_public_page", side_effect=[[], [published]]) as fetch,
+        ):
+            self.assertEqual(read_sources(["marine science leadership"], question, Event(), staffing=True), [published])
+            self.assertEqual([args.args[0] for args in fetch.call_args_list], [first, peer])
+        with (
+            patch("voicepi.academic_web.search", return_value=[]),
+            patch("voicepi.academic_web.evidence_for_public_page") as fetch,
+        ):
+            self.assertEqual(read_sources(["computing artificial intelligence leadership"], question, Event(), staffing=True), [])
+            fetch.assert_not_called()
 
     async def test_compound_local_request_uses_existing_folder_and_keeps_independent_tasks(self):
         from test_organization import science_chart
@@ -1432,8 +1551,17 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn("2 numeric labels", labels["answer"])
             self.assertIn("3 numeric labels", labels["answer"])
             self.assertEqual({e["kind"] for e in labels["evidence"]}, {"computed"})
-        self.assertIn("no raw C-MAPSS", (await ask("How big is the CMap dataset?"))["answer"])
-        self.assertIn("bytes uncompressed", (await ask("How big is the N-CMAPSS dataset?"))["answer"])
+        missing = await ask("How big is the CMap dataset?")
+        self.assertEqual(missing["status"], "unknown")
+        self.assertIn("ZIP member directory", missing["evidence"][0]["locator"])
+        self.assertIn("6 bytes uncompressed", (await ask("How big is the N-CMAPSS dataset?"))["answer"])
+        different = self.service.upload("Coastal.zip", bundle({
+            "README.md": "West Basin observations.",
+            "data/West-Basin/observations.parquet": bytes(481),
+        }))["id"]
+        result = await ask("How big is the west basin dataset?", owner="coastal", selected=different)
+        self.assertIn("481 bytes uncompressed", result["answer"])
+        self.assertEqual(result["evidence"][0]["archive_member"], "data/West-Basin/observations.parquet")
         summary = await ask("What is the biggest mean and standard deviation in the LOEO summary?")
         self.assertEqual(summary["table"]["rows"], [["MAE_mean","A · Window","4"], ["MAE_std","B · Cycle","5"]])
         chart = await ask("Generate an infographic based on the LOEO all results CSV.")
@@ -1663,7 +1791,7 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
             comparison_graphic = await ask("Create an infographic from that comparison.")
             compared_artifact = comparison_graphic["artifacts"][0]
             self.assertEqual((await ask("Push that infographic to my GitHub."))["status"], "clarification")
-            self.assertEqual((await ask("Okay."))["answer"], "Okay.")
+            self.assertEqual((await ask("Okay."))["answer"], "")
             sent = await ask("The repository is named Research.")
             self.assertEqual(sent["github_publication"]["repository"], "owner/Research")
             self.assertEqual(sent["github_publication"]["source_sha256"], compared_artifact["sha256"])
@@ -1711,7 +1839,7 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         offered = await ask("Extract the files from studybox-test-ab432b2.zip.")
         self.assertEqual(offered["status"], "clarification")
         self.assertEqual(offered["artifacts"], [])
-        self.assertEqual((await ask("muy bien"))["language"], "es")
+        self.assertEqual((await ask("muy bien"))["answer"], "")
 
     async def test_browser_origin_and_benchmark_path_are_bounded(self):
         response = await self.client.post("/api/turn", headers={"Origin": "https://example.com"}, json={})
@@ -2353,7 +2481,8 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("mock_exam", located)
             self.assertEqual((search.call_count, fetch.call_count), (2, 2))
             retry = await ask("Let's do it again. I will give again the instructions.", "steps")
-            self.assertEqual(retry["answer"], "Go ahead. I’m listening.")
+            self.assertEqual(retry["answer"], "")
+            self.assertEqual(retry["status"], "local")
             self.assertEqual(self.service.hermes.calls, [])
 
     async def test_gmail_github_zip_is_extracted_before_answering(self):
@@ -2679,7 +2808,7 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         self.service.music.folder = folder
         (folder / "Fixture Song.mp3").write_bytes(b"Music fixture")
         self.assertIn("Fixture Song", (await request("What are the music files? In my folder?", selected, "selected-archive"))[1]["answer"])
-        self.assertEqual((await request("Okay.", selected, "selected-archive"))[1]["answer"], "Okay.")
+        self.assertEqual((await request("Okay.", selected, "selected-archive"))[1]["answer"], "")
         shelf = folder / "Bookshelf"
         shelf.mkdir()
         book = canvas.Canvas(str(shelf / "Seaside Ecology A Field Guide.pdf"))
@@ -2762,9 +2891,12 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
         others = await request("List my other music.")
         self.assertIn("Fixture Two", others["answer"])
         self.assertNotIn("Fixture One", others["answer"])
-        spanish = await request("¿Hablas castellano?")
+        generated = "Podemos seguir la conversación en castellano."
+        with patch.object(self.service.hermes, "ask", return_value=json.dumps({"message": generated})) as model:
+            spanish = await request("¿Hablas castellano?")
+        model.assert_called_once()
         self.assertEqual(spanish["language"], "es")
-        self.assertIn("Sí", spanish["answer"])
+        self.assertEqual(spanish["answer"], generated)
         self.assertEqual(self.service.hermes.calls, [])
 
     async def test_open_document_summary_covers_pages_and_explicit_url_uses_web_only(self):
@@ -2815,15 +2947,17 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
 
         web = supplied_record("", "Official web source", "This is the external edition of the document.",
                               kind="external", url="https://example.com/fixture-manual")
-        with patch.object(self.service.hermes, "ask", side_effect=answer), \
+        with patch.object(self.service.hermes, "ask", side_effect=answer) as model, \
              patch("voicepi.runtime.evidence_for_public_page", return_value=[web]):
             await request("Open Fixture Work")
             summary = await request("Give a summary of the entire document.")
             self.assertEqual(summary["coverage"]["pages_in_evidence"], 12)
             self.assertEqual([item["locator"] for item in summary["evidence"]], ["page 1", "page 7", "page 12"])
+            prior_count = model.call_count
             fuzzy = await request("Give a summary of the encyclical letter Fixture Wark.")
             self.assertEqual(fuzzy["coverage"]["pages_in_evidence"], 12)
-            self.assertEqual(fuzzy["coverage"]["method"], "verified_cache")
+            self.assertGreater(model.call_count, prior_count)
+            self.assertEqual([item["locator"] for item in fuzzy["evidence"]], ["page 1", "page 7", "page 12"])
             response = await request("Read https://example.com/fixture-manual and tell me about the document.")
             self.assertEqual(response["evidence"][0]["url"], "https://example.com/fixture-manual")
             page = self.service.open_pdfs["owner"]

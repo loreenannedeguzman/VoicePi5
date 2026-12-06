@@ -2,7 +2,9 @@
 
 ## Verified release
 
-VoicePi5 0.10.61 is running on the Raspberry Pi 5 Model B Rev 1.1 from `/home/loreenanne/voicepi-me4/releases/235f88a1dc95bb1d`. The active pointer is `~/voicepi-me4/current`. Its original archive is frozen under `~/voicepi-me4/frozen/VoicePi5-0.10.61`. [Release manifest](verification/voicepi5-0.10.61-release.json) · [Frozen ZIP](releases/VoicePi5-0.10.61.zip) · [SHA-256 file](releases/VoicePi5-0.10.61.zip.sha256)
+VoicePi5 0.10.66 is running on the Raspberry Pi 5 from `/home/loreenanne/voicepi-me4/releases/b82566b02d4c356f`. The active pointer is `~/voicepi-me4/current`. [Active release verification](verification/voicepi5-0.10.66-deployment.json) · [Active ZIP](releases/VoicePi5-0.10.66.zip)
+
+VoicePi5 0.10.61 is the frozen rollback release. The Pi keeps its original archive under `~/voicepi-me4/frozen/VoicePi5-0.10.61`. [Frozen release manifest](verification/voicepi5-0.10.61-release.json) · [Frozen ZIP](releases/VoicePi5-0.10.61.zip)
 
 | Access point | Address |
 | --- | --- |
@@ -28,7 +30,7 @@ For a short product demo, ask VoicePi to find ME4 and read the curriculum totals
 
 ## Verify the active deployment
 
-Run these checks on the Pi. The health response should contain `"ok": true` and version `0.10.61`.
+Run these checks on the Pi. The health response should contain `"ok": true` and version `0.10.66`.
 
 ```sh
 cd "$HOME/voicepi-me4"
@@ -38,7 +40,7 @@ cd "$HOME/voicepi-me4/frozen/VoicePi5-0.10.61"
 sha256sum -c SHA256SUMS
 ```
 
-The Raspberry Pi 5 service was confirmed running without restarting it for the freeze. The exact archive, hashes and acceptance evidence are in the [release record](verification/voicepi5-0.10.61-release.json).
+To restore the frozen release, run `sh ~/voicepi-me4/runtime/switch-voicepi5-0.10.66.sh rollback`. The switch verifies the frozen archive and its installed files before restarting the service. A successful rollback reports version `0.10.61` on both VoicePi health ports.
 
 ## Provision a fresh Raspberry Pi
 

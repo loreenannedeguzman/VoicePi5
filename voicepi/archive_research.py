@@ -3,6 +3,7 @@ from collections import defaultdict
 import csv
 from dataclasses import dataclass
 from datetime import date
+from difflib import SequenceMatcher
 from html import escape
 from io import StringIO
 import json
@@ -19,7 +20,7 @@ from .index import STOP, tokens
 from .references import title_words
 
 
-ARCHIVE_CONTEXT = re.compile(r"\b(?:final (?:project )?paper|the study|its results|same topic|graphical abstract|loeo|extracted files)\b", re.I)
+ARCHIVE_CONTEXT = re.compile(r"\b(?:final (?:project )?paper|the study|its results|same topic|graphical abstract|extracted files)\b", re.I)
 RELATED_PAPERS = re.compile(r"\b(?:other|related|similar|more|published)\b.{0,65}\b(?:papers?|studies|research|articles?|literature)\b|"
                             r"\b(?:papers?|studies|articles?|preprints?|documents?)\b.{0,65}\b(?:published|same topic|related|similar)\b", re.I)
 RESEARCH_PATHS = re.compile(r"\b(?:future paths|future research|research paths|research directions|follow.up studies|future work)\b", re.I)
@@ -43,9 +44,16 @@ def match_member(members, title, extensions):
     for entry in members:
         path = Path(entry["name"])
         names = set(title_words(path.stem))
-        if path.suffix.lower() not in extensions or not wanted or not wanted <= names:
+        if path.suffix.lower() not in extensions or not wanted:
             continue
-        matches.append((len(names - wanted), entry))
+        missing = wanted - names
+        remaining = names - wanted
+        if missing and (len(missing) != 1 or len(wanted & names) < 2 or not any(
+            len(alias) >= 4 and SequenceMatcher(None, next(iter(missing)), alias).ratio() >= .8
+            for alias in remaining
+        )):
+            continue
+        matches.append(((len(missing), len(remaining)), entry))
     if matches:
         score = min(score for score, _ in matches)
         return [entry for extra, entry in matches if score == extra]

@@ -3,8 +3,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from base64 import urlsafe_b64decode
 from html.parser import HTMLParser
-import json
-from pathlib import Path
 import re
 from urllib.parse import parse_qs, urlencode, urlsplit
 from xml.etree import ElementTree
@@ -91,7 +89,9 @@ def read_sources(queries, question, stop, *, staffing=False):
         if stop.is_set():
             raise Interrupted("Request was stopped")
         for url in discover(query):
-            candidates.setdefault(institution_domain(url), url)
+            urls = candidates.setdefault(institution_domain(url), [])
+            if len(urls) < 2 and url not in urls:
+                urls.append(url)
         if len(candidates) >= 5:
             break
 
@@ -108,29 +108,15 @@ def read_sources(queries, question, stop, *, staffing=False):
                     and urlsplit(record["url"]).path.strip("/") and topical.search(record["text"])]
         return relevant
 
+    def read_institution(urls):
+        for url in urls:
+            if records := read(url):
+                return records
+        return []
+
     with ThreadPoolExecutor(max_workers=5) as pool:
-        groups = [group for group in pool.map(read, list(candidates.values())[:7]) if group]
-        if len(groups) < 3:
-            seen = {institution_domain(group[0]["url"]) for group in groups}
-            urls = [url for url in catalog_matches(queries, staffing=staffing) if institution_domain(url) not in seen]
-            groups.extend(group for group in pool.map(read, urls[:4]) if group)
+        groups = [group for group in pool.map(read_institution, list(candidates.values())[:7]) if group]
     return [record for group in groups[:5] for record in group[:2]]
-
-
-def catalog_matches(queries, *, staffing):
-    directory = Path(__file__).with_name("academic-sources.json")
-    entries = json.loads(directory.read_text(encoding="utf-8"))
-    wanted = set(re.findall(r"[a-z]+", " ".join(queries).casefold())) - {
-        "a", "academic", "and", "university", "school", "college", "of", "degree", "departments", "department", "dean", "chairs",
-        "leadership", "bachelor", "undergraduate",
-    }
-    matches = []
-    for entry in entries:
-        topics = set(entry["topics"].split())
-        common = wanted & topics
-        if len(common) >= 2 and ("departments" in topics) == staffing:
-            matches.append((len(common), entry["url"]))
-    return [url for _, url in sorted(matches, key=lambda item: -item[0])]
 
 
 def degree_title(records, queries):

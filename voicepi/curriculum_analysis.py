@@ -106,16 +106,9 @@ def _joined(values):
     return " and ".join(values)
 
 
-def _foundation_reason(course):
-    title = course.title.casefold()
-    patterns = (
-        ("linear algebra", "Vectors and matrices represent data, model inputs, and weights."),
-        ("discrete mathematics|discrete structures", "Logic and discrete structures support algorithms and symbolic reasoning."),
-        ("probability|statistics", "Probability and statistics help you reason about uncertainty and evaluate results from samples."),
-        ("calculus|optimization", "Rates of change and optimization help explain how models learn by reducing a loss."),
-        ("programming|data structures|algorithms", "Programming and algorithms let you implement, test, and debug models and data pipelines."),
-    )
-    return next((reason for pattern, reason in patterns if re.search(pattern, title)), "")
+def _foundation_subject(course):
+    return bool(re.search(r"linear algebra|discrete mathematics|discrete structures|probability|statistics|"
+                          r"calculus|optimization|programming|data structures|algorithms", course.title, re.I))
 
 
 def _prep_courses(catalog, question, targets):
@@ -124,7 +117,7 @@ def _prep_courses(catalog, question, targets):
     mentioned = _mentions(catalog, question, single_words=True)
     direct = {code for target in targets[:1] for code in catalog.dependencies(target.code)[target.code]}
     relevant = [course for course in catalog.courses.values()
-                if (_foundation_reason(course) or course.code in direct and course.description)
+                if (_foundation_subject(course) or course.code in direct and course.description)
                 and (course in mentioned or course.term[0] == earliest or course.code in direct
                      or not first_year and targets and course.term <= targets[0].term)]
     if first_year:
@@ -137,54 +130,8 @@ def _prep_courses(catalog, question, targets):
 
 
 def _year_story(catalog):
-    """Use a year’s subject matter and project work to explain its place in the sequence."""
-    topic_patterns = (
-        ("programming", "learn to write programs"),
-        ("linear algebra|calculus|discrete mathematics", "build the mathematical foundations for reasoning and modeling"),
-        ("probability|statistics", "use probability to reason about uncertainty"),
-        ("principles of machine learning", "train and evaluate machine-learning models"),
-        ("deep learning", "begin training neural networks"),
-        ("data engineering", "build the pipelines that supply those models with data"),
-        ("natural language processing|computer vision|robotics|generative ai", "apply AI to specialized problems"),
-        ("governance|ai ethics", "consider the risks and responsibilities of deploying AI"),
-        ("explainable|trustworthy", "evaluate how reliable and explainable AI systems are"),
-    )
-    stories = []
-    for year, highlights in _years(catalog):
-        courses = [course for course in catalog.courses.values() if course.term[0] == year]
-        titles = " ".join(course.title for course in courses).casefold()
-        topics = [action for pattern, action in topic_patterns if re.search(pattern, titles)]
-        if "principles of machine learning" in titles:
-            topics = [item for item in topics if "mathematical foundations" not in item]
-        specialized = [label for pattern, label in (("natural language processing", "language"),
-                       ("computer vision", "images and video"), ("generative ai", "generative models"),
-                       ("robotics", "robotics")) if re.search(pattern, titles)]
-        if specialized:
-            topics = [action if action != "apply AI to specialized problems"
-                      else f"apply AI to {_joined(specialized)}" for action in topics]
-        for course in courses:
-            description = course.description.casefold()
-            if "capstone" in course.title.casefold():
-                if "prototype" in description:
-                    topics.append("design and prototype your capstone system")
-                elif "defense" in description:
-                    topics.append("evaluate and defend your capstone")
-            elif "internship" in course.title.casefold():
-                topics.append("apply your skills in an industry internship")
-        story = _joined(topics[:4]) or "study " + _joined(course.title for course in highlights)
-        stories.append(f"In year {year}, you {story}.")
-    return stories
-
-
-def _learning_shift(course):
-    description = course.description.casefold()
-    if "supervised" in description and "model evaluation" in description:
-        return "You learn to choose and evaluate models for prediction or finding patterns."
-    if "neural networks" in description and "backpropagation" in description:
-        return "The focus shifts to training layered neural networks and understanding how backpropagation updates them."
-    if "fine-tuning" in description and "prompting" in description:
-        return "The focus shifts to adapting and evaluating generative models, including systems that retrieve context before generating an answer."
-    return ""
+    return [f"In year {year}, you study {_joined(course.title for course in highlights)}."
+            for year, highlights in _years(catalog)]
 
 
 def _paths(catalog, starts, targets, *, intermediate=False):
@@ -265,13 +212,13 @@ def analyze(catalog, question):
         report.pages.extend([catalog.overview_page, *catalog.flow])
         report.cite(catalog.courses.values())
         earliest = next(iter(catalog.terms), ("", ""))[0]
-        early = [course for course in catalog.courses.values() if _foundation_reason(course)
+        early = [course for course in catalog.courses.values() if _foundation_subject(course)
                  and course.term[0] == earliest]
         for course in early[:5]:
             descendants = [catalog.courses[code] for code in catalog.dependencies(course.code, reverse=True)[course.code]]
             later = [child.label for child in descendants if child.term[0] != course.term[0]]
             if later:
-                report.sections.append(f"{course.label} prepares students for {_joined(later)}. {_foundation_reason(course)}")
+                report.sections.append(f"The catalog lists {course.label} as a prerequisite for {_joined(later)}.")
     if timeline:
         total = catalog.units or sum(course.units for course in catalog.courses.values())
         opening = f"{catalog.title or 'The program'} has {total} units and {len(catalog.courses)} courses across {len(catalog.terms)} semesters."
@@ -300,13 +247,13 @@ def analyze(catalog, question):
             notes = []
             for course in preparatory:
                 dependent = [catalog.courses[item] for item in catalog.dependencies(course.code, reverse=True)[course.code]]
-                description = _foundation_reason(course) or course.description
+                description = course.description
                 credit = ""
                 if learning and course.term == learning[0].term and course != learning[0]:
                     credit = f" It is scheduled alongside {learning[0].code} in the curriculum."
                 elif dependent:
                     credit = " The catalog lists it as a prerequisite for " + _joined(child.code for child in dependent) + "."
-                notes.append(f"{course.label}. {description}{credit}")
+                notes.append(f"{course.label}." + (f" {description}" if description else "") + credit)
                 report.cite([course, *dependent])
             lead = "Foundations and why they matter\n"
             if learning:
@@ -330,11 +277,11 @@ def analyze(catalog, question):
                     report.cite(catalog.courses[code] for path in preparation[:6] for code in path)
 
     if progression and timeline:
-        shifts = [(course, _learning_shift(course)) for course in catalog.courses.values()]
-        steps = [f"{course.label}. {summary}" for course, summary in shifts if summary]
+        shifts = [course for _, highlights in _years(catalog, highlights=2) for course in highlights if course.description]
+        steps = [f"{course.label}. {course.description}" for course in shifts]
         if steps:
-            report.sections.append("How AI study advances\n" + "\n".join(steps))
-            report.cite(course for course, summary in shifts if summary)
+            report.sections.append("Course descriptions by year\n" + "\n".join(steps))
+            report.cite(shifts)
     if progression and explicit:
         starts = [course for course in explicit if not set(codes(course.requires)).intersection(item.code for item in explicit)]
         targets = explicit
@@ -387,7 +334,7 @@ def analyze(catalog, question):
     described = list(comparison.values())
     if described:
         report.sections.append("How the course content changes\n" + "\n".join(
-            f"{course.label}. " + " ".join(filter(None, [_learning_shift(course), course.description]))
+            f"{course.label}." + (f" {course.description}" if course.description else "")
             + (" It builds on " + course.requires + " according to the prerequisite table."
                if course.requires.casefold() != "none" else "") for course in described))
         report.cite(described)

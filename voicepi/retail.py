@@ -21,6 +21,8 @@ STORE_API = "https://shopmetro.ph/wp-json/wc/store/v1/products"
 MAX_BRANDS = 30
 SIZE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(kg|ml|cl|mg|pcs?|g|l|s)\b", re.I)
 MULTIPACK = re.compile(r"\b(?:\d+\s*[x×]\s*\d|(?:box|pack|case) of \d+\b)", re.I)
+EARNINGS_QUERY = re.compile(r"^(?:please\s+)?which\s+(?:store|retailer)\s+"
+                            r"(?:earned (?:the )?most|had (?:the )?(?:most|highest) (?P<metric>revenue|sales|gross profit))[.?!]*$", re.I)
 ALIASES = {
     "sku": {"sku", "item code", "product id", "product code", "item id"},
     "name": {"product name", "product", "item name", "item description", "description"},
@@ -168,6 +170,20 @@ def inventory(source, raw, stop, *, operations=False):
     if operations:
         info.update(store=store, sheets=sheet_names)
     return info, records
+
+
+def sales_estimate(records, *, gross_profit=False):
+    """Calculate a comparable subtotal and report rows without sufficient inputs."""
+    subtotal, missing = Decimal(0), 0
+    for row in records:
+        sold, price, cost = (row.get(field) for field in ("sold_30d", "price", "cost"))
+        if sold == 0:
+            continue
+        if sold is None or price is None or (gross_profit and cost is None):
+            missing += 1
+            continue
+        subtotal += Decimal(str(sold)) * (price - cost if gross_profit else price) / 100
+    return subtotal, missing
 
 
 def _sizes(value):

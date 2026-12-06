@@ -24,6 +24,14 @@ NCR_WAGES = "https://nwpc.dole.gov.ph/ncr/"
 BRANCH = re.compile(r"^\d+\s*[·.]\s*(.+?)\s*\[([^\[\]]+)\]\s*$")
 PROFILE = re.compile(r"^Store Profile:\s*(.+?)\s*\((\d+)\s*sqm\)\s*·\s*Hours\s+(.+?)\s*·\s*Staff\s+(\d+)", re.I)
 REGION = re.compile(r"^Region\s*/\s*Island:\s*(.+?)\s*/\s*(.+)$", re.I)
+BRANCH_LOCATION_QUERY = re.compile(
+    r"^(?:please\s+)?(?P<action>how many|count|list|show(?: me)?|what are|which)\s+"
+    r"(?:the\s+)?(?:(?P<retailer>[^.!?;\n]{1,70}?)\s+)?(?:branches|stores)\s+"
+    r"(?:(?:are|were|listed|located)\s+)*(?:in|within|across|is)\s+(?:the\s+)?"
+    r"(?P<place>[^.!?;\n]{1,90}?)[.!?]*$", re.I,
+)
+NUMBER_WORDS = {word: str(value) for value, word in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve".split())}
 LOGISTICS = re.compile(r"^Logistics:\s*Distribution Cent(?:er|re):\s*([^·]+)", re.I)
 TARIFF_CARD = re.compile(r'data-category="summary-of-schedule-of-rates"[^>]*>\s*<article\b.*?<h3>\s*<a href="([^"]+)"[^>]*>\s*([A-Za-z]+ \d{4})', re.I | re.S)
 
@@ -112,6 +120,22 @@ def network(source, raw, stop):
                for name, rows in groups.items()}
     return {"source": source, "sha256": sha(raw), "title": lines[0], "profiles": records, "formats": formats,
             "fictional": any(re.search(r"\b(?:fictional|simulat(?:ed|ion))\b", line, re.I) for line in lines[:12])}
+
+
+def branches_in(network, place, retailer=""):
+    """Resolve the requested area against the location fields observed in the profiles."""
+    def retailer_words(value):
+        return tuple(NUMBER_WORDS.get(word, word) for word in heading(value).split())
+
+    brand = retailer_words(retailer)
+    wanted = heading(re.sub(r"\s+(?:island group|region|city)$", "", place, flags=re.I))
+    candidates = [row for row in network["profiles"] if not brand or retailer_words(row["name"])[:len(brand)] == brand]
+    areas = {}
+    for field in ("island", "region", "city"):
+        matching = [row for row in candidates if heading(row.get(field, "")) == wanted]
+        if matching:
+            areas.setdefault(tuple(row["code"] for row in matching), (matching[0][field], matching))
+    return next(iter(areas.values())) if len(areas) == 1 else None
 
 
 def _tariff(stop):

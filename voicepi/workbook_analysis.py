@@ -28,6 +28,18 @@ STAFF_CONTEXT = re.compile(r"\b(?:staff|personnel|employees?)\b", re.I)
 NAMED_STAFF = re.compile(r"\b(?:staff(?:\s+member)?|employee|personnel)\s+(?:named|called)\s+([^?!.]{2,140})", re.I)
 TOTAL_ROW = re.compile(r"(?:grand total|sub\s*total|total|totals)(?: (?:amount|donations|assistance)(?: (?:given|received|paid))?)?", re.I)
 DECIMAL_TEXT = re.compile(r"[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?")
+PURCHASE_ORDER = re.compile(r"\b(?:p\.?\s*o\.?|purchase\s+order)(?:\s+(?:number|no\.?|id))?"
+                            r"\s*[-:#]?\s*(\d{1,16})\b", re.I)
+ORDER_COLUMNS = {
+    "order": {"po number", "po no", "po id", "purchase order", "purchase order number", "purchase order id"},
+    "supplier": {"supplier id", "supplier code", "vendor id", "vendor code"},
+    "supplier_name": {"supplier name", "vendor name"},
+    "product": {"product name", "item name", "description", "product description", "item description", "item", "product"},
+    "sku": {"sku", "item code", "product code", "product id"},
+    "quantity": {"qty ordered", "quantity ordered", "order quantity", "qty", "quantity"},
+    "received": {"actual delivery", "actual delivery date", "received date", "date received"},
+    "status": {"status", "order status", "delivery status"},
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,6 +84,44 @@ def read_excel(raw):
     with ZipFile(BytesIO(raw)) as book:
         names = {item.filename for item in archive_members(book)}
         yield from excel_sheets(book, names)
+
+
+def purchase_order(raw, identifier, stop):
+    """Read purchase-order lines and resolve supplier IDs within the same workbook."""
+    def key(value):
+        return "".join(heading(value).split())
+
+    suppliers = defaultdict(dict)
+    orders = defaultdict(list)
+    for sheet, rows in read_excel(raw):
+        for index, (_, cells) in enumerate(rows[:25]):
+            headers = {field: excel_column(cell.ref) for field, aliases in ORDER_COLUMNS.items()
+                       if len(hits := [cell for cell in cells if heading(cell.value) in aliases]) == 1
+                       for cell in hits}
+            if "order" not in headers and "supplier" in headers and "supplier_name" not in headers:
+                names = [cell for cell in cells if heading(cell.value) == "name"]
+                if len(names) == 1:
+                    headers["supplier_name"] = excel_column(names[0].ref)
+            if "order" in headers and not ({"product", "sku"} & headers.keys()):
+                continue
+            if "order" not in headers and not {"supplier", "supplier_name"} <= headers.keys():
+                continue
+            for number, entries in rows[index + 1:]:
+                if stop.is_set():
+                    return {}
+                values = {excel_column(cell.ref): cell for cell in entries if cell.value.strip()}
+                row = {field: values[column] for field, column in headers.items() if column in values}
+                if "order" in headers:
+                    order = row.get("order")
+                    match = PURCHASE_ORDER.fullmatch(order.value.strip()) if order else None
+                    if order and (match[1] if match else order.value.strip()) == identifier:
+                        orders[sheet].append((number, row))
+                elif row.get("supplier") and row.get("supplier_name"):
+                    supplier, name = row["supplier"], row["supplier_name"]
+                    suppliers[key(supplier.value)].setdefault(key(name.value), (sheet, supplier, name))
+            break
+    return {"sheets": dict(orders), "suppliers": {identifier: next(iter(entries.values()))
+                                                for identifier, entries in suppliers.items() if len(entries) == 1}}
 
 
 def donation_headers(cells, context):

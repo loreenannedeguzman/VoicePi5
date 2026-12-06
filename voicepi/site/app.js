@@ -539,7 +539,7 @@ async function monitor(job, spoken, prompt) {
           stopMusic();
         }
         updateControls();
-        const reply = addTurn("agent", progress.result.answer, progress.result, job);
+        const reply = progress.result.answer ? addTurn("agent", progress.result.answer, progress.result, job) : null;
         if (progress.result.selected_source) {
           remember(progress.result.selected_source);
           get("collection").value = progress.result.selected_source.id;
@@ -553,7 +553,7 @@ async function monitor(job, spoken, prompt) {
         activity.update(label, progress.elapsed_ms, reply);
         if (progress.result.document) showDocument(progress.result.document, reply);
         if (progress.result.music) applyMusic(progress.result.music, reply);
-        else if (spoken || progress.result.document?.read || progress.result.read_full || progress.result.speech_text) {
+        else if (reply && (spoken || progress.result.document?.read || progress.result.read_full || progress.result.speech_text)) {
           play(job, {quiet: farewell, cue: progress.result.speech_text || progress.result.answer,
             language: progress.result.language, target: reply});
         }

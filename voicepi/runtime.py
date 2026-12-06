@@ -22,7 +22,7 @@ from xml.etree.ElementTree import ParseError
 from pypdf.errors import PyPdfError
 
 from .answer import Answers, Scope, VISION_POLICY, focused_text, public_evidence, supplied_record
-from .archive import (MAX_FULL_ARCHIVE, MAX_FULL_EXPANDED, ZIP_MENTION, archive_version, dataset_record,
+from .archive import (MAX_FULL_ARCHIVE, MAX_FULL_EXPANDED, ZIP_MENTION, archive_version,
                       exact_zip_mention, full_zip, index_large_zip, is_zip_url, read_zip, requested_zip,
                       requires_full, save_uploaded_members, similar_zip_name)
 from .archive_research import (ARCHIVE_CONTEXT, RELATED_PAPERS, RESEARCH_PATHS, RESULTS_REQUEST, CsvData, author_line,
@@ -50,23 +50,24 @@ from .mock_exam import EXAM_REQUEST, assemble_exam
 from .menu_site import SITE_REQUEST, menu_sections, render_menu
 from .pdf_reader import (NUMBER as SPOKEN_NUMBER, ORDINALS as SPOKEN_ORDINALS, SECTION_REFERENCE, LocalPDFs, PDFPage,
                          command as pdf_command, number as spoken_number, numbered_sections, printed_divisions, read_sentences)
-from .references import (ACTIVE_DOCUMENT, ARCHIVE_SOURCE, SUMMARY, References, WEB, archive_terms,
-                         document_titles, inventory, inventory_request, local_private_file, requests_local, saved_archive)
+from .references import (ACTIVE_DOCUMENT, ARCHIVE_SOURCE, DATASET_SIZE, SUMMARY, References, WEB,
+                         dataset_members, document_titles, inventory, inventory_request, local_private_file, requests_local,
+                         saved_archive)
 from .reviewer import REPEAT_REQUEST, ReviewRequest, acquire as acquire_review_sources, bundle_sources, github_access_limited
 from .reviewer import lookup as lookup_reviewer, refine_review_request, render_reviewer, reviewer_request, topic_names, verified_catalog
-from .review_topics import TOPICS
 from .study_experiments import render_experiment, run_autoencoder
 from .study_infographic import study_html, study_png
-from .study_visuals import DIAGRAMS, render_diagrams
+from .study_visuals import render_diagrams
 from .visual import images, raster_labels, source_bytes
 from .semantic import Embeddings
 from .web_context import (NUMBERED, WebContext, WebSource, is_source_lookup, referenced_kind,
                           resolve_web_followup, source_choice, title_key, web_action)
 from .web_documents import (PublicDocument, matches_document_title, overview_passages, overview_records,
                             paper_passages, paper_results_passages, related_documents)
-from .workbook_analysis import (DONATION_CONTEXT, DONATION_RANKING, DONATION_TOTAL, EXCEL_REQUEST, NAMED_STAFF, STAFF_CONTEXT,
+from .workbook_analysis import (DONATION_CONTEXT, DONATION_RANKING, DONATION_TOTAL, EXCEL_REQUEST, NAMED_STAFF,
+                                PURCHASE_ORDER, STAFF_CONTEXT,
                                 decimal_amount, display_amount, donation_tables, excel_column, heading, highest_recipients,
-                                staff_matches, staff_sheets, sum_amounts, workbook_donations)
+                                purchase_order, staff_matches, staff_sheets, sum_amounts, workbook_donations)
 
 PAPER_COMPARISON = re.compile(r"\b(?:compare|contrast|differences|similarities)\b", re.I)
 PAPER_DOWNLOAD = re.compile(r"\b(?:download|save|retrieve)\b", re.I)
@@ -415,6 +416,11 @@ class VoicePi:
             if len(self.jobs) >= 250 or sum(not job.elapsed for job in self.jobs.values()) >= 8:
                 raise InputError("VoicePi is busy")
             previous = self.jobs.get(self.current.get(conversation, ""))
+            if (origin == "microphone_transcript" and previous and not previous.elapsed and previous.result is None
+                    and not is_farewell(question) and re.fullmatch(r"[\w’'-]+[.!]?", question)
+                    and normalized(question).strip(".!") not in {"stop", "pause", "cancel", "resume", "continue",
+                                                                  "repeat", "no", "detente"}):
+                return None
             if (previous and previous.scope.allow_mail and request.get("allow_mail") in (None, True)
                     and not requests_gmail(question) and time.monotonic() - previous.started < 300):
                 if (EXAM_REQUEST.search(question) and (not export_targets(question) or
@@ -445,10 +451,7 @@ class VoicePi:
                     turn.pending_web_question = previous.pending_web_question
                 if previous.pending_exchange and re.fullmatch(r"[\w .'-]{2,45}\s+(?:and|to|versus|against|for)\s+[\w .'-]{2,45}",
                                                                question.strip(" .?!"), re.I):
-                    pair = question
-                    if re.search(r"\b(?:korean won|KRW)\b", previous.pending_exchange, re.I):
-                        pair = re.sub(r"(?<!korean )\bwon\b", "Korean won", pair, flags=re.I)
-                    turn.continued_question = "What is the exchange rate from " + pair
+                    turn.continued_question = "What is the exchange rate from " + question
                 turn.pending_infographic_publication = (previous.pending_infographic_publication
                                                         and previous.scope.collection == collection)
                 if turn.pending_infographic_publication:
@@ -533,9 +536,9 @@ class VoicePi:
                 settled = self._open_github_repository(turn)
             if settled is None and normalized(turn.question).strip(" ¿?") == "qué" and history:
                 previous = next((item for item in reversed(history) if item["sources"]), None)
-                settled = Answers._empty("local", "Te repito la última respuesta con fuentes. " + previous["answer"]
-                                         if previous else "¿Qué quieres que repita?")
-                settled["evidence"] = previous["sources"] if previous else []
+                if previous:
+                    settled = Answers._empty("local", previous["answer"])
+                    settled["evidence"] = previous["sources"]
             if settled is None and targets and not (from_mail and CREATE_EXAM.search(turn.question)):
                 settled = self._mail_exam_pdf_reply(turn, stage, identity, targets)
             if settled is None:
@@ -593,6 +596,12 @@ class VoicePi:
             if settled is None:
                 settled = self._retail_workflow(turn, stage, history)
             if settled is None:
+                settled = self._branch_location_reply(turn, stage)
+            if settled is None:
+                settled = self._store_sales_reply(turn, stage)
+            if settled is None:
+                settled = self._purchase_order_reply(turn, stage)
+            if settled is None:
                 settled = self._organization_reply(turn, stage)
             if settled is None:
                 settled = self._academic_program_search(turn, stage)
@@ -628,8 +637,14 @@ class VoicePi:
                 settled = self._follow_web_source(turn, stage)
             if settled is None:
                 settled = self._requested_scholarly_paper(turn, stage)
+            if settled is None:
+                settled = self._selected_fact_reply(turn, stage)
+            question = turn.continued_question or turn.question
+            archive_first = bool(turn.scope.collection and not WEB.search(question) and
+                                 (public_lookup.PRIVATE.search(question) or not public_lookup.FRESH.search(question)))
             if settled is None and (lookup := public_lookup.requested(turn.continued_question or turn.question)):
-                settled = self._implicit_public_reply(turn, lookup, stage)
+                if not archive_first or lookup.kind == "clock":
+                    settled = self._implicit_public_reply(turn, lookup, stage)
             if settled is None and INFOGRAPHIC_READ.search(turn.question):
                 visuals = [item["infographic"] for item in reversed(history)
                            if item["collection"] == turn.scope.collection and item.get("infographic")]
@@ -661,7 +676,7 @@ class VoicePi:
                 settled = overview
             if settled is None:
                 settled = self._answer_recent_read(turn, stage)
-            if settled is None and not WEB.search(turn.question):
+            if settled is None and not archive_first and not WEB.search(question):
                 settled = self._planned_public_reply(turn, stage)
             if settled is None:
                 archive = self._requested_archive(turn, stage, identity)
@@ -675,7 +690,10 @@ class VoicePi:
                     mixed = False
                     required_urls = set()
                     web = None
-                    if not archive:
+                    if archive_first and not archive:
+                        turn.scope.allow_web = False
+                        stage("reading_document")
+                    elif not archive:
                         mixed = self._reference_scope(turn)
                         web = self._requested_web(turn, mixed, stage)
                     if isinstance(web, dict):
@@ -683,7 +701,9 @@ class VoicePi:
                     elif turn.scope.compare_archive_results and not web and not archive:
                         settled = self._compare_archive_results(turn, stage)
                     else:
-                        selected = self._selected_pdf_pages(turn.scope) if not archive and not web else []
+                        selected = self._selected_pdf_pages(turn.scope) if (
+                            not archive and not web and len(local_source.question_parts(question)) == 1
+                        ) else []
                         question = turn.continued_question or turn.question
                         records = archive[0] if archive else ([] if web and not mixed else
                                                               selected or self.search(turn.scope, question, 7))
@@ -983,7 +1003,10 @@ class VoicePi:
                 raise Interrupted("Request was stopped")
             task = replace(turn, question=step, continued_question="", web_context=None)
             try:
-                reply = (self._local_bm25_reply(task, stage) or self._latest_arxiv(task, stage) or self._organization_reply(task, stage)
+                reply = (self._local_bm25_reply(task, stage) or self._branch_location_reply(task, stage)
+                         or self._store_sales_reply(task, stage)
+                         or self._purchase_order_reply(task, stage)
+                         or self._latest_arxiv(task, stage) or self._organization_reply(task, stage)
                          or self._academic_program_search(task, stage) or self._curriculum_reply(task, stage, history))
                 if reply is None and scope.local_source:
                     reply = self._answer_local_contents(task, stage)
@@ -1032,24 +1055,28 @@ class VoicePi:
         if is_farewell(turn.question):
             return Answers._empty("farewell", "Goodbye.")
         spoken = normalized(turn.question).strip(" ¿?¡!.")
-        if spoken in {"thank you", "thanks", "thank you voicepi", "thanks voicepi"}:
-            return Answers._empty("local", "You’re welcome.")
-        if spoken in {"okay", "ok", "all right", "got it"}:
-            return Answers._empty("local", "Okay.")
-        if spoken in {"muy bien", "gracias", "muchas gracias"}:
-            answer = Answers._empty("local", "De acuerdo." if spoken == "muy bien" else "De nada.")
-            answer["language"] = "es"
-            return answer
+        if spoken in {"thanks", "thank you", "thanks voicepi", "thank you voicepi", "okay", "ok", "all right", "got it",
+                      "muy bien", "gracias", "muchas gracias"}:
+            return Answers._empty("local", "")
+        if re.fullmatch(r"(?:puedes hablar|hablas|habla|sabes hablar) (?:en )?(?:español|castellano)", spoken):
+            try:
+                reply = object_result(self.hermes.ask(
+                    "You can converse in Spanish. Reply to this language preference in Spanish. "
+                    "Return an object with a short 'message'. No tools are available.",
+                    turn.question, timeout=6, stop=turn.scope.stop))
+                message = reply.get("message")
+                if isinstance(message, str) and message.strip():
+                    return {**Answers._empty("conversation", message.strip()[:400]), "language": "es"}
+            except (BackendError, InvalidModelOutput):
+                if turn.scope.stop.is_set():
+                    raise Interrupted("Request was stopped")
+            return Answers._empty("unknown", "I couldn’t complete a conversational reply.")
         if re.fullmatch(
             r"(?:i(?: will|'ll|’ll) )?repeat (?:the |my )?question"
             r"|let['’]s (?:do|try) (?:it|that) again(?:[., ]+i(?: will|'ll|’ll) give(?: again)? (?:the |my )?instructions(?: again)?)?",
             spoken,
         ):
-            return Answers._empty("local", "Go ahead. I’m listening.")
-        if re.fullmatch(r"(?:puedes hablar|hablas|habla|sabes hablar) (?:en )?(?:español|castellano)", spoken):
-            answer = Answers._empty("local", "Sí, puedo hablar castellano. ¿En qué puedo ayudarte?")
-            answer["language"] = "es"
-            return answer
+            return Answers._empty("local", "")
         if folder := inventory_request(turn.question):
             if turn.scope.collection:
                 manifest = self.uploads / turn.scope.collection / "manifest.json"
@@ -1206,20 +1233,25 @@ class VoicePi:
             result["status"] = "unknown"
             return result
         turn.web_context = WebContext(sources)
-        guidance = ("Use one independently cited claim per university. Name the official degree and distinguish exact title "
-                    "matches from comparable offerings. If the local curriculum is hypothetical, describe it as a sample plan. "
-                    "Related degree titles can show similarity, but a bounded search cannot prove uniqueness.")
+        guidance = (
+            "Use one independently cited claim per university. Compare the responsibilities visible in the chart "
+            "with those on the peer pages. Separate documented roles from inferred gaps. Make a staffing judgment "
+            "only if the evidence supplies comparable staffing, workloads, and objectives."
+            if staffing else
+            "Use one independently cited claim per university. Name the official degree and distinguish exact title "
+            "matches from comparable offerings. If the local curriculum is hypothetical, describe it as a sample plan. "
+            "Related degree titles can show similarity, but a bounded search cannot prove uniqueness."
+        )
         records = [page.record(scope.collection) for page in pages] + external
         result = Answers._empty("unknown", "")
         originality = bool(re.search(r"\b(?:original|unique|first of its kind)\b", question, re.I))
-        if not staffing and not (originality and sample_program):
-            try:
-                result = self.answers.answer(question + "\n" + guidance + " Use short exact citations for the local and external findings.",
-                                             scope, records=records, on_event=stage, deadline_seconds=52)
-            except Interrupted:
-                raise
-            except (BackendError, InvalidModelOutput):
-                pass
+        try:
+            result = self.answers.answer(question + "\n" + guidance + " Use short exact citations for the local and external findings.",
+                                         scope, records=records, on_event=stage, deadline_seconds=52)
+        except Interrupted:
+            raise
+        except (BackendError, InvalidModelOutput):
+            pass
         cited = [item for item in result["evidence"] if item.get("kind") == "external"]
         peer_count = len({academic_web.institution_domain(item.get("url", "")) for item in cited} - {""})
         if result["status"] != "answered" or peer_count < (2 if staffing else 1):
@@ -1259,14 +1291,10 @@ class VoicePi:
                 if sample_program:
                     result["answer"] = "The local curriculum is a hypothetical sample plan.\n\n" + result["answer"]
             if staffing and len(peers) >= 2:
-                schools = {school for school in chart.school.values()}
-                result["status"] = "answered"
+                schools = {node for node in chart.nodes if node.title.casefold() == "dean" and node.unit}
                 result["answer"] = (f"The {'sample ' if chart.fictional else ''}university chart shows {len(schools)} schools "
-                                    f"and {len(chart.school)} department-chair roles. The peers publish roles for individual "
-                                    "colleges or schools, so I compared types of responsibilities at that level.\n\n"
-                                    + "\n".join(f"{name} lists {roles}." for name, roles in peers)
-                                    + "\n\nTo assess completeness, verify who owns program assessment, cross-school delivery, "
-                                    "and student support. A responsibility absent from this chart may be assigned elsewhere.")
+                                    f"and {len(chart.school)} department-chair roles.\n\n"
+                                    + "\n".join(f"{name} lists {roles}." for name, roles in peers))
                 result["table"] = {"columns": ["Official university page", "Examples of published roles"],
                                    "rows": peers, "total": len(peers)}
         if staffing:
@@ -1552,6 +1580,8 @@ class VoicePi:
                     timeout = 12 if pdf and arxiv_required and books else 28 if pdf else 48
                     proposed = object_result(self.hermes.ask(teaching.PLAN_POLICY, prompt, timeout=timeout, stop=scope.stop))
                     lessons = teaching.checked_lessons(proposed, source_figures_only=arxiv_required)
+                    if arxiv_required and lessons:
+                        books = teaching.with_reading_labs(books, proposed)
                 except (BackendError, InvalidModelOutput):
                     if scope.stop.is_set():
                         raise Interrupted("Request was stopped")
@@ -1568,12 +1598,8 @@ class VoicePi:
             elif not lessons:
                 text = teaching.catalog_outline(course, books, as_syllabus=pdf and intent == "syllabus")
                 label = "draft syllabus" if pdf and intent == "syllabus" else "course outline"
-                result = answer(f"I created a course outline for {course.label} from the available catalog record. "
-                                "It includes topic units, exercises, and proposed assessments. "
-                                "The detailed worked examples are pending.", course.pages())
-                if pdf:
-                    result["answer"] = (f"I created a PDF {label} for {course.label} from the catalog. "
-                                        "It includes a teaching schedule, exercises, and proposed assessments.")
+                result = answer(f"I created a {'PDF ' if pdf else ''}outline for {course.label} from the catalog. "
+                                "The lesson plan, exercises, and assessments are pending.", course.pages())
             elif intent == "slides":
                 requested = (set(tokens(question)) - STOP - set(tokens(course.label))
                              - {"teaching", "materials", "sample", "lesson", "subject", "topic", "powerpoint",
@@ -1608,14 +1634,18 @@ class VoicePi:
                 turn.teaching_source = {"label": label, "text": text, "readings": books, "arxiv_required": arxiv_required,
                                         "artifact": artifact}
             if arxiv_required:
-                enough_readings = len(books) >= 2
+                lab_count = sum(bool(book.get("lab_task")) for book in books)
+                enough_readings = len(books) >= 2 and lab_count == len(books)
                 result["reference_requirement_met"] = enough_readings
                 if enough_readings and not converting:
-                    result["answer"] += f" I searched arXiv and incorporated {len(books)} recent preprints into the reading exercises."
+                    result["answer"] += f" I assigned {lab_count} recent arXiv preprints to reading exercises."
                 elif not enough_readings:
                     result["status"] = "blocked"
                     if not scope.allow_web:
                         result["answer"] += " Web access is off, so arXiv references are still pending."
+                    elif len(books) >= 2:
+                        result["answer"] += (f" I found {len(books)} recent arXiv preprints and drafted "
+                                             f"{lab_count} source-linked assignments. The remaining assignments are pending.")
                     elif books:
                         result["answer"] += " I could verify only one recent arXiv preprint for this draft."
                     else:
@@ -1640,7 +1670,7 @@ class VoicePi:
     def _named_documents(self, turn, stage):
         question, scope = turn.question, turn.scope
         if (scope.collection and not re.search(r"\bmy\b", question, re.I) or WEB.search(question)
-                or requests_gmail(question) or ARCHIVE_SOURCE.search(archive_terms(question))):
+                or requests_gmail(question) or ARCHIVE_SOURCE.search(question)):
             return None
         action, titles = document_titles(question)
         if not action:
@@ -1728,7 +1758,7 @@ class VoicePi:
 
     def _answer_recent_read(self, turn, stage):
         question, scope = turn.question, turn.scope
-        if (scope.collection or WEB.search(turn.continued_question or question) or requests_gmail(question) or ARCHIVE_SOURCE.search(archive_terms(question))
+        if (scope.collection or WEB.search(turn.continued_question or question) or requests_gmail(question) or ARCHIVE_SOURCE.search(question)
                 or not re.match(r"(?:what|which|who|when|where|why|how|is|are|can|could|should|do|does|did)\b", question, re.I)):
             return None
         with self.lock:
@@ -1931,7 +1961,7 @@ class VoicePi:
         abstract = re.search(r"\babstract\b", question, re.I) and not re.search(r"\bgraphical abstract\b", question, re.I)
         open_deck = re.search(r"^(?:please )?(?:open|show|view)\b.+\b(?:powerpoint|presentation|slides|slide deck|pptx)\b", question, re.I)
         all_rows = re.search(r"\b(?:show|open|display|give)\b.*\b(?:table|csv)\b.*\b(?:results|rows)\b", question, re.I)
-        dataset_size = re.search(r"\b(?:how (?:big|large)|size)\b.*\b(?:dataset|data set|hdf5)\b", question, re.I)
+        dataset_size = DATASET_SIZE.search(question)
         references = BIBLIOGRAPHY_REQUEST.search(question)
         infographic_request = INFOGRAPHIC_REQUEST.search(question)
         infographic_read = INFOGRAPHIC_READ.search(question)
@@ -2045,6 +2075,10 @@ class VoicePi:
                     return self._uploaded_archive_inventory(turn, stage, identity, name, digest, archive, members, bool(unpack))
                 if dataset_size:
                     return self._uploaded_dataset_size(scope, name, digest, entries, question)
+                if (len(local_source.question_parts(question)) > 1 and not any(
+                    (compare, abstract, open_deck, all_rows, references, infographic_request, python_request)
+                )):
+                    return None
                 if open_deck and not selected:
                     selected = [item for item in entries if Path(item["name"]).suffix.casefold() in {".pptx", ".ppt", ".odp"}]
                 if all_rows and not selected:
@@ -2339,23 +2373,10 @@ class VoicePi:
         return result
 
     def _uploaded_dataset_size(self, scope, name, digest, entries, question):
-        data = [entry for entry in entries if Path(entry["name"]).suffix.casefold() in {".h5", ".hdf5", ".parquet", ".npz", ".npy"}]
-        cmapss = re.compile(r"\bc\s*[- ]?maps{0,2}\b", re.I)
-        ncmapss = re.compile(r"\bn\s*[- ]?c\s*[- ]?maps{0,2}\b", re.I)
-        if ncmapss.search(question):
-            data = [entry for entry in data if ncmapss.search(entry["name"])]
-        elif cmapss.search(question):
-            other_family = any(ncmapss.search(entry["name"]) for entry in data)
-            data = [entry for entry in data if cmapss.search(entry["name"]) and not ncmapss.search(entry["name"])]
-            if not data:
-                result = Answers._empty("local", "The selected ZIP has no raw C-MAPSS dataset file to measure.")
-                if other_family:
-                    result["answer"] += " Its directory includes a separate N-CMAPSS dataset file."
-                result["evidence"] = [self._observed_citation(scope, name, "ZIP member directory",
-                                      "\n".join(entry["name"] for entry in entries), digest)]
-                return result
+        data, subject = dataset_members(question, entries)
         if not data:
-            result = Answers._empty("local", f"I found only supporting material for the dataset in {name}. The raw dataset size is unavailable in this ZIP.")
+            detail = f" matching {subject!r}" if subject else ""
+            result = Answers._empty("unknown", f"I couldn’t identify a dataset file{detail} in {name}.")
             result["evidence"] = [self._observed_citation(scope, name, "ZIP member directory",
                                   "\n".join(entry["name"] for entry in entries), digest)]
             return result
@@ -3221,8 +3242,8 @@ class VoicePi:
     def _inspect_saved_archive(self, turn, stage):
         if turn.scope.collection or WEB.search(turn.question) or requested_zip(turn.question) or requests_gmail(turn.question):
             return None
-        question = archive_terms(turn.continued_question or turn.question)
-        size = re.search(r"\b(?:how (?:big|large)|file size|how many bytes|size of)\b", question, re.I)
+        question = turn.continued_question or turn.question
+        size = DATASET_SIZE.search(question)
         abstract = re.search(r"\babstract\b", question, re.I)
         findings = re.search(r"\b(?:findings|conclusions?)\b", question, re.I)
         listing = (re.search(r"\b(?:list|show|which|what)\b.+\b(?:files|members|contents)\b", question, re.I)
@@ -3232,9 +3253,7 @@ class VoicePi:
         explicit = ARCHIVE_SOURCE.search(question)
         with self.lock:
             current = self.open_archives.get(turn.conversation)
-        if size and re.search(r"\bensembl\b", question, re.I) and current:
-            return Answers._empty("clarification", "Did you mean the N-CMAPSS dataset in the saved archive, or an Ensembl dataset?")
-        followup = (size and re.search(r"\b(?:the|this|that|our) dataset\b", question, re.I)
+        followup = (size and current
                     or (abstract or findings) and re.search(r"\b(?:the|our|this|that) (?:final |project )?paper\b", question, re.I))
         if not explicit and not followup and not listing:
             return None
@@ -3250,9 +3269,12 @@ class VoicePi:
         if listing and not any((size, abstract, findings)):
             return self._list_saved_members(turn, receipt, directory)
         if size:
-            if not re.search(r"\b(?:dataset|hdf5|n-cmapss)\b", question, re.I):
-                return None
-            candidates = [entry for entry in members if Path(entry["name"]).suffix.lower() in {".h5", ".hdf5"}]
+            candidates, subject = dataset_members(question, members)
+            if not candidates:
+                if not explicit and subject:
+                    return None
+                detail = f" matching {subject!r}" if subject else ""
+                return Answers._empty("unknown", f"I couldn’t identify a dataset file{detail} in {receipt['filename']}.")
         else:
             candidates = [entry for entry in members if Path(entry["name"]).suffix.lower() == ".pdf"]
             final = [entry for entry in candidates if re.search(r"\bfinal\b", Path(entry["name"]).stem.replace("_", " "), re.I)]
@@ -3265,13 +3287,11 @@ class VoicePi:
             return Answers._empty("blocked", "The extracted file is missing or its size has changed on the Pi.")
         stage("reading_saved_archive")
         if size:
-            record = dataset_record(path, entry, receipt["filename"], receipt["url"])
-            if not record:
-                return Answers._empty("unknown", "The extracted file does not have the expected HDF5 signature.")
             count = entry["bytes"]
             result = Answers._empty("answered", f"The extracted {path.name} is {count / 10**9:.2f} GB ({count / 1024**3:.2f} GiB), or {count:,} bytes on disk.")
-            result["evidence"] = [self._observed_citation(turn.scope, record["source"], record["locator"],
-                                  record["text"].splitlines()[0], record["digest"], member=entry["name"], url=receipt["url"])]
+            result["evidence"] = [self._observed_citation(
+                turn.scope, receipt["filename"], "extraction manifest and local file size",
+                f"{entry['name']} · {count} bytes", receipt["sha256"], member=entry["name"], url=receipt["url"])]
             return result
         if entry["bytes"] > 12 * 1024 * 1024:
             return Answers._empty("blocked", "The extracted paper exceeds the local reading limit.")
@@ -3324,7 +3344,7 @@ class VoicePi:
         return result
 
     def _archive_research_followup(self, turn, identity, stage):
-        question = archive_terms(turn.continued_question or turn.question)
+        question = turn.continued_question or turn.question
         if turn.scope.collection or requested_zip(question) or requests_gmail(question):
             return None
         with self.lock:
@@ -3362,7 +3382,7 @@ class VoicePi:
                     return self._open_presentation(turn, identity, deck[1], stage, archive=(directory, receipt, matches))
                 return None
             if chart:
-                desired = re.sub(r"\b(?:le)?loeo\b", "loeo", chart[1], flags=re.I).strip()
+                desired = chart[1].strip()
                 matches = match_member(members, desired, {".csv"})
                 if len(matches) != 1:
                     return Answers._empty("clarification", "Which CSV in the saved ZIP should I chart? Give me its filename.")
@@ -3372,8 +3392,7 @@ class VoicePi:
                 groups = table.groups("RMSE")
                 if not groups:
                     return Answers._empty("clarification", "Which numeric measure and grouping should I chart from this CSV?")
-                html = infographic("Leave-one-engine-out results" if "Heldout_Unit" in table.fields else "Results by model",
-                                   table, entry["name"], entry["sha256"])
+                html = infographic(Path(entry["name"]).stem.replace("_", " "), table, entry["name"], entry["sha256"])
                 artifact = self._store_artifact(turn.scope, "Results infographic.html", html.encode(), generated=True)
                 result = Answers._empty("answered", f"I created a downloadable infographic from {len(table.rows)} CSV rows across {len(groups)} model-condition groups.")
                 result["artifacts"] = [artifact]
@@ -3405,7 +3424,7 @@ class VoicePi:
         pending, turn.pending_review = turn.pending_review, None
         if REPEAT_REQUEST.fullmatch(turn.question):
             turn.pending_review = pending
-            return Answers._empty("local", "Go ahead. I’m listening.")
+            return Answers._empty("local", "")
         requested = reviewer_request(turn.question)
         if requested is None and pending is not None:
             requested = refine_review_request(pending, turn.question)
@@ -3450,9 +3469,8 @@ class VoicePi:
         except (InputError, OSError, ValueError, KeyError, TypeError) as exc:
             return Answers._empty("blocked", f"I couldn’t finish collecting the reviewer sources. {response_error(exc)}")
         covered = [topic for topic, items in gathered.items() if items]
-        worked = [topic for topic in covered if topic in TOPICS]
         result = Answers._empty("answered", f"I created the study reviewer and saved {len(file_manifest) - 1} course files. "
-                                f"It covers {len(covered)} requested topics with source links and has worked derivations for {len(worked)}.")
+                                f"It covers {len(covered)} requested topics with source links and reading pointers.")
         if any(faults.values()) or len(covered) < len(requested.topics):
             result["answer"] += " The reviewer marks any sources I couldn’t verify."
         if reused_pin:
@@ -3462,7 +3480,7 @@ class VoicePi:
             guide_info = {**guide_info, "preview_url": guide_info["url"] + "?preview=1"}
         result["artifacts"] = [guide_info, bundle_info]
         result["study_review"] = {"repository": repository, "commit": index["commit"],
-                                  "topics": covered, "worked_topics": worked, "source_files": len(file_manifest) - 1,
+                                  "topics": covered, "worked_topics": [], "source_files": len(file_manifest) - 1,
                                   "missing_requested_topics": [topic for topic in requested.topics if topic not in covered],
                                   "unavailable_links": sum(len(links) for links in faults.values())}
         if reused_pin:
@@ -3486,21 +3504,28 @@ class VoicePi:
             return None
         with self.lock:
             study = self.open_studies.get(turn.conversation)
-        if visual and not (named or all_topics):
-            return None
         if not study:
+            if visual and not (named or all_topics):
+                return None
             return Answers._empty("clarification", "Create the course reviewer in this conversation so I can use its topic list and verified source files.")
         try:
             bundle = study["bundle"]
             path = self.artifact(bundle["id"], bundle["name"])
             if visual:
-                selected = [topic for topic in study["topics"] if topic in DIAGRAMS and (all_topics or topic in named)]
+                selected = [topic for topic in study["topics"] if all_topics or topic in named
+                            or normalized(topic) in normalized(question)]
                 if not selected:
-                    return Answers._empty("clarification", "Which supported topic from the reviewer should I diagram?")
+                    return None
                 stage("building_reviewer")
-                artifact = self._store_artifact(turn.scope, "Study diagrams.html", render_diagrams(selected, study["catalog"]).encode(),
-                                                generated=True)
-                result = Answers._empty("answered", f"I created and opened {len(selected)} study diagrams from the reviewer’s topic list.")
+                raw = checked_read(path)
+                if sha(raw) != bundle["sha256"]:
+                    raise InputError("The reviewer source bundle changed.")
+                with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                    files = json.loads(archive.read("sources.json"))["files"]
+                artifact = self._store_artifact(
+                    turn.scope, "Study diagrams.html", render_diagrams(selected, study["catalog"], files).encode(),
+                    generated=True)
+                result = Answers._empty("answered", f"I mapped {len(selected)} study topics to their verified course sources.")
                 result["study_diagrams"] = selected
                 record = supplied_record("", study["repository"], f"Verified course catalog at {study['commit']}. "
                                          f"Selected topics: {', '.join(selected)}.",
@@ -3515,9 +3540,11 @@ class VoicePi:
                                                          turn.scope.allow_web, turn.scope.stop, stage)
                 artifact = self._store_artifact(turn.scope, "Autoencoder results.html", render_experiment(item, dataset, metrics).encode(),
                                                 generated=True)
-                result = Answers._empty("answered", "I ran the notebook’s autoencoder on the Pi CPU for two epochs, with 512 MNIST training images "
-                                        f"and 128 held-out images. Held-out mean squared error was {metrics['before']:.4f} before training "
-                                        f"and {metrics['after']:.4f} afterward. The report shows six reconstructions.")
+                result = Answers._empty("answered",
+                                        f"I ran the notebook’s autoencoder on the Pi CPU for {metrics['epochs']} epochs "
+                                        f"with {metrics['train']} MNIST training images and {metrics['test']} held-out images. "
+                                        f"Held-out mean squared error was {metrics['before']:.4f} before training "
+                                        f"and {metrics['after']:.4f} afterward. The report shows {len(metrics['examples'])} reconstructions.")
                 result["study_experiment"] = {**{k:v for k,v in metrics.items() if k != "examples"}, "reconstructions":len(metrics["examples"]),
                                               "notebook":item["url"], "notebook_sha256":item["sha256"], "dataset":dataset}
                 source = supplied_record("", item["path"], "Executed notebook definitions Encoder, Decoder, and Autoencoder.",
@@ -3881,6 +3908,205 @@ class VoicePi:
         raw, _ = source_bytes(path, path.name, source)
         return raw
 
+    def _branch_location_reply(self, turn, stage):
+        scope, question = turn.scope, turn.continued_question or turn.question
+        request = retail_expansion.BRANCH_LOCATION_QUERY.fullmatch(question.strip())
+        if not request or not (scope.collection or scope.local_source) or WEB.search(question) or public_lookup.FRESH.search(question):
+            return None
+        stage("reading_document")
+        matches = []
+        for source in self._source_names(scope, suffix=".docx"):
+            try:
+                directory = retail_expansion.network(source, self._source_content(scope, source), scope.stop)
+            except (InputError, OSError, ValueError, zipfile.BadZipFile):
+                continue
+            if area := retail_expansion.branches_in(directory, request["place"], request["retailer"] or ""):
+                matches.append((directory, area))
+        if not matches:
+            return None
+        if len(matches) != 1:
+            return Answers._empty("clarification", "More than one directory covers that area. Which retailer’s branches should I use?")
+        directory, (place, branches) = matches[0]
+        label = "fictional branch directory" if directory["fictional"] else "branch directory"
+        unit = "branch" if len(branches) == 1 else "branches"
+        result = Answers._empty("answered", f"The {label} lists {len(branches)} {unit} in {place}.")
+        quotes = [row["locator"] for row in branches]
+        record = supplied_record(scope.collection, directory["source"], "\n".join(quotes))
+        record.update(locator="Detailed Branch Profiles", digest=directory["sha256"])
+        citation = self._web_citation(scope, record, quotes[0])
+        citation["quotes"] = quotes[:4]
+        result["evidence"] = [citation]
+        if request["action"].lower() not in {"how many", "count"}:
+            result["table"] = {"columns": ["Branch", "Store code", "City", "Region"], "total": len(branches),
+                               "rows": [[row["name"], row["code"], row.get("city", ""), row["region"]] for row in branches]}
+        return result
+
+    def _store_sales_reply(self, turn, stage):
+        scope, question = turn.scope, turn.continued_question or turn.question
+        request = retail.EARNINGS_QUERY.fullmatch(question.strip())
+        if not request or not (scope.collection or scope.local_source):
+            return None
+        stage("reading_document")
+        gross_profit = (request["metric"] or "").casefold() == "gross profit"
+        needed = {"sold_30d", "price", "cost"} if gross_profit else {"sold_30d", "price"}
+        stores = []
+        for source in self._source_names(scope, suffix=".xlsx"):
+            try:
+                book, rows = retail.inventory(source, self._source_content(scope, source), scope.stop, operations=True)
+            except (InputError, OSError, ValueError, zipfile.BadZipFile):
+                continue
+            if not book["store"] or not needed <= {column["field"] for column in book["schema"]}:
+                continue
+            amount, missing = retail.sales_estimate(rows, gross_profit=gross_profit)
+            if missing < len(rows):
+                stores.append((amount, missing, book, rows))
+        if len(stores) < 2:
+            return None
+        codes = {book["store"]["code"] for _, _, book, _ in stores}
+        dates = {book["date"] for _, _, book, _ in stores}
+        if len(codes) != len(stores) or len(dates) != 1 or not next(iter(dates)):
+            return Answers._empty("clarification", "Which store reports should I compare? A fair comparison needs one report per store for the same period.")
+        stores.sort(key=lambda entry: entry[0], reverse=True)
+        best, _, leader, _ = stores[0]
+        metric = "gross profit" if gross_profit else "sales revenue"
+        formula = "units sold × (selling price minus unit cost)" if gross_profit else "units sold × listed selling price"
+        if stores[1][0] == best:
+            message = f"The highest estimated 30-day {metric} is tied at ₱{best:,.2f}."
+        else:
+            message = f"{leader['retailer']} has the highest estimated 30-day {metric} among rows with figures, at ₱{best:,.2f}."
+        message += f" I used {formula} for the workbook stores as of {leader['date']}."
+        if any(missing for _, missing, _, _ in stores):
+            message += " Missing inputs leave the store totals incomplete."
+        if gross_profit is False:
+            message += " Net earnings require actual sales and expense records."
+        result = Answers._empty("answered", message)
+        evidence, table = [], []
+        for amount, missing, book, rows in stores:
+            store = book["store"]
+            sheet, code = book["sheet"], store["code"]
+            columns = ", ".join(f"{column['header']} ({column['column']})"
+                                for column in book["schema"] if column["field"] in needed)
+            location = f"{store['locator']} · {sheet} rows {rows[0]['row']}–{rows[-1]['row']}"
+            detail = f"{code}. Subtotal ₱{amount:,.2f} from {columns}. Rows with missing inputs: {missing}."
+            record = supplied_record(scope.collection, book["source"], detail, kind="computed")
+            record.update(locator=location, digest=book["sha256"])
+            evidence.append(self._web_citation(scope, record, detail))
+            table.append([book["retailer"], code, f"₱{amount:,.2f}", missing])
+        result.update(evidence=evidence, table={"columns": ["Workbook store", "Store code", f"Estimated {metric}", "Rows missing inputs"],
+                                                "rows": table, "total": len(table)})
+        return result
+
+    def _purchase_order_reply(self, turn, stage):
+        scope, question = turn.scope, turn.continued_question or turn.question
+        if not (scope.collection or scope.local_source) or WEB.search(question):
+            return None
+        order_ids = set(PURCHASE_ORDER.findall(question))
+        if (len(order_ids) != 1 or not re.match(r"^(?:please\s+)?(?:which|who|what|when|how many|show|list)\b", question, re.I)
+                or re.search(r"\b(?:compare|create|change|update|publish|download)\b", question, re.I)):
+            return None
+        stage("reading_document")
+        matches = []
+        for source in self._source_names(scope, suffix=".xlsx"):
+            try:
+                raw = self._source_content(scope, source)
+                found = purchase_order(raw, next(iter(order_ids)), scope.stop)
+            except (InputError, OSError, ValueError, zipfile.BadZipFile):
+                continue
+            if scope.stop.is_set():
+                raise Interrupted("Purchase-order lookup stopped")
+            for sheet, lines in found.get("sheets", {}).items():
+                matches.append((source, sha(raw), sheet, lines, found["suppliers"]))
+        if not matches:
+            return None
+        if len(matches) != 1:
+            return Answers._empty("clarification", "That order number appears in multiple tables. Which vendor or workbook should I use?")
+        source, digest, sheet, lines, suppliers = matches[0]
+        evidence, rows, seen_suppliers = [], [], set()
+
+        def cite(locator, cells):
+            quotes = [f"{cell.ref}={cell.value}" for cell in cells]
+            record = supplied_record(scope.collection, source, "\n".join(quotes))
+            record.update(locator=locator, digest=digest)
+            citation = self._web_citation(scope, record, quotes[0])
+            citation["quotes"] = quotes
+            evidence.append(citation)
+
+        def value(row, field):
+            cell = row.get(field)
+            return cell.value.strip() if cell else ""
+
+        for number, line in lines:
+            cite(f"{sheet} row {number}", list(line.values()))
+            supplier_id = value(line, "supplier")
+            supplier = value(line, "supplier_name")
+            if not supplier and supplier_id and (master := suppliers.get("".join(heading(supplier_id).split()))):
+                supplier_sheet, id_cell, name_cell = master
+                supplier = name_cell.value
+                if (supplier_sheet, id_cell.ref) not in seen_suppliers:
+                    cite(f"{supplier_sheet}!{id_cell.ref}:{name_cell.ref}", (id_cell, name_cell))
+                    seen_suppliers.add((supplier_sheet, id_cell.ref))
+            rows.append([value(line, "product") or value(line, "sku"), value(line, "sku"),
+                         value(line, "quantity"), supplier or supplier_id, value(line, "status"), value(line, "received")])
+
+        order = value(lines[0][1], "order")
+        names = ", ".join(dict.fromkeys(row[3] for row in rows if row[3]))
+        if len(rows) == 1 and rows[0][0]:
+            product, sku, quantity, _, status, received = rows[0]
+            detail = f"{quantity} units of {product}" if quantity else product
+            answer = f"{order} covered {detail}" + (f" (SKU {sku})." if sku and sku != product else ".")
+            if status:
+                answer += f" The delivery row shows {status.lower()}." if not received else f" The delivery row shows {status.lower()} on {received}."
+        else:
+            answer = f"The table shows {len(rows)} order lines for {order}."
+        answer += f" The supplier listed is {names}." if names else " The order lacks a verifiable supplier."
+        result = Answers._empty("answered", answer)
+        result.update(evidence=evidence[:12], table={"columns": ["Item", "SKU", "Quantity ordered", "Supplier", "Status", "Actual delivery"],
+                                                   "rows": rows, "total": len(rows)})
+        return result
+
+    def _selected_fact_reply(self, turn, stage):
+        scope, question = turn.scope, turn.continued_question or turn.question
+        if (not scope.collection or WEB.search(question) or public_lookup.FRESH.search(question)
+                or not re.match(r"^(?:please\s+)?(?:who|what|where|when|which|how (?:many|much))\b", question, re.I)
+                or re.search(r"\b(?:compare|explain|infer|generate|build|summari[sz]e|download)\b", question, re.I)):
+            return None
+        question = re.sub(r"(?<=[.!?])\s+(?:please\s+)?(?:cite|include (?:a|the) (?:citation|source|page|location))"
+                          r"\b[^.!?]*[.!?]*$", "", question, flags=re.I)
+        if question.count("?") > 1:
+            return None
+        if not (bm25_identifier(question) or local_source.DEFINITION_QUERY.search(question)
+                or re.search(r"\b(?:who|prerequisites?)\b", question, re.I)):
+            return None
+        stage("retrieving_bm25")
+        claims, evidence = [], {}
+        for fact in local_source.fact_queries(question):
+            records = self.library.bm25(scope.collection, fact, limit=12)
+            matches = {}
+            for record in records:
+                workbook = local_source.workbook_value([record], fact)
+                match = (workbook or local_source.labelled_record_value([record], fact)
+                         or local_source.definition_value([record], fact)
+                         or local_source.pdf_fact([record], fact))
+                if not match:
+                    continue
+                record, detail, quotes = match
+                if workbook:
+                    cell = quotes[-1].split("=", 1)[0]
+                    sheet = record["locator"].rsplit(" rows ", 1)[0]
+                    record = {**record, "locator": f"{sheet}!{cell}"}
+                matches.setdefault((record["source"], detail), (record, quotes))
+            if len(matches) != 1:
+                return None
+            (_, detail), (record, quotes) = next(iter(matches.items()))
+            citation = self._web_citation(scope, {**record, "collection": scope.collection}, quotes[0])
+            key = citation["evidence_id"]
+            citation["quotes"] = list(dict.fromkeys([*evidence.get(key, {}).get("quotes", ()), *quotes]))
+            evidence[key] = citation
+            claims.append({"text": detail, "role": "document", "sources": [key]})
+        result = Answers._empty("answered", " ".join(claim["text"] for claim in claims))
+        result.update(claims=claims, evidence=list(evidence.values()))
+        return result
+
     def _local_bm25_reply(self, turn, stage):
         scope, question = turn.scope, turn.question
         if not scope.local_source or not re.search(r"\bBM25\b", question, re.I):
@@ -4189,12 +4415,12 @@ class VoicePi:
         remaining = [item for item in report["unmatched"] if item["status"] == "Unmatched"]
         opportunities = Counter(item["product"].get("category", "Uncategorized") for item in remaining)
         island_text = ", ".join(f"{name} {count}" for name, count in islands.most_common())
-        busiest = region_counts.most_common(1)[0][0]
+        biggest_region, region_count = region_counts.most_common(1)[0]
         hours = sum(row["hours"] == 24 for row in profiles)
         centers = len({row["distribution_center"] for row in profiles if row.get("distribution_center")})
         message = (f"I built an expansion dashboard using {len(profiles)} {'fictional ' if network['fictional'] else ''}branch profiles. "
                    f"The directory lists {island_text}, with {hours} stores open 24 hours and {centers} assigned distribution centres. "
-                   f"Use {busiest} as a footprint comparison point, then collect local demand, traffic, sales, rent, competition, and transport data before ranking sites. ")
+                   f"{biggest_region} has the most profiles in the directory ({region_count}). ")
         if reused:
             message += "I reused the prior inventory comparison after verifying both workbook fingerprints. "
         if opportunities:
@@ -4208,7 +4434,7 @@ class VoicePi:
         return message, evidence
 
     def _compound_document_records(self, scope, question, records):
-        if (not scope.collection or scope.reference_only or len(tokens(question)) < 35 or
+        if (not scope.collection or scope.reference_only or
                 re.search(r"\b(?:download|export|create|generate|publish|commit|upload|execute|run)\b", question, re.I)):
             return records
         clauses = re.split(
@@ -4216,7 +4442,8 @@ class VoicePi:
             r"(?:what|which|how|why|when|where|explain|summari[sz]e|describe|compare|list|trace)\b))",
             question, flags=re.I,
         )
-        parts = [part for part in clauses if len(set(tokens(part)) - STOP) >= 4]
+        parts = [part for clause in clauses for part in local_source.question_parts(clause)
+                 if len(set(tokens(part)) - STOP) >= 2]
         if len(parts) < 2:
             return records
         gathered = {(item["collection"], item["id"]): item for item in records}
@@ -4455,10 +4682,6 @@ class VoicePi:
             if named:
                 page = self.pdf.page(*named, 1)
             raw = self.pdf.file(page)
-            simple = named or re.fullmatch(r"(?:give (?:me )?(?:a |the )?summary of |summari[sz]e |recap )"
-                                           r"(?:(?:the |this |that )?(?:open |entire |whole |full )?(?:document|pdf|paper)|it)[.?!]*", question, re.I)
-            if simple and not outline and (cached := self._verified_overview(page)):
-                return cached
             passages = extract(page.title + ".pdf", raw, pdf_layout=False)
         except (OSError, ValueError, RuntimeError) as exc:
             return Answers._empty("blocked", "I couldn’t read the requested PDF for a summary. " + response_error(exc))
@@ -4539,21 +4762,6 @@ class VoicePi:
                 yield json.loads(line)
             except (UnicodeError, ValueError):
                 continue
-
-    def _verified_overview(self, page):
-        source = page.title + ".pdf"
-        for row in self._recent_receipts():
-            coverage = row.get("coverage", {})
-            evidence = row.get("evidence", [])
-            if (row.get("status") == "answered" and row.get("answer") and coverage.get("method") != "extractive"
-                    and coverage.get("format") != "outline"
-                    and coverage.get("document") == page.title and coverage.get("pages") == page.count
-                    and len({item.get("locator") for item in evidence}) >= (3 if page.count >= 8 else 1)
-                    and all(item.get("digest") == page.digest and item.get("source") == source and item.get("quotes") for item in evidence)):
-                result = Answers._empty("answered", row["answer"])
-                result.update(coverage={**coverage, "method": "verified_cache"}, evidence=evidence, claims=row.get("claims", []))
-                return result
-        return None
 
     def _extractive_overview(self, scope, pages, minimum):
         evidence = []
@@ -5670,7 +5878,7 @@ class VoicePi:
         terms = teaching.reading_terms(question) - STOP - {"paper", "network", "networks", "research", "arxiv",
                                                             "which", "assigned", "lab", "assignment", "pdf"}
         ranked = [(len(terms & teaching.reading_terms(reading.get("topic", ""))), index, reading)
-                  for index, reading in enumerate(draft.get("readings", []), 1) if reading.get("topic")]
+                  for index, reading in enumerate(draft.get("readings", []), 1) if reading.get("lab_task")]
         score = max((item[0] for item in ranked), default=0)
         best = [item for item in ranked if item[0] == score] if score else []
         prefix = ""
@@ -5698,11 +5906,11 @@ class VoicePi:
             except (InputError, OSError, PyPdfError):
                 pass
         result = Answers._empty("answered", prefix + f"The assigned paper is {reading['title']} by {reading['authors']}. "
-                                f"The assignment appears on {locator}. {teaching.reading_task(reading)}")
+                                f"The assignment appears in {locator}. {reading['lab_task']}")
         record = supplied_record("", artifact.get("name", "Syllabus draft"), draft["text"])
         record.update(locator=locator, digest=artifact.get("sha256") or record["digest"])
         citation = self._web_citation(turn.scope, record, reading["title"])
-        citation["quotes"].append(teaching.reading_task(reading))
+        citation["quotes"].append(reading["lab_task"])
         result["evidence"] = [citation]
         result["links"] = [*links, {"title": "Open the assigned arXiv preprint", "url": reading["url"]}]
         if artifact:
@@ -6715,7 +6923,7 @@ class VoicePi:
             open_page = self.open_pdfs.get(turn.conversation)
             archive = self.open_archives.get(turn.conversation)
         archive = archive or saved_archive(self.archives, question)
-        from_archive = bool(archive and ARCHIVE_SOURCE.search(archive_terms(question)))
+        from_archive = bool(archive and ARCHIVE_SOURCE.search(question))
         if from_archive:
             turn.archive_focus = archive
         selected = [] if from_archive else self.references.discover(question)

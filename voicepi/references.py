@@ -16,13 +16,40 @@ ANALYSIS = re.compile(r"\b(?:compare|contrast|different|summarize|summary|analy[
 WEB = re.compile(r"\b(?:web|online|internet|website|external sources?)\b|https://", re.I)
 SUMMARY = re.compile(r"\b(?:summari[sz]e|summary|overview|recap|resumen)\b", re.I)
 ACTIVE_DOCUMENT = re.compile(r"\b(?:this|the|open|current|that) (?:entire |whole |full |current |open )?(?:pdf|document|file|paper)\b", re.I)
-ARCHIVE_SOURCE = re.compile(r"\b(?:extracted|saved archive|pivoxtest|loeo|n[- ]?cmapss)\b", re.I)
+ARCHIVE_SOURCE = re.compile(r"\b(?:extracted|saved (?:archive|zip)|(?:the|this|that) (?:archive|zip))\b", re.I)
+DATASET_SIZE = re.compile(
+    r"\b(?:how (?:big|large)|how many bytes|(?:file )?size)\b[^?!.]*"
+    r"\b(?:data\s*set|hdf5)\b", re.I,
+)
+DATASET_TYPES = {".h5", ".hdf5", ".parquet", ".npz", ".npy"}
 
 
-def archive_terms(question):
-    subject = re.sub(r"\bn[\W_]*c[\W_]*maps{1,2}\b", "N-CMAPSS", question, flags=re.I)
-    return re.sub(r"\b(?:p(?:i|y)?|bi|by)\s?vox(?:ed)?(?:[ -]*test\b|(?=\s+zip\b|\.zip\b))",
-                  "PiVoxTEST", subject, flags=re.I)
+def dataset_members(question, entries):
+    """Identify an explicitly named dataset by its own filename or directory."""
+    match = DATASET_SIZE.search(question)
+    if not match:
+        return [], ""
+    subject = re.split(
+        r"\b(?:in|inside|from)\s+(?:the |this |that )?(?:(?:selected|saved|uploaded) )?(?:zip|archive)\b",
+        question[match.start():], maxsplit=1, flags=re.I,
+    )[0]
+    ignored = {"how", "big", "large", "many", "bytes", "size", "file", "is", "of", "the", "a", "this", "that",
+               "our", "my", "dataset", "data", "set", "hdf5", "raw", "on", "disk", "extracted"}
+    requested = [word for word in tokens(subject) if word not in ignored]
+    candidates = [entry for entry in entries if Path(entry["name"]).suffix.casefold() in DATASET_TYPES]
+    if not requested:
+        return candidates, ""
+
+    key = "".join(requested)
+    matches = []
+    for entry in candidates:
+        path = Path(entry["name"])
+        for component in (*path.parts[:-1], path.stem):
+            words = tokens(component)
+            if any("".join(words[:length]) == key for length in range(1, len(words) + 1)):
+                matches.append(entry)
+                break
+    return matches, " ".join(requested)
 
 
 def local_private_file(name):
@@ -90,7 +117,6 @@ def inventory(folder, limit=150):
 
 
 def saved_archive(root, question):
-    question = archive_terms(question)
     if not ARCHIVE_SOURCE.search(question) or not root.is_dir():
         return None
     wanted = set(tokens(question)) - STOP

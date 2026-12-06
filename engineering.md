@@ -3,7 +3,7 @@
 ## Build identity
 
 - Project date is 2 December 2026, Asia/Manila.
-- The frozen release is **VoicePi5 0.10.61**, bundle `235f88a1dc95bb1d`. The Raspberry Pi 5 service matches the release archive. All 97 Pi tests and the final owner rehearsal passed. [Open VoicePi5 on the laptop](http://127.0.0.1:18797/) · [Frozen release manifest](verification/voicepi5-0.10.61-release.json) · [Active source manifest](verification/deployed-source.json)
+- The active Raspberry Pi 5 build is **VoicePi5 0.10.66**, bundle `b82566b02d4c356f`. The frozen rollback is **0.10.61**, bundle `235f88a1dc95bb1d`. [Open VoicePi5 on the laptop](http://127.0.0.1:18797/) · [Active release verification](verification/voicepi5-0.10.66-deployment.json) · [Frozen release manifest](verification/voicepi5-0.10.61-release.json)
 - Earlier baseline checks include the 0.10.22 terminal attachment checks and the 0.10.21 live Gmail-to-GitHub trial. [Attachment checks](verification/terminal-attachments-01022.json) · [Owner trial](verification/github-menu-workflow-01021.json)
 - The new Raspberry Pi 5 deployment root is `/home/loreenanne/voicepi-me4`. Services run on loopback ports 8797 for VoicePi, 8000 for the benchmark adapter, 8647 for Hermes, and 11437 for the embedding service. VoicePi uses its own Python environment, profile, data, and logs.
 - Upstream Hermes revision is `106dcc65a7eaadd2d320a62f5aa3fdf5d88bd013`. The Pi ran its gateway on Python 3.14.10. The VoicePi app ran on Python 3.13.5. [Hermes source](https://github.com/NousResearch/hermes-agent/tree/106dcc65a7eaadd2d320a62f5aa3fdf5d88bd013)
@@ -1065,3 +1065,9 @@ Both copies have SHA-256 `881647707c144f8ad793377d76f2e50ee0cea86789149596c0b742
 VoicePi5 0.10.61 was frozen at 11:52:28 PHT. The Raspberry Pi 5 Model B Rev 1.1 reported version 0.10.61 on the running service. The listening process’s source path resolves to `/home/loreenanne/voicepi-me4/releases/235f88a1dc95bb1d`. All 70 packaged files match that directory byte for byte, and all 65 entries in the deployed source manifest match the frozen archive. The laptop browser link returned HTTP 200.
 
 The read-only Pi package is `/home/loreenanne/voicepi-me4/frozen/VoicePi5-0.10.61/VoicePi5-0.10.61.zip`. Its SHA-256 is `235f88a1dc95bb1df7d84b05ce5b530e000b0e05b9aa54d670c4b134990ad207`. The Pi keeps the freeze event in `logs/release-freeze.jsonl`. [Open VoicePi5 on the laptop](http://127.0.0.1:18797/) · [Frozen package](releases/VoicePi5-0.10.61.zip) · [Release manifest](verification/voicepi5-0.10.61-release.json)
+
+### 6 December 2026 source-grounding deployment
+
+VoicePi5 0.10.66 removed prewritten instructional material, demo-specific archive routing, bundled peer suggestions, and replay of saved PDF summaries on new requests. Short multipart questions now retrieve evidence for each part from the selected source.
+
+All 104 Pi unit tests and seven live file checks passed. The live check used two ZIPs with identical filenames and member names in the same conversation. The cited file hashes and answers changed with the selected contents. The Pi verified all 70 frozen rollback files. The laptop browser returned HTTP 200 after cleanup. Verification fixtures were removed from Sources, and four older Pi test artifacts and temporary diagnostic files were deleted. [Deployment record](verification/voicepi5-0.10.66-deployment.json)

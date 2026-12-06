@@ -34,6 +34,17 @@ class ExpansionTests(TestCase):
                          ("Northern Mindanao", 16, 6, "Visayas DC"))
         self.assertNotIn("example.invalid", str(network))
         self.assertNotIn("121.0", str(network))
+        prompt = retail_expansion.BRANCH_LOCATION_QUERY.fullmatch("What are the branches is Mindanao?")
+        area, matches = retail_expansion.branches_in(network, prompt["place"])
+        self.assertEqual((area, [item["code"] for item in matches]), ("Mindanao", ["TEST-001"]))
+        self.assertIsNone(retail_expansion.branches_in(network, "Mindanao", "Other Shop"))
+
+    def test_revenue_subtotal_reports_incomplete_rows(self):
+        subtotal, missing = retail.sales_estimate([
+            {"price": 575, "sold_30d": 2}, {"price": None, "sold_30d": 5}, {"price": None, "sold_30d": 0},
+        ])
+        self.assertEqual(f"{subtotal:.2f}", "11.50")
+        self.assertEqual(missing, 1)
 
     def test_expansion_costs_mark_previous_references_stale_on_failure(self):
         event = Event()

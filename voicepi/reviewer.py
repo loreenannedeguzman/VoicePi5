@@ -52,7 +52,7 @@ class ReviewSource:
 
 
 def topic_names(value):
-    choices = [name for name, (pattern, *_) in TOPICS.items() if re.search(pattern, value, re.I)]
+    choices = [name for name, (pattern, _) in TOPICS.items() if re.search(pattern, value, re.I)]
     if "Variational autoencoders" in choices and "Autoencoders" in choices and re.search(r"\bvariational\s+autoencoders?\b", value, re.I):
         choices.remove("Autoencoders")
     return choices
@@ -387,7 +387,8 @@ def bundle_sources(index, gathered):
                     continue
                 name = f"sources/{len(written) + 1:02d}-{item.name}"
                 archive.writestr(name, item.raw)
-                receipt = {"path":name, "url":item.url, "sha256":sha(item.raw), "bytes":len(item.raw), "topics":[]}
+                receipt = {"path":name, "url":item.url, "sha256":sha(item.raw), "bytes":len(item.raw), "topics":[],
+                           "label": item.label, "cues": item.reading_cues}
                 manifest.append(receipt)
                 written[item.url] = receipt
         for topic, items in gathered.items():
@@ -412,14 +413,6 @@ def render_reviewer(repository, index, gathered, faults):
             pieces.append("<p>No matching course file was verified for this topic.</p>")
         if faults[topic]:
             pieces.append("<p>Could not retrieve " + escape(", ".join(faults[topic])) + ".</p>")
-        if topic in TOPICS:
-            _, _, reading, blocks, practice = TOPICS[topic]
-            pieces.append("<h3>Worked derivations</h3>")
-            for heading, formula, derivation in blocks:
-                pieces.append(f"<h4>{escape(heading)}</h4><pre>{escape(formula)}</pre><p>{escape(derivation)}</p>")
-            pieces.append(f'<h3>Exam check</h3><p>{escape(practice)}</p><p><a href="{escape(reading, quote=True)}" target="_blank" rel="noopener">Primary reading for the derivations</a></p>')
-        else:
-            pieces.append("<p>The review for this topic consists of the verified course materials listed above. Worked derivations are unavailable for this topic.</p>")
         pieces.append("</section>")
         sections.extend(pieces)
     toc = "".join(f'<li><a href="#topic-{number}">{escape(topic)}</a></li>' for number, topic in enumerate(gathered, 1))
@@ -432,5 +425,4 @@ section{{border-top:1px solid #bccdc3;margin-top:2rem;padding-top:.4rem}}nav ul{
 h3,h4{{margin-bottom:.35rem}}p{{margin-top:.4rem}}a{{color:#136548;overflow-wrap:anywhere}}
 pre{{white-space:pre-wrap;background:#e0ebe3;border-radius:.45rem;padding:.8rem;font:inherit;overflow-wrap:anywhere}}
 </style></head><body><main><h1>Study reviewer</h1><p>Course catalog <a href="{escape(index['url'], quote=True)}" target="_blank" rel="noopener">{escape(repository)}</a></p>
-<p>Worked derivations are original study explanations. The course entries identify the downloaded lecture PDFs and notebooks. Notebooks were inspected as source.</p>
 <nav aria-label="Topics"><ul>{toc}</ul></nav>{''.join(sections)}</main></body></html>"""

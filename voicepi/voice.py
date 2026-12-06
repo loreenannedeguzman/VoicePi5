@@ -233,6 +233,9 @@ async def bridge(ws, runtime, start, google, types):
         async def submit_turn(question):
             farewell = is_farewell(question)
             job = runtime.start({**prefs, "question": question}, origin="microphone_transcript")
+            if job is None:
+                await ws.send_json({"type": "transcript", "text": ""})
+                return False
             await ws.send_json({"type": "turn", "id": job, "text": question, "farewell": farewell,
                                 "origin": "microphone_transcript"})
             return farewell

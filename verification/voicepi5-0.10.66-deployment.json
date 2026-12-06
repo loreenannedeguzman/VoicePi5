@@ -1,0 +1,234 @@
+{
+  "version": "0.10.66",
+  "release": "b82566b02d4c356f",
+  "installed_at": "2026-12-06T10:20:09+08:00",
+  "archive": {
+    "name": "VoicePi5-0.10.66.zip",
+    "sha256": "b82566b02d4c356fcda796e7941b90dca38dee4aac6dce932912a953b307a210",
+    "bytes": 467019,
+    "files": 69
+  },
+  "verification": {
+    "pi_unit_tests": 104,
+    "pi_health": true,
+    "gateway": true,
+    "benchmark_health": true,
+    "browser_status": 200,
+    "browser": "http://127.0.0.1:18797/"
+  },
+  "rollback": {
+    "version": "0.10.61",
+    "files_verified": 70,
+    "sha256": "235f88a1dc95bb1df7d84b05ce5b530e000b0e05b9aa54d670c4b134990ad207",
+    "command": "sh ~/voicepi-me4/runtime/switch-voicepi5-0.10.66.sh rollback"
+  },
+  "live_grounding": {
+    "event": "voicepi5-file-grounding-verification",
+    "version": "0.10.66",
+    "observed_at": "2026-12-06T10:20:22+08:00",
+    "checks": [
+      {
+        "test": "locate-existing-folder",
+        "question": "Find the ME4 folder on the Raspberry Pi and list the files.",
+        "expected_scope": "local files only",
+        "job": "NpemCOKaDdu3hRDpetOAWEBGDWi1n-6Z",
+        "stage": "completed",
+        "status": "local",
+        "answer": "I found the local folder /home/loreenanne/me4. It contains 6 files and 0 subfolders.",
+        "evidence": [],
+        "elapsed_ms": 3,
+        "passed": true
+      },
+      {
+        "test": "regional-branch-count",
+        "question": "How many 7-Eleven branches are in Bicol?",
+        "expected_scope": "local files only",
+        "job": "QinGJBdCR7X4p4CqQ9aBkbwbTFPAb0QA",
+        "stage": "completed",
+        "status": "answered",
+        "answer": "The fictional branch directory lists 8 branches in Bicol.",
+        "evidence": [
+          {
+            "source": "7-11_Branch_Directory.docx",
+            "locator": "Detailed Branch Profiles",
+            "archive_member": null,
+            "digest": "3896ed1cf39f253c1411afa9879ecd5a78e3047d81074abb40397ba799209516",
+            "url": null,
+            "quotes": [
+              "013 · 7-Eleven Naga Crossing  [PHM-5988]",
+              "015 · 7-Eleven Sorsogon Hub  [PHS-5276]",
+              "016 · 7-Eleven Daet Central  [PHS-5156]",
+              "022 · 7-Eleven Sorsogon Park  [PHC-2614]"
+            ]
+          }
+        ],
+        "elapsed_ms": 45,
+        "passed": true
+      },
+      {
+        "test": "curriculum-prerequisite",
+        "question": "What is the direct prerequisite for AI 402?",
+        "expected_scope": "local files only",
+        "job": "8aYm1D0vjUY6_t_uiDOGu45Itiz57Bdj",
+        "stage": "completed",
+        "status": "answered",
+        "answer": "AI 402 — Multi-Agent Systems lists prerequisites of AI 306.",
+        "evidence": [
+          {
+            "source": "BS_Applied_Intelligence_Curriculum.pdf",
+            "locator": "page 6",
+            "archive_member": null,
+            "digest": "b90d785b304c665c5de8dfe1e7bd42e578a7cb7229f1880a3b34344f7161a05b",
+            "url": null,
+            "quotes": [
+              "AI 402 Multi-Agent Systems 3 AI 306",
+              "AI 401 Trustworthy and Explainable AI 3 AI 305",
+              "AI 403 Applied Intelligence Elective II 3 AI 308"
+            ]
+          }
+        ],
+        "elapsed_ms": 290,
+        "passed": true
+      },
+      {
+        "test": "changed-archive-size-1",
+        "question": "How big is the Blue Estuary dataset?",
+        "expected_scope": "local files only",
+        "job": "rw5YGqCueAP-vh3oufoytBzKD727KeOf",
+        "stage": "completed",
+        "status": "local",
+        "answer": "observations.parquet is 835 bytes uncompressed (0.00 GB).",
+        "evidence": [
+          {
+            "source": "VoicePi-0.10.66-validation-7ee0a97986.zip",
+            "locator": "ZIP member directory",
+            "archive_member": "data/Blue-Estuary/observations.parquet",
+            "digest": "89f4bff3579c7d73ef77c92891935a8c4e1ed2452e46fe0a7c7de12592301d00",
+            "url": null,
+            "quotes": [
+              "data/Blue-Estuary/observations.parquet · 835 uncompressed bytes"
+            ]
+          }
+        ],
+        "elapsed_ms": 12,
+        "passed": true
+      },
+      {
+        "test": "changed-multi-document-1",
+        "question": "What is the maximum cargo load for permit CL-75210, and which ramp is assigned? Cite both sources.",
+        "expected_scope": "local files only",
+        "job": "KBrGVNJhwFxGn1Jzo5x30yQh6_OQQW50",
+        "stage": "completed",
+        "status": "answered",
+        "answer": "The maximum cargo load for permit CL-75210 is 375 kilograms. The assigned loading ramp for permit CL-75210 is Lantern Pier.",
+        "evidence": [
+          {
+            "source": "VoicePi-0.10.66-validation-7ee0a97986.zip/Cargo permit.pdf",
+            "locator": "page 1",
+            "archive_member": null,
+            "digest": "6806a36f55b0448e476d7820f23d6f8d65779479e434c4945f206211d168b2e5",
+            "url": null,
+            "quotes": [
+              "Under permit CL-75210, the maximum cargo load is 375 kilograms."
+            ]
+          },
+          {
+            "source": "VoicePi-0.10.66-validation-7ee0a97986.zip/Ramp assignments.csv",
+            "locator": "rows 2–2",
+            "archive_member": null,
+            "digest": "31485f69d52122ad8de84a2b1612e4e666b2f0ed71d7ee771fa76a67b8131964",
+            "url": null,
+            "quotes": [
+              "row 2: Permit ID=CL-75210 | Assigned loading ramp=Lantern Pier"
+            ]
+          }
+        ],
+        "elapsed_ms": 4806,
+        "passed": true
+      },
+      {
+        "test": "changed-archive-size-2",
+        "question": "How big is the Blue Estuary dataset?",
+        "expected_scope": "local files only",
+        "job": "ANhdz5poZZ4V_kAcgL5xvUnWvnMFJ6SH",
+        "stage": "completed",
+        "status": "local",
+        "answer": "observations.parquet is 435 bytes uncompressed (0.00 GB).",
+        "evidence": [
+          {
+            "source": "VoicePi-0.10.66-validation-7ee0a97986.zip",
+            "locator": "ZIP member directory",
+            "archive_member": "data/Blue-Estuary/observations.parquet",
+            "digest": "e556749d2e047c27c347b00d41eb605a791a99f57f30399f66ffe6a795e29659",
+            "url": null,
+            "quotes": [
+              "data/Blue-Estuary/observations.parquet · 435 uncompressed bytes"
+            ]
+          }
+        ],
+        "elapsed_ms": 3,
+        "passed": true
+      },
+      {
+        "test": "changed-multi-document-2",
+        "question": "What is the maximum cargo load for permit CL-75210, and which ramp is assigned? Cite both sources.",
+        "expected_scope": "local files only",
+        "job": "q9rPos73f0opdcw2qAzBXGU5hUmRqX7y",
+        "stage": "completed",
+        "status": "answered",
+        "answer": "The maximum cargo load for permit CL-75210 is 679 kilograms. The assigned loading ramp for permit CL-75210 is Compass Pier.",
+        "evidence": [
+          {
+            "source": "VoicePi-0.10.66-validation-7ee0a97986.zip/Cargo permit.pdf",
+            "locator": "page 1",
+            "archive_member": null,
+            "digest": "e22b524e339f9135e9da320fc79146eda768078fa1fab0fa1edcb659c6bbda44",
+            "url": null,
+            "quotes": [
+              "Under permit CL-75210, the maximum cargo load is 679 kilograms."
+            ]
+          },
+          {
+            "source": "VoicePi-0.10.66-validation-7ee0a97986.zip/Ramp assignments.csv",
+            "locator": "rows 2–2",
+            "archive_member": null,
+            "digest": "df42dd6f662aff60ed81b279d907faafa17bdffbb61fa43f1f947df5cf38283a",
+            "url": null,
+            "quotes": [
+              "row 2: Permit ID=CL-75210 | Assigned loading ramp=Compass Pier"
+            ]
+          }
+        ],
+        "elapsed_ms": 5331,
+        "passed": true
+      }
+    ],
+    "fixture_archive_sha256": [
+      "89f4bff3579c7d73ef77c92891935a8c4e1ed2452e46fe0a7c7de12592301d00",
+      "e556749d2e047c27c347b00d41eb605a791a99f57f30399f66ffe6a795e29659"
+    ],
+    "removed_validation_sources": 2
+  },
+  "cleanup": {
+    "files": [
+      {
+        "path": "data/artifacts/F4FJ195uXeDHRdnjqTk9k2eAvFgl0YBl/corrected.md",
+        "sha256": "7995662bc4760bf79d76f182e81388cde3c55b99f5b48fec6a935769e953b114"
+      },
+      {
+        "path": "data/artifacts/j49_Q-ZrNfYFmyC9kVSLFy1kG7VknWDI/corrected.md",
+        "sha256": "28be3a27323023d80cbc4a6ccc9e3ea12ac13fa22ed59f2aa44acf85af4308f2"
+      },
+      {
+        "path": "data/artifacts/DBZKVJBpa68a5g0WQKZlFAj9n0X-XCiM/corrected.md",
+        "sha256": "5682d3d9683882160c52084bc4ce3b34d5f28a4d6c1d54915ec4b71371c0f744"
+      },
+      {
+        "path": "runtime/probe-reviewer-resources.py",
+        "sha256": "588d1ed831206bf09a93f8eb04da38971f28a64aab42e5a0c11ad56dd75417a6"
+      }
+    ],
+    "test_sources": [],
+    "temporary_workspace_files_removed": 120
+  }
+}
