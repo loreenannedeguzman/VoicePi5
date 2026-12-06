@@ -33,14 +33,19 @@ def key():
     return os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
 
 
+def speech_excerpt(transcript: str, *, full=False) -> str:
+    if len(transcript) <= (MAX_HOSTED_READ if full else 1200):
+        return transcript
+    opening = transcript[:1120].rsplit(" ", 1)[0].rstrip(" ,.")
+    return opening + ". The full answer is on screen."
+
+
 async def speak(transcript: str, *, full=False) -> bytes:
     if not key():
         raise BackendError("Gemini voice key is not configured")
     model = os.getenv("VOICEPI_TTS_MODEL", "gemini-3.8-flash-lite-tts")
     voice = os.getenv("VOICEPI_VOICE", "Aoede")
-    if len(transcript) > (MAX_HOSTED_READ if full else 1200):
-        transcript = transcript[:1120].rsplit(" ", 1)[0].rstrip(" ,.")
-        transcript += ". The full answer is on screen."
+    transcript = speech_excerpt(transcript, full=full)
     try:
         return await interaction_speech(transcript, model, voice)
     except (BackendError, ClientError, TimeoutError):

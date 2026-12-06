@@ -194,7 +194,7 @@ class Turn:
     result: dict | None = None
     error: str = ""
     elapsed: float = 0
-    speech: bytes = b""
+    speech: dict[str, tuple[bytes, str]] = field(default_factory=dict)
     music_path: Path | None = None
     pdf_page: PDFPage | None = None
     archive_assets: tuple = ()

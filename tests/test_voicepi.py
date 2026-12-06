@@ -2861,6 +2861,43 @@ class AdapterTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((response.status, await response.read()), (200, b"RIFF-offline"))
             self.assertEqual(say.await_args_list, [call(GREETING), call(FAREWELL)])
 
+    async def test_automatic_and_manual_speech_share_evidence_and_keep_separate_audio(self):
+        upload = self.service.upload("Fixtures.zip", bundle({"count.md": "Starfall handled 4,200 ships in 2023."}))
+        owner = {"X-Conversation": "speech-owner"}
+        accepted = await self.client.post("/api/turn", json={"question": "How many ships did Starfall handle?",
+                                                               "collection": upload["id"], "conversation": "speech-owner"})
+        path = f"/api/jobs/{(await accepted.json())['id']}"
+        for _ in range(100):
+            progress = await self.client.get(path, headers=owner)
+            before = await progress.json()
+            if before["stage"] == "completed":
+                break
+            await asyncio.sleep(.01)
+        self.assertEqual(before["stage"], "completed", before)
+        self.assertTrue(before["result"]["evidence"])
+        words = before["result"]["answer"]
+        with patch("voicepi.app.local_speak", new_callable=AsyncMock, return_value=b"RIFF-fast") as local, \
+             patch("voicepi.app.speak", new_callable=AsyncMock, return_value=b"RIFF-standard") as hosted:
+            for mode, expected, engine in (("?mode=fast", b"RIFF-fast", "local"), ("", b"RIFF-standard", "hosted"),
+                                           ("?mode=fast", b"RIFF-fast", "local")):
+                response = await self.client.get(path + "/speech" + mode, headers=owner)
+                self.assertEqual((response.status, await response.read()), (200, expected))
+                self.assertEqual(response.headers["X-VoicePi-Speech-Engine"], engine)
+            local.assert_awaited_once_with(words, language="")
+            hosted.assert_awaited_once_with(words, full=False)
+        response = await self.client.get(path, headers=owner)
+        self.assertEqual((await response.json())["result"], before["result"])
+
+    async def test_automatic_speech_falls_back_to_hosted_when_local_is_unavailable(self):
+        from voicepi.app import reply_audio
+
+        with patch("voicepi.app.local_speak", new_callable=AsyncMock,
+                   side_effect=BackendError("Local voice unavailable")) as local, \
+             patch("voicepi.app.speak", new_callable=AsyncMock, return_value=b"RIFF-hosted") as hosted:
+            self.assertEqual(await reply_audio("A verified answer.", fast=True), (b"RIFF-hosted", "hosted"))
+            local.assert_awaited_once_with("A verified answer.", language="")
+            hosted.assert_awaited_once_with("A verified answer.", full=False)
+
     async def test_named_local_read_matches_spoken_filename_and_uses_full_audio(self):
         from reportlab.pdfgen import canvas
 

@@ -1,0 +1,26 @@
+{
+  "version": "0.10.72",
+  "release": "2635c1018bb47334",
+  "installed_at": "2026-12-06T13:11:44+08:00",
+  "archive": {
+    "name": "VoicePi5-0.10.72.zip",
+    "sha256": "2635c1018bb473347676c78e691ac849edf4475c5c4ae8e79f745cf5030976d7",
+    "bytes": 472837,
+    "files": 69
+  },
+  "verification": {
+    "pi_unit_tests": 112,
+    "pi_health": true,
+    "benchmark_health": true,
+    "gateway": true,
+    "browser": "http://127.0.0.1:18797/",
+    "browser_status": 200
+  },
+  "rollback": {
+    "version": "0.10.71",
+    "release": "504183f6a4e802ee",
+    "sha256": "504183f6a4e802eedbd5db15894bf7271f5850a88a593d9771c023837ff8ce89",
+    "command": "sh ~/voicepi-me4/runtime/switch-voicepi5-0.10.72.sh rollback"
+  },
+  "voice_latency": "0.10.72-voice-latency/results.json"
+}

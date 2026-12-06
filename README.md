@@ -4,7 +4,7 @@
 
 - **Prepared for** Loreen Anne P. de Guzman.
 - **Document status** Preliminary product report updated 6 December 2026.
-- **Deployed build** VoicePi5 0.10.71, source bundle `504183f6a4e802ee`. [Release package](releases/VoicePi5-0.10.71.zip) · [Deployment record](verification/voicepi5-0.10.71-deployment.json)
+- **Deployed build** VoicePi5 0.10.72, source bundle `2635c1018bb47334`. [Release package](releases/VoicePi5-0.10.72.zip) · [Deployment record](verification/voicepi5-0.10.72-deployment.json)
 - **Frozen release** VoicePi5 0.10.61, source bundle `235f88a1dc95bb1d`.
 - **Project repository** [VoicePi5 on GitHub](https://github.com/loreenannedeguzman/VoicePi5).
 
@@ -14,7 +14,7 @@ The verified installation runs on a Raspberry Pi 5 Model B Rev 1.1. The frozen a
 
 VoicePi5 is a Raspberry Pi 5 assistant that accepts spoken and typed requests in the same conversation. It can locate documents on the Pi, retrieve passages, consult authorized public or connected sources, and produce files or interactive dashboards. It can read a response aloud while the microphone remains available for an interruption or a new request.
 
-The Pi hosts the web service, retrieval indexes, application data and Hermes task gateway. Gemini provides live transcription, task inference for the configured Hermes gateway, and hosted speech synthesis. The owner rehearsal used the laptop microphone and speakers through the browser. [Open VoicePi5](http://127.0.0.1:18797/) · [Deployment guide](DEPLOYMENT_GUIDE.md)
+The Pi hosts the web service, retrieval indexes, application data and Hermes task gateway. Gemini provides live transcription and task inference for the configured Hermes gateway. Automatic playback can synthesize the verified reply locally, and **Read aloud** keeps the hosted voice available. The owner rehearsal used the laptop microphone and speakers through the browser. [Open VoicePi5](http://127.0.0.1:18797/) · [Deployment guide](DEPLOYMENT_GUIDE.md)
 
 | At a glance | Frozen release |
 | --- | --- |
@@ -111,6 +111,17 @@ VoicePi binds each operand to a quoted record or an explicit assumption in the q
 | Earliest sampling restart under the stated assumption | No verified result | **06:38**, from 06:20 plus an 18-minute hold |
 
 The final retest earned **5 full passes and 1 partial pass** across six cases. One new case joined three intake records to give **32 of 200, or 16%**. Another correctly abstained on missing revenue data. A previously rejected percentage calculation returned **36 of 120, or 30%**. The partial answer gave **12.5%** and both site counts but omitted the explicitly requested combined total of **104**. [Prompts and answer key](verification/0.10.71-retest/test-prompts-and-answer-key.md) · [Per-case answers and citations](verification/0.10.71-retest/results.json)
+
+### Voice playback latency on 0.10.72
+
+Two matched browser sessions per build used the same prerecorded English prompts and synthetic microphone. The table covers six spoken answers per build. The speech endpoint measurement begins after the user’s answer has passed verification and the browser requests audio. [Timing and citation evidence](verification/0.10.72-voice-latency/results.json)
+
+| Median elapsed time | 0.10.71 hosted playback | 0.10.72 local-first playback |
+| --- | ---: | ---: |
+| Speech request to audio response | 4.20 s | 0.36 s |
+| Input start to browser playback | 25.09 s | 17.02 s |
+
+All six 0.10.72 answers retained the expected facts and citations. A new question interrupted playback in both sessions, and “Stop reading” left the microphone listening. One turn still took **40.25 s** to reach playback after waiting for provider capacity. These runs cover the browser audio path with a virtual input and provide a measured sample of end-to-end latency.
 
 ## 6. Actual demonstrations
 
@@ -214,5 +225,6 @@ The retrieval-only run completed in **66 s** including ingestion, the adapter qu
 | Frozen source bundle | `235f88a1dc95bb1d` |
 | Report status | Preliminary product report |
 | Baseline evaluation | 0.10.66 |
-| Active evaluated build | 0.10.71 |
+| Calculation and ViDoRe retest | 0.10.71 |
+| Active evaluated build | 0.10.72 |
 | Benchmark date | 6 December 2026, Asia/Manila |

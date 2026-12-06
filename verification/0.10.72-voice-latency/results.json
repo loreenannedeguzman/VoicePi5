@@ -1,0 +1,794 @@
+{
+  "build": "2635c1018bb47334",
+  "hardware": "Raspberry Pi 5",
+  "method": "Two matched browser sessions per build. Recorded English speech through a synthetic microphone. Same uploaded fixture and prompts. Hosted model, provider load and ASR timing can vary. Time zero is input clip start. Speech endpoint time covers synthesis and response headers.",
+  "summary": {
+    "0.10.71": {
+      "timed_spoken_answers": 6,
+      "phase_times_ms": {
+        "dispatch_ms": {
+          "median": 9582.0,
+          "min": 5375,
+          "max": 14493
+        },
+        "elapsed_ms": {
+          "median": 6118.0,
+          "min": 4090,
+          "max": 21371
+        },
+        "speech_http_ms": {
+          "median": 4203.5,
+          "min": 2859,
+          "max": 8600
+        },
+        "playback_started_ms": {
+          "median": 25094.0,
+          "min": 12773,
+          "max": 33689
+        }
+      },
+      "by_case": {
+        "V01": {
+          "provider_wait_observed": false,
+          "playback_ms": [
+            12773,
+            15474
+          ],
+          "speech_http_ms": [
+            2859,
+            5116
+          ]
+        },
+        "V02": {
+          "provider_wait_observed": false,
+          "playback_ms": [
+            23112,
+            31826
+          ],
+          "speech_http_ms": [
+            3291,
+            8600
+          ]
+        },
+        "V03": {
+          "provider_wait_observed": true,
+          "playback_ms": [
+            33689,
+            27076
+          ],
+          "speech_http_ms": [
+            2987,
+            5378
+          ]
+        }
+      }
+    },
+    "0.10.72": {
+      "timed_spoken_answers": 6,
+      "phase_times_ms": {
+        "dispatch_ms": {
+          "median": 7014.0,
+          "min": 4247,
+          "max": 15223
+        },
+        "elapsed_ms": {
+          "median": 4660.5,
+          "min": 3787,
+          "max": 35183
+        },
+        "speech_http_ms": {
+          "median": 363.5,
+          "min": 265,
+          "max": 606
+        },
+        "playback_started_ms": {
+          "median": 17019.5,
+          "min": 9918,
+          "max": 40252
+        }
+      },
+      "by_case": {
+        "V01": {
+          "provider_wait_observed": false,
+          "playback_ms": [
+            11287,
+            9918
+          ],
+          "speech_http_ms": [
+            606,
+            313
+          ]
+        },
+        "V02": {
+          "provider_wait_observed": false,
+          "playback_ms": [
+            13391,
+            20648
+          ],
+          "speech_http_ms": [
+            411,
+            396
+          ]
+        },
+        "V03": {
+          "provider_wait_observed": true,
+          "playback_ms": [
+            40252,
+            34892
+          ],
+          "speech_http_ms": [
+            265,
+            331
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "expected_output_path": "hosted-default",
+      "version": "0.10.71",
+      "input": "Windows speech clips into a synthetic microphone",
+      "observations": [
+        {
+          "case": "V01",
+          "transcript": "What radio channel does the operations desk use for gate inspections?",
+          "origin": "microphone_transcript",
+          "dispatch_ms": 5389,
+          "elapsed_ms": 4090,
+          "response_ms": 9587,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The operations desk uses radio channel 16 for gate inspections.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Operating manual.pdf",
+              "locator": "page 2",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p2",
+              "quotes": [
+                "The operations desk uses radio channel 16 for gate inspections."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 4.37,
+            "current_time": 0.176123
+          },
+          "playback_started_ms": 12773,
+          "speech_requested_ms": 9583,
+          "speech_http_ms": 2859,
+          "speech_engine": null,
+          "speech_mode": "default",
+          "verified": true
+        },
+        {
+          "case": "V02",
+          "transcript": "When does that gate check start and how long do we wait afterward before sampling? Explain the schedule aloud.",
+          "origin": "microphone_transcript",
+          "dispatch_ms": 14304,
+          "elapsed_ms": 4761,
+          "response_ms": 19339,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The scheduled tide-gate check starts at 06:20 local time. We wait at least 18 minutes after the tide-gate check ends before restarting sampling.",
+          "evidence": [
+            {
+              "evidence_id": "E2",
+              "source": "Voice latency Alder Basin.zip/Operating manual.pdf",
+              "locator": "page 1",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p1",
+              "quotes": [
+                "The scheduled tide-gate check starts at 06:20 local time."
+              ]
+            },
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Quality desk notes.md",
+              "locator": "lines 1–10",
+              "kind": "document",
+              "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+              "id": "p6",
+              "quotes": [
+                "Wait at least 18 minutes after the tide-gate check ends before restarting sampling."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 9.14,
+            "current_time": 0.16881
+          },
+          "playback_started_ms": 23112,
+          "speech_requested_ms": 19338,
+          "speech_http_ms": 3291,
+          "speech_engine": null,
+          "speech_mode": "default",
+          "verified": true
+        },
+        {
+          "case": "V03",
+          "transcript": "Which pier is assigned to shipment DS219?",
+          "origin": "microphone_transcript",
+          "dispatch_ms": 8787,
+          "elapsed_ms": 21371,
+          "response_ms": 30299,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.461571,
+            "latency_ms": 402,
+            "before": {
+              "duration": 9.14,
+              "current_time": 0.176266
+            }
+          },
+          "stage": "completed",
+          "answer": "Shipment DS219 is assigned to Alder Quay.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Dispatch assignments.csv",
+              "locator": "rows 2–3",
+              "kind": "document",
+              "digest": "8992e70f381b74c1b8eb08f41ef9ad921fc40bd43536d5fbdf1ca509b1ac0f3e",
+              "id": "p5",
+              "quotes": [
+                "row 2: Shipment ID=DS-219 | Assigned pier=Alder Quay | Allocated crates=64 | Release approval=Pending"
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 3.9,
+            "current_time": 0.088337
+          },
+          "playback_started_ms": 33689,
+          "speech_requested_ms": 30296,
+          "speech_http_ms": 2987,
+          "speech_engine": null,
+          "speech_mode": "default",
+          "verified": true
+        },
+        {
+          "case": "V04",
+          "answer": null,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.537001,
+            "latency_ms": 529,
+            "before": {
+              "duration": 3.9,
+              "current_time": 0.093351
+            }
+          },
+          "transcript": "Stop reading.",
+          "microphone_active": true,
+          "verified": true
+        }
+      ],
+      "speechErrors": []
+    },
+    {
+      "expected_output_path": "hosted-default",
+      "version": "0.10.71",
+      "input": "Windows speech clips into a synthetic microphone",
+      "observations": [
+        {
+          "case": "V01",
+          "transcript": "What radio channel does the operations desk use for gate inspections?",
+          "origin": "microphone_transcript",
+          "input_audio_seconds": 4.843666666666667,
+          "stages": [
+            "reading_document",
+            "started",
+            "verifying",
+            "completed"
+          ],
+          "dispatch_ms": 5375,
+          "elapsed_ms": 4653,
+          "response_ms": 10046,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The operations desk uses radio channel 16 for gate inspections.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Operating manual.pdf",
+              "locator": "page 2",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p2",
+              "quotes": [
+                "The operations desk uses radio channel 16 for gate inspections."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 5.250958,
+            "current_time": 0.050122
+          },
+          "playback_started_ms": 15474,
+          "speech_requested_ms": 10040,
+          "speech_http_ms": 5116,
+          "speech_engine": null,
+          "speech_mode": "default",
+          "verified": true
+        },
+        {
+          "case": "V02",
+          "transcript": "When does that gate check start? And how long do we wait afterward before sampling? Explain the schedule aloud.",
+          "origin": "microphone_transcript",
+          "input_audio_seconds": 8.148208333333333,
+          "stages": [
+            "reading_document",
+            "started",
+            "verifying",
+            "completed"
+          ],
+          "dispatch_ms": 14493,
+          "elapsed_ms": 7475,
+          "response_ms": 22316,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The scheduled tide-gate check starts at 06:20 local time, and we wait at least 18 minutes after the tide-gate check ends before restarting sampling.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Quality desk notes.md",
+              "locator": "lines 1–10",
+              "kind": "document",
+              "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+              "id": "p6",
+              "quotes": [
+                "Wait at least 18 minutes after the tide-gate check ends before restarting sampling."
+              ]
+            },
+            {
+              "evidence_id": "E2",
+              "source": "Voice latency Alder Basin.zip/Operating manual.pdf",
+              "locator": "page 1",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p1",
+              "quotes": [
+                "The scheduled tide-gate check starts at 06:20 local time."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 10.570958,
+            "current_time": 0.123691
+          },
+          "playback_started_ms": 31826,
+          "speech_requested_ms": 22313,
+          "speech_http_ms": 8600,
+          "speech_engine": null,
+          "speech_mode": "default",
+          "verified": true
+        },
+        {
+          "case": "V03",
+          "transcript": "Which pier is assigned to shipment DS219?",
+          "origin": "microphone_transcript",
+          "input_audio_seconds": 3.779,
+          "stages": [
+            "waiting_provider",
+            "started",
+            "verifying",
+            "completed"
+          ],
+          "dispatch_ms": 10377,
+          "elapsed_ms": 10596,
+          "response_ms": 21380,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.36765,
+            "latency_ms": 252,
+            "before": {
+              "duration": 10.570958,
+              "current_time": 0.124896
+            }
+          },
+          "stage": "completed",
+          "answer": "Shipment DS-219 is assigned to Alder Quay.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Dispatch assignments.csv",
+              "locator": "rows 2–3",
+              "kind": "document",
+              "digest": "8992e70f381b74c1b8eb08f41ef9ad921fc40bd43536d5fbdf1ca509b1ac0f3e",
+              "id": "p5",
+              "quotes": [
+                "row 2: Shipment ID=DS-219 | Assigned pier=Alder Quay | Allocated crates=64 | Release approval=Pending"
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 5.050958,
+            "current_time": 0.056695
+          },
+          "playback_started_ms": 27076,
+          "speech_requested_ms": 21376,
+          "speech_http_ms": 5378,
+          "speech_engine": null,
+          "speech_mode": "default",
+          "verified": true
+        },
+        {
+          "case": "V04",
+          "answer": null,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.473843,
+            "latency_ms": 512,
+            "before": {
+              "duration": 5.050958,
+              "current_time": 0.059259
+            }
+          },
+          "transcript": "Stop reading.",
+          "microphone_active": true,
+          "verified": true
+        }
+      ],
+      "speechErrors": []
+    },
+    {
+      "expected_output_path": "local",
+      "version": "0.10.72",
+      "input": "Windows speech clips into a synthetic microphone",
+      "observations": [
+        {
+          "case": "V01",
+          "transcript": "What radio channel does the operations desk use for gate inspections?",
+          "origin": "microphone_transcript",
+          "input_audio_seconds": 4.843666666666667,
+          "stages": [
+            "reading_document",
+            "started",
+            "verifying",
+            "completed"
+          ],
+          "dispatch_ms": 5309,
+          "elapsed_ms": 4757,
+          "response_ms": 10279,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The operations desk uses radio channel 16 for gate inspections.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Operating manual.pdf",
+              "locator": "page 2",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p2",
+              "quotes": [
+                "The operations desk uses radio channel 16 for gate inspections."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 4.52,
+            "current_time": 0.175719
+          },
+          "playback_started_ms": 11287,
+          "speech_requested_ms": 10274,
+          "speech_http_ms": 606,
+          "speech_engine": "local",
+          "speech_mode": "fast",
+          "verified": true
+        },
+        {
+          "case": "V02",
+          "transcript": "When does that gate check start and how long do we wait afterward before sampling? Explain the schedule aloud.",
+          "origin": "microphone_transcript",
+          "input_audio_seconds": 8.148208333333333,
+          "stages": [
+            "reading_document",
+            "started",
+            "verifying",
+            "completed"
+          ],
+          "dispatch_ms": 8631,
+          "elapsed_ms": 3932,
+          "response_ms": 12619,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The scheduled tide-gate check starts at 06:20 local time. We wait at least 18 minutes after the tide-gate check ends before restarting sampling.",
+          "evidence": [
+            {
+              "evidence_id": "E2",
+              "source": "Voice latency Alder Basin.zip/Operating manual.pdf",
+              "locator": "page 1",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p1",
+              "quotes": [
+                "The scheduled tide-gate check starts at 06:20 local time."
+              ]
+            },
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Quality desk notes.md",
+              "locator": "lines 1–10",
+              "kind": "document",
+              "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+              "id": "p6",
+              "quotes": [
+                "Wait at least 18 minutes after the tide-gate check ends before restarting sampling."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 8.855,
+            "current_time": 0.123657
+          },
+          "playback_started_ms": 13391,
+          "speech_requested_ms": 12617,
+          "speech_http_ms": 411,
+          "speech_engine": "local",
+          "speech_mode": "fast",
+          "verified": true
+        },
+        {
+          "case": "V03",
+          "transcript": "Which pier is assigned to shipment DS219?",
+          "origin": "microphone_transcript",
+          "input_audio_seconds": 3.779,
+          "stages": [
+            "waiting_provider",
+            "started",
+            "verifying",
+            "completed"
+          ],
+          "dispatch_ms": 4247,
+          "elapsed_ms": 35183,
+          "response_ms": 39618,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.369911,
+            "latency_ms": 265,
+            "before": {
+              "duration": 8.855,
+              "current_time": 0.125025
+            }
+          },
+          "stage": "completed",
+          "answer": "Shipment DS219 is assigned to Alder Quay.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Dispatch assignments.csv",
+              "locator": "rows 2–3",
+              "kind": "document",
+              "digest": "8992e70f381b74c1b8eb08f41ef9ad921fc40bd43536d5fbdf1ca509b1ac0f3e",
+              "id": "p5",
+              "quotes": [
+                "row 2: Shipment ID=DS-219 | Assigned pier=Alder Quay | Allocated crates=64 | Release approval=Pending"
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 3.35,
+            "current_time": 0.154535
+          },
+          "playback_started_ms": 40252,
+          "speech_requested_ms": 39615,
+          "speech_http_ms": 265,
+          "speech_engine": "local",
+          "speech_mode": "fast",
+          "verified": true
+        },
+        {
+          "case": "V04",
+          "answer": null,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.587877,
+            "latency_ms": 514,
+            "before": {
+              "duration": 3.35,
+              "current_time": 0.157102
+            }
+          },
+          "transcript": "Stop reading.",
+          "microphone_active": true,
+          "verified": true
+        }
+      ],
+      "speechErrors": []
+    },
+    {
+      "expected_output_path": "local",
+      "version": "0.10.72",
+      "input": "Windows speech clips into a synthetic microphone",
+      "observations": [
+        {
+          "case": "V01",
+          "transcript": "What radio channel does the operations desk use for gate inspections?",
+          "origin": "microphone_transcript",
+          "input_audio_seconds": 4.843666666666667,
+          "stages": [
+            "started",
+            "verifying",
+            "completed"
+          ],
+          "dispatch_ms": 5397,
+          "elapsed_ms": 3787,
+          "response_ms": 9314,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The operations desk uses radio channel 16 for gate inspections.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Operating manual.pdf",
+              "locator": "page 2",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p2",
+              "quotes": [
+                "The operations desk uses radio channel 16 for gate inspections."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 4.52,
+            "current_time": 0.136025
+          },
+          "playback_started_ms": 9918,
+          "speech_requested_ms": 9307,
+          "speech_http_ms": 313,
+          "speech_engine": "local",
+          "speech_mode": "fast",
+          "verified": true
+        },
+        {
+          "case": "V02",
+          "transcript": "When does that gate check start and how long do we wait afterward before sampling? Explain the schedule allowed.",
+          "origin": "microphone_transcript",
+          "input_audio_seconds": 8.148208333333333,
+          "stages": [
+            "reading_document",
+            "started",
+            "verifying",
+            "completed"
+          ],
+          "dispatch_ms": 15223,
+          "elapsed_ms": 4564,
+          "response_ms": 19770,
+          "interruption": null,
+          "stage": "completed",
+          "answer": "The scheduled tide-gate check starts at 06:20 local time. We wait at least 18 minutes after the tide-gate check ends before restarting sampling.",
+          "evidence": [
+            {
+              "evidence_id": "E2",
+              "source": "Voice latency Alder Basin.zip/Operating manual.pdf",
+              "locator": "page 1",
+              "kind": "document",
+              "digest": "fb5cc3eb5be87869296f37f089bc606c0636f297b9306b7c58226b3233bea04d",
+              "id": "p1",
+              "quotes": [
+                "The scheduled tide-gate check starts at 06:20 local time."
+              ]
+            },
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Quality desk notes.md",
+              "locator": "lines 1–10",
+              "kind": "document",
+              "digest": "7a3224f70b445c857065fdfd68f8308df663beffa66260fa2d4a6adbd8d48341",
+              "id": "p6",
+              "quotes": [
+                "Wait at least 18 minutes after the tide-gate check ends before restarting sampling."
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 8.855,
+            "current_time": 0.074342
+          },
+          "playback_started_ms": 20648,
+          "speech_requested_ms": 19767,
+          "speech_http_ms": 396,
+          "speech_engine": "local",
+          "speech_mode": "fast",
+          "verified": true
+        },
+        {
+          "case": "V03",
+          "transcript": "Which pier is assigned to shipment DS219?",
+          "origin": "microphone_transcript",
+          "input_audio_seconds": 3.779,
+          "stages": [
+            "waiting_provider",
+            "started",
+            "verifying",
+            "completed"
+          ],
+          "dispatch_ms": 12190,
+          "elapsed_ms": 22008,
+          "response_ms": 34221,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.367059,
+            "latency_ms": 413,
+            "before": {
+              "duration": 8.855,
+              "current_time": 0.079931
+            }
+          },
+          "stage": "completed",
+          "answer": "Shipment DS219 is assigned to Alder Quay.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source": "Voice latency Alder Basin.zip/Dispatch assignments.csv",
+              "locator": "rows 2–3",
+              "kind": "document",
+              "digest": "8992e70f381b74c1b8eb08f41ef9ad921fc40bd43536d5fbdf1ca509b1ac0f3e",
+              "id": "p5",
+              "quotes": [
+                "Shipment ID=DS-219 | Assigned pier=Alder Quay"
+              ]
+            }
+          ],
+          "error": "",
+          "playback": {
+            "duration": 3.35,
+            "current_time": 0.121581
+          },
+          "playback_started_ms": 34892,
+          "speech_requested_ms": 34219,
+          "speech_http_ms": 331,
+          "speech_engine": "local",
+          "speech_mode": "fast",
+          "verified": true
+        },
+        {
+          "case": "V04",
+          "answer": null,
+          "interruption": {
+            "ended": false,
+            "paused_at": 0.559702,
+            "latency_ms": 511,
+            "before": {
+              "duration": 3.35,
+              "current_time": 0.125735
+            }
+          },
+          "transcript": "Stop reading.",
+          "microphone_active": true,
+          "verified": true
+        }
+      ],
+      "speechErrors": []
+    }
+  ],
+  "rollback_verified": {
+    "version": "0.10.71",
+    "release": "504183f6a4e802ee",
+    "sha256": "504183f6a4e802eedbd5db15894bf7271f5850a88a593d9771c023837ff8ce89",
+    "command": "sh ~/voicepi-me4/runtime/switch-voicepi5-0.10.72.sh rollback"
+  },
+  "pi_fixture_cleanup": {
+    "fixture_removed": "Voice latency Alder Basin.zip",
+    "prior_sources_retained": 7,
+    "active_version": "0.10.72"
+  }
+}

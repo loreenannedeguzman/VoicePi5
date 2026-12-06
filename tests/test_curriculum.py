@@ -327,9 +327,9 @@ class CurriculumSpeechTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(reply["table_after_intro"])
                 self.assertTrue(reply["speech_text"])
                 self.assertLess(len(reply["speech_text"]), len(reply["answer"]))
-                with patch("voicepi.app.reply_audio", new_callable=AsyncMock, return_value=b"RIFFfixture") as audio:
+                with patch("voicepi.app.reply_audio", new_callable=AsyncMock, return_value=(b"RIFFfixture", "hosted")) as audio:
                     response = await client.get(f"/api/jobs/{identity}/speech", headers={"X-Conversation": "student"})
                 self.assertEqual(response.status, 200)
                 self.assertEqual(await response.read(), b"RIFFfixture")
-                audio.assert_awaited_once_with(reply["speech_text"], language="", read_full=False)
+                audio.assert_awaited_once_with(reply["speech_text"], language="", read_full=False, fast=False)
                 self.assertIn('"event": "summary_audio_served"', service.receipts.read_text(encoding="utf-8"))

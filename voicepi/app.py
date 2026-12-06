@@ -24,7 +24,7 @@ from .extract import MAX_FILE, InputError, sha
 from .hermes import BackendError
 from .index import benchmark_passages, collection_name
 from .runtime import VoicePi, response_error, string
-from .voice import FAREWELL, GREETING, MAX_HOSTED_READ, key, live, local_speak, speak
+from .voice import FAREWELL, GREETING, MAX_HOSTED_READ, key, live, local_speak, speak, speech_excerpt
 
 SITE = Path(__file__).resolve().parent / "site"
 SERVICE = web.AppKey("service", VoicePi)
@@ -228,24 +228,32 @@ async def speech(request):
         raise InputError("There is no completed answer to speak")
     if turn.result["status"] == "farewell":
         return await cue_speech(request, "farewell")
+    mode = request.query.get("mode", "standard")
+    if mode not in {"standard", "fast"}:
+        raise InputError("Unknown speech mode")
+    task_key = (identity, mode)
     tasks = request.app[SPEECH]
-    if not turn.speech and identity not in tasks:
-        text = turn.result.get("speech_text") or turn.result["answer"]
-        tasks[identity] = asyncio.create_task(reply_audio(text, language=turn.result.get("language", ""),
-                                                         read_full=turn.result.get("read_full", False)))
-    if not turn.speech:
-        task = tasks[identity]
-        try:
-            turn.speech = await asyncio.shield(task)
-        finally:
-            if task.done() and tasks.get(identity) is task:
-                tasks.pop(identity, None)
+    if mode not in turn.speech:
+        async def render():
+            try:
+                text = turn.result.get("speech_text") or turn.result["answer"]
+                turn.speech[mode] = await reply_audio(text, language=turn.result.get("language", ""),
+                                                     read_full=turn.result.get("read_full", False),
+                                                     fast=mode == "fast")
+            finally:
+                tasks.pop(task_key, None)
+
+        task = tasks.get(task_key)
+        if task is None:
+            task = tasks[task_key] = asyncio.create_task(render())
+        await asyncio.shield(task)
     if turn.scope.stop.is_set():
         raise InputError("Speech was interrupted")
+    audio, engine = turn.speech[mode]
     if turn.result.get("speech_text"):
         with service.lock, service.receipts.open("a", encoding="utf-8") as log:
-            log.write(json.dumps({"event": "summary_audio_served", "id": identity, "bytes": len(turn.speech)}) + "\n")
-    return web.Response(body=turn.speech, content_type="audio/wav")
+            log.write(json.dumps({"event": "summary_audio_served", "id": identity, "bytes": len(audio)}) + "\n")
+    return web.Response(body=audio, content_type="audio/wav", headers={"X-VoicePi-Speech-Engine": engine})
 
 
 async def welcome_speech(request):
@@ -253,13 +261,22 @@ async def welcome_speech(request):
     return await cue_speech(request, "welcome")
 
 
-async def reply_audio(words, *, language="", read_full=False):
+async def reply_audio(words, *, language="", read_full=False, fast=False):
+    language = language.lower().split("-", 1)[0]
     if read_full and len(words) > MAX_HOSTED_READ:
-        return await local_speak(words, language=language)
+        return await local_speak(words, language=language), "local"
+    local_first = fast and language in {"", "en", "es"}
+    if local_first:
+        try:
+            return await local_speak(speech_excerpt(words, full=read_full), language=language), "local"
+        except (BackendError, OSError, TimeoutError):
+            pass
     try:
-        return await speak(words, full=read_full)
+        return await speak(words, full=read_full), "hosted"
     except (BackendError, ClientError, TimeoutError):
-        return await local_speak(words, language=language)
+        if local_first:
+            raise
+        return await local_speak(words, language=language), "local"
 
 
 async def cue_speech(request, cue):

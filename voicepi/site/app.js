@@ -337,7 +337,8 @@ function stopSpeech() {
 }
 
 function play(job, options) {
-  return playAudio("/api/jobs/" + job + "/speech", options);
+  const mode = options?.fast ? "?mode=fast" : "";
+  return playAudio("/api/jobs/" + job + "/speech" + mode, options);
 }
 
 function speakCue(text, language) {
@@ -554,7 +555,7 @@ async function monitor(job, spoken, prompt) {
         if (progress.result.document) showDocument(progress.result.document, reply);
         if (progress.result.music) applyMusic(progress.result.music, reply);
         else if (reply && (spoken || progress.result.document?.read || progress.result.read_full || progress.result.speech_text)) {
-          play(job, {quiet: farewell, cue: progress.result.speech_text || progress.result.answer,
+          play(job, {fast: true, quiet: farewell, cue: progress.result.speech_text || progress.result.answer,
             language: progress.result.language, target: reply});
         }
         return;
